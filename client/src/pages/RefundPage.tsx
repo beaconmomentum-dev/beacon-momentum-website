@@ -19,7 +19,7 @@ const sections = [
   },
   {
     title: "2. The Watch annual membership",
-    body: "The Watch is a $497 annual membership with no free trial. A successful payment purchases access for the current annual term. Except where required by applicable law or where Beacon Momentum states otherwise in writing for a specific offer, annual membership payments are not refundable after payment is successfully completed.",
+    body: "The Watch is an annual membership with no free trial. Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997. A successful payment purchases access for the current annual term. Except where required by applicable law or where Beacon Momentum states otherwise in writing for a specific offer, annual membership payments are not refundable after payment is successfully completed.",
   },
   {
     title: "3. Cancellation and future renewal",

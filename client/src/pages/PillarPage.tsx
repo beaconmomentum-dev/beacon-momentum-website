@@ -550,6 +550,7 @@ export default function PillarPage() {
               <p className="text-sm mb-1" style={{ color: pillar.color }}>
                 About $41/month — annual commitment
               </p>
+              <p className="text-sm text-[#6B5E4E] mb-1">Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997.</p>
               <p className="text-sm text-[#6B5E4E] mb-8">Full membership access from day one. No hidden tiers or competing plans.</p>
               <ul className="space-y-3 mb-10">
                 {[

@@ -1608,6 +1608,9 @@ function BeaconBriefStrip() {
                 style={{ display: "inline", verticalAlign: "-2px" }}
               />
             </a>
+            <p style={{ color: "rgba(250,248,244,0.72)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.8rem", margin: "0.5rem 0 0" }}>
+              Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997.
+            </p>
           </div>
         </div>
       </div>

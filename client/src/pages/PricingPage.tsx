@@ -21,6 +21,7 @@ const routes = [
     label: "Membership & learning",
     name: "The Watch",
     price: "$497 / year",
+    priceNote: "Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997.",
     body: "A year-long learning and community environment for people who want practical systems, clear context, and a steadier operating rhythm.",
     details: [
       "Five capability pathways and field guides",
@@ -37,6 +38,7 @@ const routes = [
     label: "Public intelligence",
     name: "Watch Brief Premium",
     price: "$27 / month",
+    priceNote: "",
     body: "A monthly operating dossier for people who want a concise, recurring intelligence brief without joining the annual membership.",
     details: [
       "One deeper evidence-led briefing",
@@ -53,6 +55,7 @@ const routes = [
     label: "Organization systems",
     name: "Beacon Labs",
     price: "Free Signal Check",
+    priceNote: "",
     body: "For organizations. Bob reads how your business shows up today and tells you, in writing, what he would do first.",
     details: [
       "Signal Check: free, a short written read within five business days",
@@ -74,7 +77,7 @@ const faqs = [
   },
   {
     question: "Is The Watch a subscription with multiple paid tiers?",
-    answer: "No. The Watch is one annual membership at $497 per year. Sentinel, Navigator, and Quartermaster are earned stages of participation—not paid plans to compare or purchase.",
+    answer: "No. The Watch is one annual membership. Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997. Sentinel, Navigator, and Quartermaster are earned stages of participation—not paid plans to compare or purchase.",
   },
   {
     question: "What happens if I am not ready to enroll?",
@@ -162,6 +165,7 @@ export default function PricingPage() {
                   <FieldLabel color={route.featured ? C.brass : C.teal}>{route.label}</FieldLabel>
                   <h3>{route.name}</h3>
                   <p className="pricing-route-price">{route.price}</p>
+                  {route.priceNote ? <p className="pricing-route-body">{route.priceNote}</p> : null}
                   <p className="pricing-route-body">{route.body}</p>
                   <ul>
                     {route.details.map((detail) => <li key={detail}><CheckCircle2 size={16} aria-hidden="true" />{detail}</li>)}
