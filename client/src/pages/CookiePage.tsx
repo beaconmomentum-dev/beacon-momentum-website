@@ -164,7 +164,7 @@ export default function CookiePage() {
               1309 Coffeen Avenue, Suite 19387<br />
               Sheridan, Wyoming 82801<br />
               Mailing: PO Box 244, Cheshire, Massachusetts 01225<br />
-              <a href="mailto:info@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none", display: "inline-block", minHeight: "44px", padding: "0.5rem 0", verticalAlign: "middle" }}>info@beaconmomentum.com</a><br />
+              <a href="mailto:support@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none", display: "inline-block", minHeight: "44px", padding: "0.5rem 0", verticalAlign: "middle" }}>support@beaconmomentum.com</a><br />
               (888) 437-7657
             </p>
           </div>

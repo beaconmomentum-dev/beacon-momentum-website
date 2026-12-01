@@ -257,8 +257,8 @@ function LoginScreen({ onLogin }: { onLogin: (email: string) => void }) {
           This dashboard is restricted to authorized Beacon cohort leads.
           <br />
           Contact{" "}
-          <a href="mailto:info@beaconmomentum.com" style={{ color: C.muted, textDecoration: "underline" }}>
-            info@beaconmomentum.com
+          <a href="mailto:support@beaconmomentum.com" style={{ color: C.muted, textDecoration: "underline" }}>
+            support@beaconmomentum.com
           </a>{" "}
           for access.
         </p>

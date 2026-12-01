@@ -235,8 +235,8 @@ const SECTIONS: Section[] = [
           <p>Mailing: PO Box 244, Cheshire, MA 01225</p>
           <p>
             Email:{" "}
-            <a href="mailto:info@beaconmomentum.com" className="inline-flex min-h-[44px] items-center py-2 text-[#1A5C6B] hover:underline">
-              info@beaconmomentum.com
+            <a href="mailto:support@beaconmomentum.com" className="inline-flex min-h-[44px] items-center py-2 text-[#1A5C6B] hover:underline">
+              support@beaconmomentum.com
             </a>
           </p>
           <p>

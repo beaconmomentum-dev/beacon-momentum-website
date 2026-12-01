@@ -138,7 +138,7 @@ export default function TermsPage() {
 
             <h2 style={h2Style}>12. California Consumer Privacy Act (CCPA)</h2>
             <p style={pStyle}>
-              California residents have specific rights under the CCPA, including the right to know what personal information is collected, the right to request deletion of personal information, and the right to opt out of the sale of personal information. Beacon Momentum does not sell personal information. To exercise your California privacy rights, contact us at <a href="mailto:info@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>info@beaconmomentum.com</a>.
+              California residents have specific rights under the CCPA, including the right to know what personal information is collected, the right to request deletion of personal information, and the right to opt out of the sale of personal information. Beacon Momentum does not sell personal information. To exercise your California privacy rights, contact us at <a href="mailto:support@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>support@beaconmomentum.com</a>.
             </p>
 
             <h2 style={h2Style}>13. Non-Discrimination and Equal Access</h2>
@@ -165,7 +165,7 @@ export default function TermsPage() {
               1309 Coffeen Avenue, Suite 19387<br />
               Sheridan, Wyoming 82801<br />
               Mailing: PO Box 244, Cheshire, Massachusetts 01225<br />
-              <a href="mailto:info@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>info@beaconmomentum.com</a><br />
+              <a href="mailto:support@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>support@beaconmomentum.com</a><br />
               (888) 437-7657
             </p>
 

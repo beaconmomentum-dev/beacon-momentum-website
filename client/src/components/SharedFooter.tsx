@@ -28,7 +28,7 @@ export default function SharedFooter() {
   const CONTINUE_INTENTIONALLY = [
     {
       label: "Beacon Community — Membership, learning, and member support",
-      sublabel: "The Watch is the annual membership. Enrollment and the member experience continue at Beacon Community.",
+      sublabel: "The Watch is the annual membership. Enroll at beaconmomentum.com/the-watch; members sign in at Beacon Community.",
       href: "https://beaconcommunity.net",
       external: true,
     },

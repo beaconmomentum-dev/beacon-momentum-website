@@ -660,7 +660,7 @@ export default function ReadinessMapPage() {
                 textTransform: "uppercase",
               }}
             >
-              Explore The Watch at Beacon Community
+              Review The Watch
             </a>
             <p
               style={{
@@ -671,7 +671,7 @@ export default function ReadinessMapPage() {
                 lineHeight: 1.6,
               }}
             >
-              Beacon Community is a separate destination. Your download request
+              Beacon Community is where members sign in after they enroll. Your download request
               does not create an account there or transfer your submitted
               details automatically.
             </p>
