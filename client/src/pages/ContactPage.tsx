@@ -14,7 +14,7 @@ export default function ContactPage() {
   usePageMeta({
     title: "Contact — Beacon Momentum",
     description:
-      "Reach the Beacon Momentum team. Whether you have a question about the Pathfinder Assessment, Beacon Labs, or anything else — we read every message.",
+      "Write to Bob Burr at Beacon Momentum. Whether you have a question about the Pathfinder Assessment, Beacon Labs, or anything else, I read every message.",
     url: "https://beaconmomentum.com/contact",
   });
 
@@ -70,7 +70,7 @@ export default function ContactPage() {
     } catch {
       setStatus("error");
       setErrorMsg(
-        "Something went wrong sending your message. Please email us directly at info@beaconmomentum.com."
+        "Something went wrong sending your message. Please email us directly at support@beaconmomentum.com."
       );
     }
   }
@@ -158,7 +158,7 @@ export default function ContactPage() {
         >
           Whether you have a question about the Pathfinder Assessment, want to
           learn more about Beacon Labs, or just need to find the right next
-          step — reach out. Someone on the team will respond within one
+          step — reach out. I read every message and will respond within one
           business day.
         </p>
       </section>
@@ -356,7 +356,6 @@ export default function ContactPage() {
                     Beacon Labs / AI Consulting
                   </option>
                   <option value="Beacon Community">Beacon Community</option>
-                  <option value="Practical AI Skills">Practical AI Skills</option>
                   <option value="Signal Check Report">
                     Signal Check Report
                   </option>
@@ -457,8 +456,8 @@ export default function ContactPage() {
             {
               icon: "✉",
               label: "Email",
-              value: "info@beaconmomentum.com",
-              href: "mailto:info@beaconmomentum.com",
+              value: "support@beaconmomentum.com",
+              href: "mailto:support@beaconmomentum.com",
             },
             {
               icon: "☎",

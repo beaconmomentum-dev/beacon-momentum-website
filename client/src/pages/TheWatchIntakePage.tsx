@@ -904,8 +904,8 @@ export default function TheWatchIntakePage() {
           >
             Something went wrong submitting your intake. Please try again, or
             email{" "}
-            <a href="mailto:hello@beaconmomentum.com" style={{ color: C.amberLight }}>
-              hello@beaconmomentum.com
+            <a href="mailto:support@beaconmomentum.com" style={{ color: C.amberLight }}>
+              support@beaconmomentum.com
             </a>{" "}
             with your name and email address.
           </div>

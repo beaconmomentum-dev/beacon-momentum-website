@@ -60,7 +60,7 @@ export default function RefundPage() {
           <p style={{ margin: 0, color: C.amber, textTransform: "uppercase", letterSpacing: "0.17em", fontSize: "0.72rem", fontWeight: 800 }}>Beacon Momentum LLC</p>
           <h1 style={{ maxWidth: "760px", margin: "1rem 0 0", fontFamily: "Georgia, Cambria, serif", fontSize: "clamp(2.7rem, 6vw, 5rem)", fontWeight: 500, lineHeight: 1.03, letterSpacing: "-0.04em" }}>Refund and cancellation policy</h1>
           <p style={{ maxWidth: "700px", margin: "1.35rem 0 0", color: C.mist, fontSize: "1.05rem", lineHeight: 1.75 }}>Clear terms for Watch enrollment, annual renewal, cancellation, and payment support.</p>
-          <p style={{ margin: "1rem 0 0", color: "rgba(247,241,229,0.56)", fontSize: "0.8rem", letterSpacing: "0.03em" }}>Last updated: August 11, 2026</p>
+          <p style={{ margin: "1rem 0 0", color: "rgba(247,241,229,0.56)", fontSize: "0.8rem", letterSpacing: "0.03em" }}>Last updated: December 1, 2026</p>
         </div>
       </section>
 

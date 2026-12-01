@@ -1076,7 +1076,7 @@ export default function Assessment() {
                         </button>
                         {submitError && (
                           <p style={{ fontFamily: body, fontSize: "0.8rem", color: "#c0392b", textAlign: "center" }}>
-                            Something went wrong. Please try again or email us at hello@beaconmomentum.com.
+                            Something went wrong. Please try again or email us at support@beaconmomentum.com.
                           </p>
                         )}
                       </form>

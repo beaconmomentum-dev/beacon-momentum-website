@@ -45,7 +45,7 @@ export default function StormNavigatorsGuidePage() {
             <div>
               <p style={{ alignItems: "center", color: "#D8A94A", display: "flex", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.72rem", fontWeight: 700, gap: "0.7rem", letterSpacing: "0.17em", margin: 0, textTransform: "uppercase" }}>
                 <span aria-hidden="true" style={{ background: "#D8A94A", display: "inline-block", height: "1px", width: "2rem" }} />
-                Beacon Momentum field guide
+                Porch Light Library · Volume 1 · Digital Grandpa
               </p>
               <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(3.2rem, 7vw, 6.3rem)", fontWeight: 600, letterSpacing: "-0.05em", lineHeight: 0.91, margin: "1.15rem 0 0", maxWidth: "780px" }}>
                 The Storm Navigator’s Guide
@@ -54,18 +54,18 @@ export default function StormNavigatorsGuidePage() {
                 A compass for the moment when the old map no longer fits.
               </p>
               <p style={{ color: "rgba(250,248,244,0.8)", fontFamily: "'Lora', Georgia, serif", fontSize: "1.04rem", lineHeight: 1.85, margin: "1.75rem 0 0", maxWidth: "650px" }}>
-                This book is being prepared as a practical companion for people facing a difficult change, carrying an unfinished question, or trying to find one responsible next move. It is not a promise of a particular outcome. It is a place to begin looking again.
+                The Storm Navigator’s Guide is Volume 1 of the Porch Light Library, written by Bob Burr as Digital Grandpa and published by Beacon Momentum LLC, Sheridan, Wyoming. It is a practical companion for people facing a difficult change, carrying an unfinished question, or trying to find one responsible next move. It is not a promise of a particular outcome. It is a place to begin looking again.
               </p>
               <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "0.85rem", marginTop: "2rem" }}>
-                <Link href="/resources" className="storm-book-primary-action" style={{ alignItems: "center", background: "#D8A94A", color: "#061A29", display: "inline-flex", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.74rem", fontWeight: 800, gap: "0.5rem", letterSpacing: "0.08em", padding: "0.95rem 1.1rem", textDecoration: "none", textTransform: "uppercase" }}>
-                  Explore Beacon resources <ArrowRight size={15} />
-                </Link>
+                <a href="https://digitalgrandpa.org/founding-year" className="storm-book-primary-action" style={{ alignItems: "center", background: "#D8A94A", color: "#061A29", display: "inline-flex", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.74rem", fontWeight: 800, gap: "0.5rem", letterSpacing: "0.08em", padding: "0.95rem 1.1rem", textDecoration: "none", textTransform: "uppercase" }}>
+                  Get the book at Digital Grandpa <ArrowRight size={15} />
+                </a>
                 <a href="#the-guide" className="storm-book-secondary-action" style={{ alignItems: "center", border: "1px solid rgba(250,248,244,0.4)", color: "#FAF8F4", display: "inline-flex", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.74rem", fontWeight: 700, gap: "0.5rem", letterSpacing: "0.08em", padding: "0.95rem 1.1rem", textDecoration: "none", textTransform: "uppercase" }}>
                   Read the guide’s purpose <ArrowRight size={15} />
                 </a>
               </div>
               <p style={{ color: "rgba(250,248,244,0.48)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.68rem", letterSpacing: "0.06em", lineHeight: 1.6, margin: "1rem 0 0", maxWidth: "610px" }}>
-                Public edition in preparation. This page is an introduction to the work, not a checkout or download page.
+                The book is offered through Digital Grandpa in the Porch Light Library founding-year package at digitalgrandpa.org/founding-year. This page is an introduction to the work, not a checkout or download page.
               </p>
             </div>
 
@@ -73,7 +73,7 @@ export default function StormNavigatorsGuidePage() {
               <div aria-hidden="true" style={{ background: "rgba(216,169,74,0.65)", height: "100%", left: "1.1rem", position: "absolute", top: "1.1rem", width: "100%" }} />
               <img src={coverPath} alt="Illustrated harbor scene with a person looking toward a lighthouse beam after a storm" style={{ border: "1px solid rgba(250,248,244,0.45)", boxShadow: "0 26px 65px rgba(0,0,0,0.36)", display: "block", position: "relative", width: "100%" }} />
               <figcaption style={{ color: "rgba(250,248,244,0.64)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.64rem", letterSpacing: "0.08em", lineHeight: 1.5, marginTop: "1.15rem", textTransform: "uppercase" }}>
-                Cover artwork · public edition in preparation
+                Cover artwork · Porch Light Library, Volume 1
               </figcaption>
             </figure>
           </div>
@@ -124,14 +124,14 @@ export default function StormNavigatorsGuidePage() {
           <div className="container storm-book-boundary" style={{ alignItems: "start", display: "grid", gap: "clamp(2.25rem, 7vw, 7rem)", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 0.86fr)", maxWidth: "1080px" }}>
             <div>
               <p style={{ color: "var(--beacon-teal)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.16em", margin: 0, textTransform: "uppercase" }}>An honest boundary</p>
-              <h2 style={{ color: "var(--beacon-charcoal)", fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.45rem, 4.8vw, 4rem)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1, margin: "0.95rem 0 0" }}>The guide is being prepared with care.</h2>
-              <p style={{ color: "var(--beacon-charcoal-mid)", fontFamily: "'Lora', Georgia, serif", fontSize: "0.98rem", lineHeight: 1.85, margin: "1.35rem 0 0" }}>The public edition, sample pages, and delivery path are still under editorial and rights review. This page will be updated when those pieces are ready. Until then, Beacon is keeping the promise simple: make the work visible without pretending it is already a finished offer.</p>
+              <h2 style={{ color: "var(--beacon-charcoal)", fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.45rem, 4.8vw, 4rem)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1, margin: "0.95rem 0 0" }}>Where to get the book.</h2>
+              <p style={{ color: "var(--beacon-charcoal-mid)", fontFamily: "'Lora', Georgia, serif", fontSize: "0.98rem", lineHeight: 1.85, margin: "1.35rem 0 0" }}>The Storm Navigator’s Guide is Volume 1 of the Porch Light Library by Digital Grandpa. It is sold and delivered by Digital Grandpa, not by this page. The digital founding-year package is $99 and is offered through December 31, 2026; the terms are on the Digital Grandpa page before you pay.</p>
             </div>
             <aside style={{ background: "var(--beacon-charcoal)", color: "#FAF8F4", padding: "clamp(1.6rem, 3vw, 2.35rem)" }}>
               <ShieldCheck aria-hidden="true" color="var(--beacon-amber-light)" size={25} strokeWidth={1.6} />
               <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "2rem", fontWeight: 600, lineHeight: 1.05, margin: "1.1rem 0 0" }}>What this page does not do</h3>
               <ul style={{ color: "rgba(250,248,244,0.74)", fontFamily: "'Lora', Georgia, serif", fontSize: "0.9rem", lineHeight: 1.75, margin: "1rem 0 0", paddingLeft: "1.15rem" }}>
-                <li>It does not sell or deliver the book today.</li>
+                <li>It does not sell or deliver the book; purchase and delivery are at digitalgrandpa.org.</li>
                 <li>It does not promise a personal outcome.</li>
                 <li>It does not replace professional, legal, financial, or emergency support.</li>
                 <li>It does not treat Beacon’s separate membership as the book’s checkout.</li>
@@ -143,7 +143,7 @@ export default function StormNavigatorsGuidePage() {
         <section style={{ background: "#17353C", color: "#FAF8F4", padding: "clamp(4.5rem, 8vw, 7rem) 0" }}>
           <div className="container storm-book-next" style={{ alignItems: "center", display: "grid", gap: "3rem", gridTemplateColumns: "minmax(0, 1fr) minmax(260px, 0.72fr)", maxWidth: "1080px" }}>
             <div>
-              <p style={{ color: "var(--beacon-amber-light)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.16em", margin: 0, textTransform: "uppercase" }}>While the book is in preparation</p>
+              <p style={{ color: "var(--beacon-amber-light)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.16em", margin: 0, textTransform: "uppercase" }}>Beyond the book</p>
               <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.55rem, 5vw, 4.5rem)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 0.98, margin: "0.9rem 0 0" }}>Keep the next useful step within reach.</h2>
               <p style={{ color: "rgba(250,248,244,0.74)", fontFamily: "'Lora', Georgia, serif", fontSize: "1rem", lineHeight: 1.85, margin: "1.35rem 0 0", maxWidth: "680px" }}>Beacon Momentum’s public resource library is open now. The Watch is a separate annual membership for people who want an ongoing learning and community rhythm; it is not required to read this page or to follow the guide’s development.</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.8rem", marginTop: "1.75rem" }}>

@@ -50,7 +50,7 @@ export default function PrivacyPage() {
 
             <h2 style={h2Style}>1. Who We Are</h2>
             <p style={pStyle}>
-              Beacon Momentum LLC is the data controller for personal information collected through this website. Beacon Momentum LLC is a limited liability company organized under the laws of the State of Wyoming, with its registered office at 1309 Coffeen Avenue, Suite 19387, Sheridan, Wyoming 82801, United States. Our mailing address is PO Box 244, Cheshire, Massachusetts 01225. You may contact us regarding data privacy matters at <a href="mailto:info@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>info@beaconmomentum.com</a> or by calling (888) 437-7657.
+              Beacon Momentum LLC is the data controller for personal information collected through this website. Beacon Momentum LLC is a limited liability company organized under the laws of the State of Wyoming, with its registered office at 1309 Coffeen Avenue, Suite 19387, Sheridan, Wyoming 82801, United States. Our mailing address is PO Box 244, Cheshire, Massachusetts 01225. You may contact us regarding data privacy matters at <a href="mailto:support@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>support@beaconmomentum.com</a> or by calling (888) 437-7657.
             </p>
 
             <h2 style={h2Style}>2. Information We Collect</h2>
@@ -145,7 +145,7 @@ export default function PrivacyPage() {
 
             <h2 style={h2Style}>6. International Data Transfers</h2>
             <p style={pStyle}>
-              Beacon Momentum is based in the United States. If you are located in the EEA, UK, or Switzerland, your personal data will be transferred to and processed in the United States, which may not provide the same level of data protection as your home jurisdiction. Where such transfers occur, we rely on Standard Contractual Clauses (SCCs) approved by the European Commission, or equivalent transfer mechanisms, to ensure adequate protection of your data. You may request a copy of the applicable transfer mechanism by contacting us at <a href="mailto:info@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>info@beaconmomentum.com</a>.
+              Beacon Momentum is based in the United States. If you are located in the EEA, UK, or Switzerland, your personal data will be transferred to and processed in the United States, which may not provide the same level of data protection as your home jurisdiction. Where such transfers occur, we rely on Standard Contractual Clauses (SCCs) approved by the European Commission, or equivalent transfer mechanisms, to ensure adequate protection of your data. You may request a copy of the applicable transfer mechanism by contacting us at <a href="mailto:support@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>support@beaconmomentum.com</a>.
             </p>
 
             <h2 style={h2Style}>7. Data Retention</h2>
@@ -206,7 +206,7 @@ export default function PrivacyPage() {
               <strong>Right not to be subject to automated decisions.</strong> You have the right not to be subject to decisions based solely on automated processing that produce legal or similarly significant effects. Beacon does not engage in such automated decision-making.
             </p>
             <p style={pStyle}>
-              To exercise any of these rights, contact us at <a href="mailto:info@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>info@beaconmomentum.com</a>. We will respond within 30 days. EEA/UK users also have the right to lodge a complaint with their local supervisory authority if they believe their rights have been violated.
+              To exercise any of these rights, contact us at <a href="mailto:support@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>support@beaconmomentum.com</a>. We will respond within 30 days. EEA/UK users also have the right to lodge a complaint with their local supervisory authority if they believe their rights have been violated.
             </p>
 
             <h2 style={h2Style}>9. Security</h2>
@@ -221,7 +221,7 @@ export default function PrivacyPage() {
 
             <h2 style={h2Style}>11. California Privacy Rights (CCPA)</h2>
             <p style={pStyle}>
-              California residents have additional rights under the California Consumer Privacy Act (CCPA), including the right to know what personal information is collected, the right to delete personal information, the right to opt out of the sale of personal information (Beacon does not sell personal information), and the right to non-discrimination for exercising CCPA rights. To exercise your California privacy rights, contact us at <a href="mailto:info@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>info@beaconmomentum.com</a>.
+              California residents have additional rights under the California Consumer Privacy Act (CCPA), including the right to know what personal information is collected, the right to delete personal information, the right to opt out of the sale of personal information (Beacon does not sell personal information), and the right to non-discrimination for exercising CCPA rights. To exercise your California privacy rights, contact us at <a href="mailto:support@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>support@beaconmomentum.com</a>.
             </p>
 
             <h2 style={h2Style}>12. Changes to This Policy</h2>
@@ -238,7 +238,7 @@ export default function PrivacyPage() {
               1309 Coffeen Avenue, Suite 19387<br />
               Sheridan, Wyoming 82801<br />
               Mailing: PO Box 244, Cheshire, Massachusetts 01225<br />
-              <a href="mailto:info@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>info@beaconmomentum.com</a><br />
+              <a href="mailto:support@beaconmomentum.com" style={{ color: "var(--beacon-teal)", textDecoration: "none" }}>support@beaconmomentum.com</a><br />
               (888) 437-7657
             </p>
 

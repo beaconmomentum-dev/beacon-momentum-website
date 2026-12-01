@@ -34,7 +34,7 @@ const startingPoints = [
     icon: Landmark,
     label: "The member path",
     title: "The Watch",
-    body: "For people who want a year-long place to learn, practice, and build a steadier way of working.",
+    body: "For people who want a year-long place to learn, practice, and build a steadier way of working. Enroll here; members sign in at Beacon Community.",
     cta: "Review The Watch",
     href: "/the-watch",
     primary: true,
@@ -117,6 +117,9 @@ export default function Home() {
                 <p className="home-hero-copy">
                   AI can make good work easier to start, easier to repeat, and easier to carry forward. It can also make the noise louder. Beacon helps you sort the useful from the urgent, keep your judgment close, and choose a next step you can actually live with.
                 </p>
+                <p className="home-hero-copy">
+                  Built for veterans, people coming home, neurodivergent families, and anyone who wants a steadier way through work, technology, and change.
+                </p>
                 <div className="home-hero-actions">
                   <PrimaryLink href="/the-watch">Review The Watch</PrimaryLink>
                   <Link className="home-text-link" href="/ReadinessMap">Start free with the Readiness Map <ArrowRight size={15} /></Link>
@@ -188,7 +191,7 @@ export default function Home() {
             <SignalLine label="START WITH THE WORK IN FRONT OF YOU" />
             <div className="home-section-heading">
               <div><p className="home-eyebrow">Three clear places to begin</p><h2>Choose the smallest useful next step.</h2></div>
-              <p>No one needs to become an expert overnight. Start with the route that matches your real question today. You can return for more depth when it serves the work.</p>
+              <p>No one needs to become an expert overnight. Start with the route that matches your real question today. You can return for more depth when it serves the work. Beacon Momentum is the front door, Beacon Community is the members’ home, and Beacon Labs serves organizations.</p>
             </div>
             <div className="home-route-grid">
               {startingPoints.map((route) => {
