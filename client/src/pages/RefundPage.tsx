@@ -2,6 +2,11 @@ import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
+import { watchRateAt } from "@shared/watchRate";
+
+/** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
+const WATCH_RATE = watchRateAt();
+
 
 const C = {
   deep: "#071523",
@@ -19,7 +24,7 @@ const sections = [
   },
   {
     title: "2. The Watch annual membership",
-    body: "The Watch is an annual membership with no free trial. Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997. A successful payment purchases access for the current annual term. Except where required by applicable law or where Beacon Momentum states otherwise in writing for a specific offer, annual membership payments are not refundable after payment is successfully completed.",
+    body: `The Watch is an annual membership with no free trial. ${WATCH_RATE.rateLine} A successful payment purchases access for the current annual term. Except where required by applicable law or where Beacon Momentum states otherwise in writing for a specific offer, annual membership payments are not refundable after payment is successfully completed.`,
   },
   {
     title: "3. Cancellation and future renewal",

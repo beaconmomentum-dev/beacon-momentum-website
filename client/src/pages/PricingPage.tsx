@@ -4,6 +4,11 @@ import { Link } from "wouter";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
+import { watchRateAt } from "@shared/watchRate";
+
+/** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
+const WATCH_RATE = watchRateAt();
+
 
 const C = {
   deep: "#162433",
@@ -20,8 +25,8 @@ const routes = [
     marker: "01",
     label: "Membership & learning",
     name: "The Watch",
-    price: "$497 / year",
-    priceNote: "Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997.",
+    price: WATCH_RATE.pricePerYear,
+    priceNote: WATCH_RATE.rateLine,
     body: "A year-long learning and community environment for people who want practical systems, clear context, and a steadier operating rhythm.",
     details: [
       "Five capability pathways and field guides",
@@ -77,7 +82,7 @@ const faqs = [
   },
   {
     question: "Is The Watch a subscription with multiple paid tiers?",
-    answer: "No. The Watch is one annual membership. Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997. Sentinel, Navigator, and Quartermaster are earned stages of participation—not paid plans to compare or purchase.",
+    answer: `No. The Watch is one annual membership. ${WATCH_RATE.rateLine} Sentinel, Navigator, and Quartermaster are earned stages of participation—not paid plans to compare or purchase.`,
   },
   {
     question: "What happens if I am not ready to enroll?",

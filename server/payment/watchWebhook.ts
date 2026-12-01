@@ -40,10 +40,12 @@ function getRenewsAt(subscription: Stripe.Subscription): Date | null {
   return periodEnd > 0 ? new Date(periodEnd * 1000) : null;
 }
 
-function isWatchSubscription(subscription: Stripe.Subscription, priceId: string): boolean {
+/** Both Watch prices count: $497 founding (incl. founding renewals) and $997 standard. */
+export function isWatchSubscription(subscription: Pick<Stripe.Subscription, "metadata" | "items">, priceIds: string[]): boolean {
+  const known = priceIds.filter(Boolean);
   return (
     subscription.metadata.beacon_offering === OFFERING_KEY ||
-    subscription.items.data.some((item) => item.price.id === priceId)
+    subscription.items.data.some((item) => known.includes(item.price.id))
   );
 }
 
@@ -86,6 +88,7 @@ interface WatchWebhookConfig {
   billingMode: WatchBillingMode;
   secretKey: string;
   priceId: string;
+  standardPriceId: string;
   webhookSecret: string;
 }
 
@@ -121,7 +124,7 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
           if (!subscriptionId) break;
 
           const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-          if (!isWatchSubscription(subscription, config.priceId)) break;
+          if (!isWatchSubscription(subscription, [config.priceId, config.standardPriceId])) break;
 
           const customer = await stripe.customers.retrieve(stripeObjectId(subscription.customer) ?? "");
           if (customer.deleted || !customer.email) {
@@ -157,7 +160,7 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
           if (!subscriptionId) break;
 
           const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-          if (!isWatchSubscription(subscription, config.priceId)) break;
+          if (!isWatchSubscription(subscription, [config.priceId, config.standardPriceId])) break;
           await updateWatchEnrollmentStatus(subscription.id, "past_due", getRenewsAt(subscription));
           const customer = await stripe.customers.retrieve(stripeObjectId(subscription.customer) ?? "");
           if (customer.deleted || !customer.email) throw new Error(`Watch subscription ${subscription.id} has no usable customer email.`);
@@ -177,7 +180,7 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
         case "customer.subscription.updated":
         case "customer.subscription.deleted": {
           const subscription = event.data.object as Stripe.Subscription;
-          if (!isWatchSubscription(subscription, config.priceId)) break;
+          if (!isWatchSubscription(subscription, [config.priceId, config.standardPriceId])) break;
           const notificationStatus = mapSubscriptionStatus(subscription.status);
           await updateWatchEnrollmentStatus(subscription.id, notificationStatus, getRenewsAt(subscription));
           const customer = await stripe.customers.retrieve(stripeObjectId(subscription.customer) ?? "");
@@ -227,6 +230,7 @@ export function registerWatchStripeWebhook(app: Express) {
     billingMode: "live",
     secretKey: ENV.stripeSecretKey,
     priceId: ENV.stripeWatchAnnualPriceId,
+    standardPriceId: ENV.stripeWatchStandardPriceId,
     webhookSecret: ENV.stripeWatchWebhookSecret,
   });
 }
@@ -238,6 +242,7 @@ export function registerWatchStripeTestWebhook(app: Express) {
     billingMode: "test",
     secretKey: ENV.stripeTestSecretKey,
     priceId: ENV.stripeTestWatchAnnualPriceId,
+    standardPriceId: ENV.stripeTestWatchStandardPriceId,
     webhookSecret: ENV.stripeTestWatchWebhookSecret,
   });
 }

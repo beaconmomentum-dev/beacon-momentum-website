@@ -15,6 +15,11 @@
 import { Link, useParams } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowLeft, CheckCircle2, ExternalLink } from "lucide-react";
+import { watchRateAt } from "@shared/watchRate";
+
+/** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
+const WATCH_RATE = watchRateAt();
+
 
 const MENTOR_PHOTOS: Record<string, string> = {
   life:    "/images/mentor-life.webp",
@@ -544,13 +549,13 @@ export default function PillarPage() {
                 Annual Membership
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-display text-6xl text-[#2C2416]">$497</span>
+                <span className="font-display text-6xl text-[#2C2416]">{WATCH_RATE.price}</span>
                 <span className="text-[#9B8E7E] font-ui">/year</span>
               </div>
               <p className="text-sm mb-1" style={{ color: pillar.color }}>
-                About $41/month — annual commitment
+                {WATCH_RATE.founding ? "About $41/month" : "About $83/month"} — annual commitment
               </p>
-              <p className="text-sm text-[#6B5E4E] mb-1">Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997.</p>
+              <p className="text-sm text-[#6B5E4E] mb-1">{WATCH_RATE.rateLine}</p>
               <p className="text-sm text-[#6B5E4E] mb-8">Full membership access from day one. No hidden tiers or competing plans.</p>
               <ul className="space-y-3 mb-10">
                 {[

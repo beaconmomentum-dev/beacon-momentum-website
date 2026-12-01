@@ -2,6 +2,11 @@ import { Link } from "wouter";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
+import { watchRateAt } from "@shared/watchRate";
+
+/** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
+const WATCH_RATE = watchRateAt();
+
 
 const COLORS = {
   deep: "#162433",
@@ -17,7 +22,7 @@ const membershipCommitments = [
   {
     number: "01",
     title: "A clear annual membership",
-    body: "Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997. It is a membership purchase—not an investment, ownership interest, or promise of a financial outcome.",
+    body: `${WATCH_RATE.rateLine} It is a membership purchase—not an investment, ownership interest, or promise of a financial outcome.`,
   },
   {
     number: "02",
@@ -37,8 +42,8 @@ const questions = [
     answer: "The Watch includes member access to Beacon curriculum pathways, practical operating guides, community structure, and the recurring Watch Brief Premium member benefit. The exact member experience is shown before secure enrollment.",
   },
   {
-    question: "What happens after the Founding Year period?",
-    answer: "Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997. A member who remains continuously active and paid keeps the $497 renewal rate.",
+    question: WATCH_RATE.founding ? "What happens after the Founding Year period?" : "What do Founding Year members pay?",
+    answer: `${WATCH_RATE.rateLine} A founding member who remains continuously active and paid keeps the $497 renewal rate.`,
   },
   {
     question: "Is The Watch an investment or a business opportunity?",
@@ -96,7 +101,7 @@ export default function TheWatchPage() {
           >
             <BeaconRouteLockup
               compact
-              descriptor="The Watch · Founding Year"
+              descriptor={WATCH_RATE.founding ? "The Watch · Founding Year" : "The Watch"}
               mutedColor={COLORS.mist}
               textColor={COLORS.parchment}
             />
@@ -137,7 +142,7 @@ export default function TheWatchPage() {
                 <span>42°34′ N / 73°09′ W · Cheshire, MA</span>
               </div>
               <div style={{ marginTop: "2.25rem" }}>
-                <FieldLabel>The Watch · Founding Year</FieldLabel>
+                <FieldLabel>{WATCH_RATE.founding ? "The Watch · Founding Year" : "The Watch"}</FieldLabel>
                 <h1
                   style={{
                     fontFamily: "var(--beacon-display)",
@@ -183,7 +188,7 @@ export default function TheWatchPage() {
                       textTransform: "uppercase",
                     }}
                   >
-                    Review Founding Year enrollment
+                    {WATCH_RATE.founding ? "Review Founding Year enrollment" : "Review Watch enrollment"}
                   </Link>
                   <a
                     href="#membership"
@@ -216,7 +221,7 @@ export default function TheWatchPage() {
               </div>
               <div style={{ alignSelf: "end" }}>
                 <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1.08rem", lineHeight: 1.8, margin: 0 }}>
-                  Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997. We state the
+                  {WATCH_RATE.rateLine} We state the
                   membership, access, renewal terms, and boundaries plainly before you enroll—because a good decision
                   does not need a pressure trick.
                 </p>
@@ -272,7 +277,7 @@ export default function TheWatchPage() {
 
         <section style={{ background: "linear-gradient(130deg, #223345, #162433)", padding: "clamp(4.5rem, 9vw, 8rem) 0" }}>
           <div className="container" style={{ maxWidth: "1100px" }}>
-            <FieldLabel>Founding Year enrollment</FieldLabel>
+            <FieldLabel>{WATCH_RATE.founding ? "Founding Year enrollment" : "Watch enrollment"}</FieldLabel>
             <h2 style={{ fontSize: "clamp(2.4rem, 5vw, 5.2rem)", lineHeight: 1.02, margin: "1rem 0 0", maxWidth: "860px" }}>
               If the work is useful to you, choose your post for the year ahead.
             </h2>

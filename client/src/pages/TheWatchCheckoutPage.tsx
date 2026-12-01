@@ -11,6 +11,11 @@ import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { watchRateAt } from "@shared/watchRate";
+
+/** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
+const WATCH_RATE = watchRateAt();
+
 
 const C = {
   deep: "#071523",
@@ -107,7 +112,7 @@ function PaymentForm({ email, subscriptionId }: { email: string; subscriptionId:
           fontSize: "0.78rem",
         }}
       >
-        {status === "submitting" ? "Confirming secure payment…" : "Confirm $497 annual enrollment"}
+        {status === "submitting" ? "Confirming secure payment…" : `Confirm ${WATCH_RATE.price} annual enrollment`}
       </button>
       <p style={{ margin: 0, color: C.mist, fontSize: "0.78rem", lineHeight: 1.6 }}>
         Card data is entered through Stripe’s secure payment fields. Beacon Momentum never receives or stores full card details.
@@ -119,7 +124,7 @@ function PaymentForm({ email, subscriptionId }: { email: string; subscriptionId:
 export default function TheWatchCheckoutPage() {
   usePageMeta({
     title: "The Watch secure enrollment",
-    description: "Complete secure annual enrollment for The Watch, Beacon Momentum's $497 annual membership.",
+    description: `Complete secure annual enrollment for The Watch, Beacon Momentum's ${WATCH_RATE.price} annual membership.`,
     url: "/the-watch/checkout",
   });
 
@@ -173,10 +178,12 @@ export default function TheWatchCheckoutPage() {
       <section style={{ padding: "clamp(3rem, 7vw, 6rem) 0", background: "radial-gradient(circle at 82% 7%, rgba(212,169,77,0.15), transparent 27%), linear-gradient(135deg, #071523 0%, #0D263B 100%)" }}>
         <div className="container watch-checkout-layout" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(320px, 0.9fr)", gap: "clamp(2rem, 6vw, 5rem)", alignItems: "start" }}>
           <div>
-            <p style={{ color: C.amber, textTransform: "uppercase", letterSpacing: "0.17em", fontSize: "0.72rem", fontWeight: 800, margin: "0 0 1rem" }}>Founding Year enrollment</p>
+            <p style={{ color: C.amber, textTransform: "uppercase", letterSpacing: "0.17em", fontSize: "0.72rem", fontWeight: 800, margin: "0 0 1rem" }}>{WATCH_RATE.founding ? "Founding Year enrollment" : "Annual enrollment"}</p>
             <h1 style={{ maxWidth: "760px", margin: 0, fontFamily: "Georgia, serif", fontSize: "clamp(2.5rem, 5.5vw, 4.6rem)", fontWeight: 500, lineHeight: 1.03, letterSpacing: "-0.035em" }}>Take your post for the year ahead.</h1>
             <p style={{ maxWidth: "650px", margin: "1.5rem 0 0", color: C.mist, fontSize: "1.08rem", lineHeight: 1.75 }}>
-              This is a Beacon-controlled Founding Year annual enrollment. Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997. Your $497 rate stays with uninterrupted, paid renewals.
+              {WATCH_RATE.founding
+                ? `This is a Beacon-controlled Founding Year annual enrollment. ${WATCH_RATE.rateLine} Your $497 rate stays with uninterrupted, paid renewals.`
+                : `This is a Beacon-controlled annual enrollment. ${WATCH_RATE.rateLine}`}
             </p>
             <div style={{ marginTop: "2rem", padding: "1.25rem", borderLeft: `2px solid ${C.amber}`, background: "rgba(247,241,229,0.045)" }}>
               <p style={{ margin: 0, color: C.cream, lineHeight: 1.65 }}><strong>What begins here:</strong> Sentinel membership, the Beacon Venture Execution Sprint, Watch Brief Premium member benefit, Pathfinder Assessment, resource library, and the current execution field kit.</p>
@@ -186,10 +193,10 @@ export default function TheWatchCheckoutPage() {
           <aside style={{ background: "rgba(13,38,59,0.92)", border: `1px solid ${C.line}`, padding: "clamp(1.25rem, 3vw, 2.25rem)", boxShadow: "0 24px 80px rgba(0,0,0,0.25)" }}>
             <p style={{ margin: 0, color: C.amber, textTransform: "uppercase", letterSpacing: "0.15em", fontSize: "0.69rem", fontWeight: 800 }}>Annual membership</p>
             <div style={{ margin: "0.55rem 0 0", display: "flex", alignItems: "baseline", gap: "0.4rem" }}>
-              <strong style={{ color: C.cream, fontSize: "2.7rem", letterSpacing: "-0.05em" }}>$497</strong>
+              <strong style={{ color: C.cream, fontSize: "2.7rem", letterSpacing: "-0.05em" }}>{WATCH_RATE.price}</strong>
               <span style={{ color: C.mist }}>/ year</span>
             </div>
-            <p style={{ margin: "0.65rem 0 1.5rem", color: C.mist, fontSize: "0.9rem", lineHeight: 1.65 }}>No free trial. One annual membership. Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997. Earned stages are not separate purchases.</p>
+            <p style={{ margin: "0.65rem 0 1.5rem", color: C.mist, fontSize: "0.9rem", lineHeight: 1.65 }}>No free trial. One annual membership. {WATCH_RATE.rateLine} Earned stages are not separate purchases.</p>
 
             {!checkout && (
               <form onSubmit={beginPayment} style={{ display: "grid", gap: "1rem" }}>

@@ -3,6 +3,11 @@ import { Link } from "wouter";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
 import LightSongs from "@/components/LightSongs";
+import { watchRateAt } from "@shared/watchRate";
+
+/** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
+const WATCH_RATE = watchRateAt();
+
 
 const LABS_URL = "https://beaconlabs.ai";
 
@@ -120,8 +125,8 @@ export default function Home() {
               <aside className="home-hero-aside">
                 <p>THE WATCH · FOUNDING RATE</p>
                 <h2>One year to build a steadier way of working.</h2>
-                <div><span>$497</span><small>per year</small></div>
-                <p>Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997. Every term is on the page before you pay.</p>
+                <div><span>{WATCH_RATE.price}</span><small>per year</small></div>
+                <p>{WATCH_RATE.rateLine} Every term is on the page before you pay.</p>
                 <Link href="/the-watch">See what The Watch holds <ArrowRight size={15} /></Link>
               </aside>
             </div>
@@ -165,7 +170,7 @@ export default function Home() {
                 <p className="home-eyebrow">A practical place to keep going</p>
                 <h2>The lighthouse is lit.<br /><em>Take your post for the year ahead.</em></h2>
                 <p className="home-watch-copy">The Watch is Beacon’s annual membership for people who want more than an occasional article or a generic course library. It gives you a practical place to learn, organize what matters, and build an operating rhythm that stays human.</p>
-                <PrimaryLink href="/the-watch" inverted>Review Founding Year enrollment</PrimaryLink>
+                <PrimaryLink href="/the-watch" inverted>{WATCH_RATE.founding ? "Review Founding Year enrollment" : "Review Watch enrollment"}</PrimaryLink>
               </div>
               <div className="home-watch-benefits">
                 {watchBenefits.map((benefit) => <article key={benefit.number}>

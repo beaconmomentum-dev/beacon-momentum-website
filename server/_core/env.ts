@@ -16,13 +16,18 @@ export const ENV = {
   /** Server-only Stripe credentials for Beacon-controlled The Watch enrollment. */
   stripeSecretKey: process.env.STRIPE_SECRET_KEY ?? "",
   stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY ?? "",
+  /** $497/yr founding price, sold until 2027-01-01 00:00 America/New_York. */
   stripeWatchAnnualPriceId: process.env.STRIPE_WATCH_ANNUAL_PRICE_ID ?? "",
+  /** $997/yr standard price, sold from 2027-01-01 00:00 America/New_York. */
+  stripeWatchStandardPriceId: process.env.STRIPE_WATCH_STANDARD_PRICE_ID ?? "",
   stripeWatchWebhookSecret: process.env.STRIPE_WATCH_WEBHOOK_SECRET ?? "",
   /** Server-only Stripe test-mode credentials used exclusively by the internal Watch lifecycle verification path. */
   stripeTestSecretKey: process.env.STRIPE_TEST_SECRET_KEY ?? "",
   stripeTestPublishableKey: process.env.STRIPE_TEST_PUBLISHABLE_KEY ?? "",
   stripeTestWatchAnnualPriceId:
     process.env.STRIPE_TEST_WATCH_ANNUAL_PRICE_ID ?? "",
+  stripeTestWatchStandardPriceId:
+    process.env.STRIPE_TEST_WATCH_STANDARD_PRICE_ID ?? "",
   stripeTestWatchWebhookSecret:
     process.env.STRIPE_TEST_WATCH_WEBHOOK_SECRET ?? "",
   /** SendGrid API key for other existing transactional notifications. */

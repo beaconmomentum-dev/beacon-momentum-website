@@ -10,6 +10,7 @@ import Stripe from "stripe";
 import { z } from "zod/v4";
 import { ENV } from "../_core/env";
 import { publicProcedure, router } from "../_core/trpc";
+import { type WatchRateTier, WATCH_STANDARD_RATE_STARTS_AT, watchRateAt } from "../../shared/watchRate";
 
 const OFFERING_KEY = "the_watch_founding_year_2026";
 type BillingMode = "live" | "test";
@@ -18,9 +19,24 @@ interface WatchCheckoutConfig {
   mode: BillingMode;
   secretKey: string;
   publishableKey: string;
-  priceId: string;
+  /** $497/yr founding price: sold before 2027-01-01 00:00 America/New_York. */
+  foundingPriceId: string;
+  /** $997/yr standard price: sold from 2027-01-01 00:00 America/New_York. */
+  standardPriceId: string;
   webhookSecret: string;
   enrollmentSource: string;
+  /** Injectable clock for tests. */
+  now?: () => number;
+}
+
+const EXPECTED_AMOUNT: Record<WatchRateTier, number> = { FOUNDING_497: 49_700, STANDARD_997: 99_700 };
+
+function currentTier(config: WatchCheckoutConfig): WatchRateTier {
+  return watchRateAt(config.now ? config.now() : Date.now()).tier;
+}
+
+function priceIdForTier(config: WatchCheckoutConfig, tier: WatchRateTier) {
+  return tier === "FOUNDING_497" ? config.foundingPriceId : config.standardPriceId;
 }
 
 function getStripeClient(config: WatchCheckoutConfig) {
@@ -33,27 +49,30 @@ function getStripeClient(config: WatchCheckoutConfig) {
   return new Stripe(config.secretKey);
 }
 
-function getPriceId(config: WatchCheckoutConfig) {
-  if (!config.priceId) {
+function getPriceId(config: WatchCheckoutConfig, tier: WatchRateTier) {
+  const priceId = priceIdForTier(config, tier);
+  if (!priceId) {
     throw new TRPCError({
       code: "PRECONDITION_FAILED",
       message: "The Watch enrollment is not configured yet. Please contact support@beaconmomentum.com.",
     });
   }
-  return config.priceId;
+  return priceId;
 }
 
-async function verifyFoundingYearPrice(stripe: Stripe, priceId: string) {
+/** The configured Stripe price must match the rate that applies today: $497 before the switch, $997 after. */
+export async function verifyWatchPriceForTier(stripe: Pick<Stripe, "prices">, priceId: string, tier: WatchRateTier) {
   const price = await stripe.prices.retrieve(priceId);
   const isExpectedAnnualPrice =
     price.active &&
     price.currency.toLowerCase() === "usd" &&
-    price.unit_amount === 49_700 &&
+    price.unit_amount === EXPECTED_AMOUNT[tier] &&
     price.recurring?.interval === "year" &&
     price.recurring.interval_count === 1;
 
   if (!isExpectedAnnualPrice) {
-    console.error("[Watch checkout] Configured price did not match the approved Founding Year annual terms", {
+    console.error("[Watch checkout] Configured price did not match the approved annual terms for today", {
+      tier,
       priceId: price.id,
       active: price.active,
       currency: price.currency,
@@ -77,19 +96,26 @@ function getStripeCustomerId(customer: Stripe.Customer | Stripe.DeletedCustomer)
   return customer.id;
 }
 
-function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
+export function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
   return router({
   /** A publishable key is safe to expose; secrets and price IDs never leave the server. */
-  publicConfig: publicProcedure.query(() => ({
-    ready: Boolean(
-      config.publishableKey &&
-        config.secretKey &&
-        config.priceId &&
-        config.webhookSecret
-    ),
-    publishableKey: config.publishableKey || null,
-    priceLabel: "$497 USD / year",
-  })),
+  publicConfig: publicProcedure.query(() => {
+    const rate = watchRateAt(config.now ? config.now() : Date.now());
+    return {
+      ready: Boolean(
+        config.publishableKey &&
+          config.secretKey &&
+          priceIdForTier(config, rate.tier) &&
+          config.webhookSecret
+      ),
+      publishableKey: config.publishableKey || null,
+      priceLabel: rate.priceLabel,
+      rateTier: rate.tier,
+      founding: rate.founding,
+      rateLine: rate.rateLine,
+      standardRateStartsAt: WATCH_STANDARD_RATE_STARTS_AT,
+    };
+  }),
 
   /**
    * Creates an incomplete annual subscription and returns only the invoice
@@ -106,10 +132,12 @@ function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
     )
     .mutation(async ({ input }) => {
       const stripe = getStripeClient(config);
-      const priceId = getPriceId(config);
+      // The date is the only switch: decided once, server-side, per enrollment attempt.
+      const tier = currentTier(config);
+      const priceId = getPriceId(config, tier);
 
       try {
-        await verifyFoundingYearPrice(stripe, priceId);
+        await verifyWatchPriceForTier(stripe, priceId, tier);
         const matchingCustomers = await stripe.customers.list({ email: input.email, limit: 1 });
         const customer = matchingCustomers.data[0]
           ? matchingCustomers.data[0]
@@ -131,14 +159,16 @@ function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
             payment_behavior: "default_incomplete",
             payment_settings: { save_default_payment_method: "on_subscription" },
             metadata: {
+              // Keep this key: Beacon Community fulfils on-site enrollments by it (both rates).
               beacon_offering: OFFERING_KEY,
-              founding_year: "2026",
+              rate_tier: tier,
+              ...(tier === "FOUNDING_497" ? { founding_year: "2026" } : {}),
               billing_mode: config.mode,
               enrollment_source: config.enrollmentSource,
             },
             expand: ["latest_invoice.confirmation_secret"],
           },
-          { idempotencyKey: `watch-${config.mode}-enrollment-${input.checkoutAttemptId}` }
+          { idempotencyKey: `watch-${config.mode}-enrollment-${tier}-${input.checkoutAttemptId}` }
         );
 
         const invoice =
@@ -178,7 +208,8 @@ export const watchCheckoutRouter = createWatchCheckoutRouter({
   mode: "live",
   secretKey: ENV.stripeSecretKey,
   publishableKey: ENV.stripePublishableKey,
-  priceId: ENV.stripeWatchAnnualPriceId,
+  foundingPriceId: ENV.stripeWatchAnnualPriceId,
+  standardPriceId: ENV.stripeWatchStandardPriceId,
   webhookSecret: ENV.stripeWatchWebhookSecret,
   enrollmentSource: "beaconmomentum.com/the-watch",
 });
@@ -191,7 +222,8 @@ export const watchTestCheckoutRouter = createWatchCheckoutRouter({
   mode: "test",
   secretKey: ENV.stripeTestSecretKey,
   publishableKey: ENV.stripeTestPublishableKey,
-  priceId: ENV.stripeTestWatchAnnualPriceId,
+  foundingPriceId: ENV.stripeTestWatchAnnualPriceId,
+  standardPriceId: ENV.stripeTestWatchStandardPriceId,
   webhookSecret: ENV.stripeTestWatchWebhookSecret,
   enrollmentSource: "beaconmomentum.com/_ops/the-watch/test-checkout",
 });

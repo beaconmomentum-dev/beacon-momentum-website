@@ -1,3 +1,5 @@
+import { watchRateAt } from "./watchRate";
+
 export const BEACON_SITE_URL = "https://beaconmomentum.com";
 export const BEACON_SITE_NAME = "Beacon Momentum";
 export const DEFAULT_SOCIAL_IMAGE = `${BEACON_SITE_URL}/images/home/beacon-routeboard-hero.webp`;
@@ -429,12 +431,12 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/the-watch": {
     title: "The Watch",
     description:
-      "The Watch is Beacon Momentum's $497 annual membership for practical systems, public intelligence, and durable operating capability.",
+      "The Watch is Beacon Momentum's annual membership for practical systems, public intelligence, and durable operating capability.",
   },
   "/the-watch/checkout": {
     title: "The Watch Secure Enrollment",
     description:
-      "Complete secure annual enrollment for The Watch, Beacon Momentum's $497 annual membership.",
+      "Complete secure annual enrollment for The Watch, Beacon Momentum's annual membership.",
     robots: "noindex, follow",
   },
   "/the-watch/confirmation": {
@@ -540,12 +542,28 @@ function replaceTag(
 }
 
 /**
+ * The static entry document keeps the founding offer with priceValidUntil
+ * 2026-12-31. Document HTML is rendered per request, so after the New York
+ * switch the same offer is rewritten to the $997 annual price and the expired
+ * founding validity date is removed.
+ */
+export function applyWatchOfferStructuredData(template: string, now?: number): string {
+  const rate = watchRateAt(now);
+  if (rate.founding) return template;
+  return template.replace(
+    /"name": "Beacon Momentum Membership",\s*"price": "497",\s*"priceCurrency": "USD",\s*"priceValidUntil": "2026-12-31",/,
+    `"name": "Beacon Momentum Membership",\n        "price": "997",\n        "priceCurrency": "USD",`,
+  );
+}
+
+/**
  * Injects route metadata into the initial server response so non-JavaScript
  * crawlers receive self-referential SEO and social metadata before hydration.
  */
 export function renderRouteMetadata(
   template: string,
   pathname: string,
+  now?: number,
 ): string {
   const path = normalizePath(pathname);
   const metadata = getRouteMetadata(path);
@@ -624,5 +642,5 @@ export function renderRouteMetadata(
     /<link rel="canonical" href="[^"]*"\s*\/>/i,
     `<link rel="canonical" href="${canonical}" />`,
   );
-  return html;
+  return applyWatchOfferStructuredData(html, now);
 }

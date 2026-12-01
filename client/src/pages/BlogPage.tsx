@@ -28,6 +28,11 @@ import { SYSTEM_SHOULD_LEAVE_YOU_STRONGER_SUMMARIES } from "@/data/systemShouldL
 import { SIGNAL_DRAFTS_2026_11_26_SUMMARIES } from "@/data/signalDrafts20261126";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { applySignalArchiveDates } from "@/data/signalArchiveSchedule";
+import { watchRateAt } from "@shared/watchRate";
+
+/** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
+const WATCH_RATE = watchRateAt();
+
 
 // ─── Hero image ────────────────────────────────────────────────────────────────
 const BLOG_HERO_IMG = "/images/beacon_hero.webp";
@@ -1602,14 +1607,14 @@ function BeaconBriefStrip() {
                 textDecoration: "none",
               }}
             >
-              Explore The Watch · $497/year{" "}
+              Explore The Watch · {WATCH_RATE.price}/year{" "}
               <ArrowRight
                 size={13}
                 style={{ display: "inline", verticalAlign: "-2px" }}
               />
             </a>
             <p style={{ color: "rgba(250,248,244,0.72)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.8rem", margin: "0.5rem 0 0" }}>
-              Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997.
+              {WATCH_RATE.rateLine}
             </p>
           </div>
         </div>
