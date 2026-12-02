@@ -96,6 +96,12 @@ async function startServer() {
     res.redirect(308, `/signal/${req.params.slug}${legacySearch(req)}`);
   });
 
+  // Dec 2, 2026: Watch Brief Premium ($27/month) retired. Archive, do not delete,
+  // the page component under archive/watch-brief-premium-2026-12-02/.
+  app.get(["/watch-brief-premium", "/watch-brief-premium/"], (req, res) => {
+    res.redirect(301, `https://beaconmomentum.com/signal${legacySearch(req)}`);
+  });
+
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);
   } else {

@@ -1578,7 +1578,7 @@ function BeaconBriefStrip() {
             }}
           >
             <a
-              href="/watch-brief-premium"
+              href="/signal"
               style={{
                 color: "var(--beacon-amber-light)",
                 fontFamily: "'Outfit', system-ui, sans-serif",
@@ -1589,7 +1589,7 @@ function BeaconBriefStrip() {
                 textDecoration: "none",
               }}
             >
-              Explore Watch Brief Premium · $27/month{" "}
+              Read the public Signal{" "}
               <ArrowRight
                 size={13}
                 style={{ display: "inline", verticalAlign: "-2px" }}

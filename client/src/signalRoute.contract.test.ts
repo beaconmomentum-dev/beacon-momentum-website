@@ -21,6 +21,9 @@ describe("The Signal canonical route contract", () => {
     expect(server).toContain('res.redirect(308, `/signal${legacySearch(req)}`)');
     expect(server).toContain('app.get("/blog/:slug", (req, res) => {');
     expect(server).toContain('res.redirect(308, `/signal/${req.params.slug}${legacySearch(req)}`)');
+    expect(app).not.toContain('path="/watch-brief-premium"');
+    expect(server).toContain('app.get(["/watch-brief-premium", "/watch-brief-premium/"], (req, res) => {');
+    expect(server).toContain('res.redirect(301, `https://beaconmomentum.com/signal${legacySearch(req)}`)');
   });
 
   it("uses Signal for public navigation, editorial links, canonical metadata, and discovery surfaces", () => {
@@ -29,7 +32,7 @@ describe("The Signal canonical route contract", () => {
     const index = source("client/src/pages/BlogPage.tsx");
     const article = source("client/src/pages/BlogArticlePage.tsx");
     const resources = source("client/src/pages/ResourcesPage.tsx");
-    const premium = source("client/src/pages/WatchBriefPremiumPage.tsx");
+    const premium = source("archive/watch-brief-premium-2026-12-02/WatchBriefPremiumPage.tsx");
     const sitemap = source("client/public/sitemap.xml");
     const html = source("client/index.html");
 
@@ -41,6 +44,8 @@ describe("The Signal canonical route contract", () => {
     expect(article).toContain('href="/signal"');
     expect(resources).toContain('href: "/signal"');
     expect(premium).toContain('href="/signal"');
+    expect(index).toContain("Read the public Signal");
+    expect(index).toContain('href="/signal"');
     expect(sitemap).toContain("https://beaconmomentum.com/signal");
     expect(sitemap).not.toContain("https://beaconmomentum.com/blog");
     expect(html).toContain("https://beaconmomentum.com/signal?q={search_term_string}");

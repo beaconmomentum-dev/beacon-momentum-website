@@ -146,7 +146,7 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/pricing": {
     title: "Choose Your Beacon Route",
     description:
-      "Compare distinct Beacon membership, public-intelligence, and organization-system routes with clear scope, boundaries, and no assumed cross-property transfer.",
+      "Compare distinct Beacon membership and organization-system routes with clear scope, boundaries, and no assumed cross-property transfer.",
   },
   "/ReadinessMap": {
     title: "The Readiness Map",
@@ -454,11 +454,6 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: "The Watch Member Cohort",
     description: "The Watch member cohort workspace.",
     robots: "noindex, follow",
-  },
-  "/watch-brief-premium": {
-    title: "Watch Brief Premium",
-    description:
-      "Beacon Momentum's premium operating dossier for members who want a concise, recurring intelligence brief.",
   },
 };
 

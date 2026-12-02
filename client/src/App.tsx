@@ -46,9 +46,6 @@ const TheWatchTestConfirmationPage = lazy(
 );
 const TheWatchIntakePage = lazy(() => import("@/pages/TheWatchIntakePage"));
 const CohortDashboardPage = lazy(() => import("@/pages/CohortDashboardPage"));
-const WatchBriefPremiumPage = lazy(
-  () => import("@/pages/WatchBriefPremiumPage"),
-);
 const HowBeaconWorksPage = lazy(() => import("@/pages/HowBeaconWorksPage"));
 const FoundationYearPage = lazy(() => import("@/pages/FoundationYearPage"));
 const FounderNotePage = lazy(() => import("@/pages/FounderNotePage"));
@@ -175,7 +172,6 @@ function Router() {
         component={CommunityBuildSocialPage}
       />
       <Route path="/field-notes" component={DigitalRampUpFieldNotesIndexPage} />
-      <Route path="/watch-brief-premium" component={WatchBriefPremiumPage} />
       <Route path="/how-beacon-works" component={HowBeaconWorksPage} />
       <Route path="/foundation" component={FoundationYearPage} />
       <Route path="/foundation/founders-note" component={FounderNotePage} />

@@ -31,7 +31,7 @@ describe("Phase 2 one-design-system contract", () => {
     expect(watch).toContain("WATCH_RATE.rateLine");
     expect(source("shared/watchRate.ts")).toContain("Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997.");
     expect(watch).toContain("not an investment");
-    expect(pricing).toContain("Three routes, held apart on purpose");
+    expect(pricing).toContain("Two routes, held apart on purpose");
     expect(pricing).toContain("Accounts, submitted details, payment information, and access do not transfer automatically");
     expect(pricing).toContain("Visit Beacon Labs for a Signal Check");
   });

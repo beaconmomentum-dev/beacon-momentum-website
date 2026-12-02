@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const clientRoot = path.resolve(import.meta.dirname, "..");
+const repoRoot = path.resolve(import.meta.dirname, "../../..");
 const sources = [
   "lib/ghl.ts",
   "pages/Assessment.tsx",
@@ -11,8 +12,13 @@ const sources = [
   "pages/DigitalGrandpaPage.tsx",
   "pages/StarterPackPage.tsx",
   "pages/TheWatchIntakePage.tsx",
-  "pages/WatchBriefPremiumPage.tsx",
 ].map(file => fs.readFileSync(path.join(clientRoot, file), "utf8"));
+sources.push(
+  fs.readFileSync(
+    path.join(repoRoot, "archive/watch-brief-premium-2026-12-02/WatchBriefPremiumPage.tsx"),
+    "utf8",
+  ),
+);
 
 describe("public capture credential boundary", () => {
   it("keeps HighLevel credentials and direct CRM endpoints out of browser source", () => {

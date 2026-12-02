@@ -39,7 +39,7 @@ const membershipCommitments = [
 const questions = [
   {
     question: "What does membership include?",
-    answer: "The Watch includes member access to Beacon curriculum pathways, practical operating guides, community structure, and the recurring Watch Brief Premium member benefit. The exact member experience is shown before secure enrollment.",
+    answer: "The Watch includes member access to Beacon curriculum pathways, practical operating guides, community structure, and the Watch's editorial brief as a member benefit. The exact member experience is shown before secure enrollment.",
   },
   {
     question: WATCH_RATE.founding ? "What happens after the Founding Year period?" : "What do Founding Year members pay?",
