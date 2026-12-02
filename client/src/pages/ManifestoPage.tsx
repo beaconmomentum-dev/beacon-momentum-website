@@ -231,6 +231,25 @@ export default function ManifestoPage() {
 
         <Divider />
 
+        {/* ── REBUILDING ───────────────────────────────────────────────────── */}
+        <Prose id="rebuilding">
+          <SectionHeading>Rebuilding, Person by Person and Place by Place</SectionHeading>
+          <P>I was born on November 24, 1962. Two days before my first birthday, President Kennedy was killed. I don't remember it. But I grew up in the country that came after, through the sixties and seventies, and I have come to believe that the day shaped my childhood the way it shaped a great many others. People have argued for sixty years about who and why. I am not going to settle that here, and nothing I say next depends on it. What I know is what it did to a boy's sense of whether the grown-ups were steady.</P>
+          <P>My mother died on August 21, 1976, when I was thirteen. I was on my own before I turned eighteen, and I joined the Navy in 1981. Later I worked in insurance and investment banking with John Hancock, and I built my own business and did well. Then I made choices that brought it all down. At nearly forty-one, I self-condemned. I served fourteen years in prison. I was released in 2017. For the next four years, including through COVID, I served families in Durham, North Carolina, alongside the Grace House re-entry ministry.</P>
+          <P>I have spent a lot of time asking why I keep being drawn to people in the middle of a hard change. I used to say it was my work. I see now that it goes deeper. A boy who lost his footing early, and then lost it again as a man, learns to recognize the look of someone who is between one life and the next. I don't need to know why you are in transition. A job gone. A prison door. A funeral. A diagnosis. A machine that learned your trade. The cause matters less to me than the next step.</P>
+          <P>So here is what Beacon stands on.</P>
+          <Emphasis>You are not powerless. You may be tired, and you may be starting late. Neither one is the same thing.</Emphasis>
+          <P>Rebuilding starts small and local. A person, then a household, then a block, a congregation, a town. A country is what those add up to.</P>
+          <P>Ownership steadies people. A skill, a home, a trade, your own judgment, your own information.</P>
+          <P>Plain talk is a kindness. We will say what a thing is, the long way if it needs it.</P>
+          <P>The children coming up deserve to look ahead and hope. We build for them, one board at a time, the way you build a porch.</P>
+          <P>That is why the work looks the way it does. The Porch Light Library is written for the hours when someone is starting over. The Watch is a year of steady practice beside others who are doing the same. Both grew out of Durham. At Grace House, the people we served returned to prison at 7–8%, against North Carolina's 55–60%. I don't claim a formula. I claim that when people are given dignity, a plain path, and someone who stays, they can rebuild.</P>
+          <P>This holds whoever you voted for. Hard seasons don't ask first.</P>
+          <P>Connected, never pushed. Take what helps and leave the rest. There is no countdown here. We keep the light. You steer.</P>
+        </Prose>
+
+        <Divider />
+
         {/* ── WHAT BEACON IS ───────────────────────────────────────────────── */}
         <Prose id="what-beacon-is">
           <SectionHeading>What Beacon Is</SectionHeading>
