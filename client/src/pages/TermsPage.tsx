@@ -36,7 +36,7 @@ export default function TermsPage() {
             Terms of Use
           </h1>
           <p style={{ fontFamily: "'Outfit', system-ui, sans-serif", fontWeight: 300, fontSize: "0.8rem", color: "var(--beacon-charcoal-mid)", marginBottom: "3rem", letterSpacing: "0.04em" }}>
-            Last updated: June 13, 2026 &nbsp;·&nbsp; Effective: June 13, 2026
+            Last updated: December 5, 2026 &nbsp;·&nbsp; Effective: June 13, 2026
           </p>
 
           <div style={{ fontFamily: "'Lora', Georgia, serif", fontWeight: 400, fontSize: "1rem", lineHeight: 1.85, color: "var(--beacon-charcoal-mid)" }}>
@@ -55,13 +55,13 @@ export default function TermsPage() {
 
             <h2 style={h2Style}>2. Educational Purpose and Disclaimer</h2>
             <p style={pStyle}>
-              Beacon Momentum provides educational content, tools, assessments, and programs designed to support personal and professional development in the context of technological change. All content on the Services — including articles, assessments, course materials, coaching frameworks, and community resources — is provided for educational and informational purposes only.
+              Beacon Momentum provides educational content, tools, assessments, and programs designed to support personal and professional development in the context of technological change. All content on the Services — including articles, assessments, course materials, lessons from AI presenters, written lessons, and community resources — is provided for educational and informational purposes only.
             </p>
             <p style={pStyle}>
               <strong>Nothing on the Services constitutes financial, investment, legal, medical, psychological, or professional advice of any kind.</strong> Results described in Beacon content reflect individual experiences and are not guarantees of outcomes. Your results will depend on your individual circumstances, effort, and application of the material.
             </p>
             <p style={pStyle}>
-              Beacon Trading (beacontrading.ai) is an educational simulation platform. All trading activity on that platform is simulated and does not involve real financial transactions, real currency, or real securities. Beacon Trading content does not constitute investment advice or a recommendation to buy, sell, or hold any financial instrument.
+              Beacon Trading (beacontrading.ai) teaches trading concepts and lets members practice on real historical market data. It does not connect to a brokerage, place trades, or hold customer money, and it does not involve real financial transactions, real currency, or real securities. Beacon Trading content does not constitute investment advice or a recommendation to buy, sell, or hold any financial instrument. Past performance does not predict future results.
             </p>
             <p style={pStyle}>
               Any use of artificial intelligence tools within the Beacon ecosystem is provided as an educational aid. AI-generated content may contain errors and should not be relied upon as a substitute for professional judgment.

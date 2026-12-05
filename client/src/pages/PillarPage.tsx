@@ -2,12 +2,12 @@
  * Beacon Momentum — Pillar Landing Pages
  * Design: Deep Water Editorial / Quiet Authority
  * Five pillars: Life, Work, Venture, Systems, Labs
- * Each pillar has its own accent color, curriculum, mentor, and conversion CTA.
+ * Each pillar has its own accent color, curriculum, AI class presenter, and conversion CTA.
  *
  * Historical context:
  * - Beacon Life (Stabilize → Build → Rise → Reclaim)
- * - Beacon Work ← Beacon Academy (Elena Voss mentor)
- * - Beacon Venture ← Beacon Launch + beacontrading.ai (Dante Rivera mentor)
+ * - Beacon Work ← Beacon Academy (Elena Voss, AI presenter)
+ * - Beacon Venture ← Beacon Launch + beacontrading.ai (Dante Rivera, AI presenter)
  * - Beacon Systems ← Beacon Labs client delivery
  * - Beacon Labs ← Signal Check, DeerFlow research, case studies
  */
@@ -21,7 +21,10 @@ import { watchRateAt } from "@shared/watchRate";
 const WATCH_RATE = watchRateAt();
 
 
-const MENTOR_PHOTOS: Record<string, string> = {
+const PRESENTER_LINE =
+  "An AI presenter for Beacon classes. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.";
+
+const PRESENTER_PHOTOS: Record<string, string> = {
   life:    "/images/mentor-life.webp",
   work:    "/images/mentor-work.webp",
   venture: "/images/mentor-venture.webp",
@@ -38,10 +41,9 @@ const PILLARS: Record<string, PillarData> = {
       "Beacon Life is for people in the middle of something hard. A job loss. A health event. A military transition. A relationship that changed everything. You are not broken. You are between chapters. Beacon Life gives you the structure, community, and practical tools to stabilize, rebuild, and move forward on your own terms.",
     color: "#2A7F6F",
     lightBg: "#F0FAF8",
-    mentor: {
+    presenter: {
       name: "Marcus Cole",
-      role: "Beacon Life Guide",
-      bio: "Marcus works with veterans, caregivers, and survivors navigating major life transitions. His approach is direct, practical, and built around the principle that capability is not lost — it is temporarily displaced.",
+      subject: "Beacon Life",
     },
     stages: [
       { name: "Stabilize", description: "Stop the bleeding. Identify your actual situation, your real resources, and what needs to happen first." },
@@ -55,7 +57,7 @@ const PILLARS: Record<string, PillarData> = {
       "Capacity Rebuilding: Physical, cognitive, and emotional recovery frameworks",
       "AI-Era Identity: Who you are when your job title no longer defines you",
       "Income Resilience: Building financial stability without a single employer",
-      "Community and Accountability: The Beacon Life cohort model",
+      "Community and Accountability: trading notes with other members in the Dock",
     ],
     cta: "Begin Your Pathfinder Assessment",
     ctaLink: "/assessment",
@@ -69,10 +71,9 @@ const PILLARS: Record<string, PillarData> = {
       "Beacon Work is for professionals who feel the ground shifting beneath them. AI is not replacing people — it is replacing people who do not understand how to work alongside it. Beacon Work gives you the practical skills, workflow frameworks, and professional positioning to stay valuable, stay human, and stay employed on your own terms.",
     color: "#1A5C6B",
     lightBg: "#F0F7FA",
-    mentor: {
+    presenter: {
       name: "Elena Voss",
-      role: "Beacon Work Curriculum Lead",
-      bio: "Elena built the original Beacon Academy curriculum and has spent two years documenting exactly which skills matter in an AI-era workplace and which ones are being automated away. Her approach is evidence-based and ruthlessly practical.",
+      subject: "Beacon Work",
     },
     stages: [
       { name: "Assess", description: "Understand which of your current skills are durable, which are at risk, and what the AI-era workplace actually rewards." },
@@ -100,10 +101,9 @@ const PILLARS: Record<string, PillarData> = {
       "Beacon Venture is for people who want to build income that does not depend on one employer, one platform, or one algorithm. Whether you have a skill, an idea, or just the determination to build something real, Beacon Venture gives you a practical system — not another course — for launching and sustaining a digital venture in the AI era.",
     color: "#B8860B",
     lightBg: "#FDF8EE",
-    mentor: {
+    presenter: {
       name: "Dante Rivera",
-      role: "Beacon Venture Lead",
-      bio: "Dante built the Beacon Launch curriculum and has worked with solopreneurs, creators, and small business owners across multiple industries. He is the architect of the Beacon Venture income resilience framework and the lead instructor for the Beacon Trading educational simulation. His operating doctrine: prove demand before you build, earn trust before you spend, and never let a single platform own your income.",
+      subject: "Beacon Venture",
     },
     stages: [
       { name: "Validate", description: "Test your idea, skill, or offer before you build anything. Proof of demand first, product second." },
@@ -114,51 +114,17 @@ const PILLARS: Record<string, PillarData> = {
     curriculum: [
       "The Resilient Income Framework: Multiple streams, not multiple jobs",
       "Digital Product Architecture: What to build, how to price it, and how to deliver it",
-      "Venture Execution Sprint: Validate, launch, and systematize a working offer inside The Watch",
       "Organic Growth Engine: YouTube, content, and community before paid ads",
-      "The Beacon Trading Simulation: Understanding financial markets as a venture skill",
+      "Beacon Trading: Understanding financial markets as a venture skill, through education and practice on historical data",
       "AI-Assisted Operations: Running a solopreneur business with private AI tools",
       "The Limited Drop Strategy: Small, testable offers that prove demand before you scale",
       "Financial Sovereignty: Understanding capital, markets, and money as a founder skill",
     ],
-    executionSprint: {
-      eyebrow: "Included in The Watch · Beacon Venture",
-      title: "Venture Execution Sprint",
-      summary:
-        "A self-contained member sequence for moving from a validated problem to a tested offer and a repeatable delivery rhythm. It is part of The Watch curriculum—not a separate product, checkout, or external course platform.",
-      stages: [
-        {
-          number: "01",
-          title: "Clarify the work",
-          body: "Choose one real problem, define the smallest useful outcome, and name the execution constraint that has kept it from moving.",
-        },
-        {
-          number: "02",
-          title: "Validate the offer",
-          body: "Test the problem, audience, and value exchange before building more than the evidence supports.",
-        },
-        {
-          number: "03",
-          title: "Build the smallest proof",
-          body: "Use practical, AI-assisted tools where appropriate to create a prototype, service workflow, or pilot—not software for its own sake.",
-        },
-        {
-          number: "04",
-          title: "Systematize delivery",
-          body: "Document quality checks, ownership, and the next operating cadence so useful momentum does not depend on a burst of willpower.",
-        },
-      ],
-      resources: [
-        "Execution field guide",
-        "Offer-validation worksheet",
-        "Prototype and delivery quality-control checklists",
-      ],
-    },
     cta: "Start Your Venture Path",
     ctaLink: "/assessment",
     bridge: {
       label: "Beacon Trading Academy",
-      description: "The financial market literacy and simulation track inside Beacon Venture. Learn to read markets, understand capital flows, and build financial sovereignty — without risking real money until you are ready.",
+      description: "The financial market literacy and practice track inside Beacon Venture. Learn to read markets and understand capital flows through education and practice on real historical market data. No brokerage, no trades, and no customer money.",
       url: "https://beacontrading.ai",
     },
   },
@@ -170,10 +136,9 @@ const PILLARS: Record<string, PillarData> = {
       "Beacon Systems is for founders and operators who are done paying for tools they don't control, ads that don't convert, and consultants who disappear after the invoice. Beacon Systems installs real AI-enabled operations in your organization — systems you own, understand, and can run without dependency on any single vendor or platform.",
     color: "#4A3728",
     lightBg: "#F7F3F0",
-    mentor: {
+    presenter: {
       name: "Phoenix",
-      role: "Beacon Systems AI Operations Layer",
-      bio: "Phoenix is the internal AI operations layer that powers Beacon Systems implementations. Every system we install for clients is built on the same infrastructure we use to run Beacon itself — documented, private, and sovereign.",
+      subject: "Beacon Systems",
     },
     stages: [
       { name: "Audit", description: "Map your current operations, identify the highest-cost inefficiencies, and document what actually needs to change." },
@@ -185,7 +150,7 @@ const PILLARS: Record<string, PillarData> = {
       "The Beacon Systems Audit: A complete operational assessment for small organizations",
       "Private AI Infrastructure: Self-hosted and sovereign alternatives to SaaS dependency",
       "Odysseus Integration: The Beacon-secured AI workspace for internal operations",
-      "CRM and Lead Systems: GoHighLevel implementation without the agency markup",
+      "CRM and lead systems you own, without an agency markup",
       "Content Operations: AI-assisted content production, scheduling, and distribution",
       "The Phoenix Dashboard: Real-time operational visibility for Beacon-powered organizations",
     ],
@@ -205,10 +170,9 @@ const PILLARS: Record<string, PillarData> = {
       "Beacon Labs is the research and proof layer of the Beacon ecosystem. We do not publish opinion pieces about AI. We run experiments, document results, publish Signal Check reports, and build the case studies that prove what works — and what costs $20,000 and produces nothing. Beacon Labs is where hype goes to die and real knowledge gets built.",
     color: "#5C3A6B",
     lightBg: "#F7F0FA",
-    mentor: {
+    presenter: {
       name: "The Beacon Labs Team",
-      role: "Research, Documentation, and Proof",
-      bio: "Beacon Labs is not a single person. It is a documented methodology for testing AI tools, marketing strategies, and business systems against real-world outcomes. Every report is grounded in actual spend, actual results, and actual lessons.",
+      subject: "Beacon Labs",
     },
     stages: [
       { name: "Research", description: "Deep-scan a brand, tool, or strategy using DeerFlow and our proprietary Signal Check methodology." },
@@ -241,16 +205,9 @@ interface PillarData {
   description: string;
   color: string;
   lightBg: string;
-  mentor: { name: string; role: string; bio: string };
+  presenter: { name: string; subject: string };
   stages: { name: string; description: string }[];
   curriculum: string[];
-  executionSprint?: {
-    eyebrow: string;
-    title: string;
-    summary: string;
-    stages: { number: string; title: string; body: string }[];
-    resources: string[];
-  };
   cta: string;
   ctaLink: string;
   bridge: { label: string; description: string; url: string } | null;
@@ -424,63 +381,19 @@ export default function PillarPage() {
               </motion.div>
             ))}
           </div>
-
-          {pillar.executionSprint && (
-            <div className="mt-14 border-t border-[#E8E4DC] pt-12">
-              <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
-                <div className="max-w-2xl">
-                  <div className="text-xs font-ui tracking-widest uppercase mb-3" style={{ color: pillar.color }}>
-                    {pillar.executionSprint.eyebrow}
-                  </div>
-                  <h2 className="font-display text-3xl text-[#2C2416] mb-3">{pillar.executionSprint.title}</h2>
-                  <p className="text-[#6B5E4E] leading-relaxed">{pillar.executionSprint.summary}</p>
-                </div>
-                <div
-                  className="inline-flex w-fit px-4 py-2 border text-xs font-ui tracking-widest uppercase text-[#4A3E30]"
-                  style={{ borderColor: pillar.color }}
-                >
-                  Member curriculum
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#E8E4DC] border border-[#E8E4DC]">
-                {pillar.executionSprint.stages.map((stage) => (
-                  <article key={stage.number} className="bg-white p-6 min-h-52">
-                    <div className="text-xs font-ui tracking-widest mb-10" style={{ color: pillar.color }}>
-                      {stage.number}
-                    </div>
-                    <h3 className="font-display text-xl text-[#2C2416] mb-3">{stage.title}</h3>
-                    <p className="text-sm text-[#6B5E4E] leading-relaxed">{stage.body}</p>
-                  </article>
-                ))}
-              </div>
-
-              <div className="mt-px bg-[#2C2416] px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-                <div>
-                  <div className="text-[10px] font-ui tracking-widest uppercase text-[#D4A843] mb-2">Included resources</div>
-                  <p className="text-sm text-white/75 leading-relaxed">{pillar.executionSprint.resources.join(" · ")}</p>
-                </div>
-                <Link
-                  href="/the-watch"
-                  className="inline-flex w-fit items-center gap-2 border-b border-[#D4A843] pb-1 text-xs font-ui tracking-widest uppercase text-white hover:text-[#D4A843] transition-colors"
-                >
-                  Explore The Watch <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
-      {/* Mentor */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-6 bg-white" data-section="class-presenters">
         <div className="max-w-4xl mx-auto">
+          <div className="text-xs font-ui tracking-widest uppercase text-[#9B8E7E] mb-3">AI presenter</div>
+          <h2 className="font-display text-3xl text-[#2C2416] mb-8">Your class presenters</h2>
           <div className="flex flex-col md:flex-row gap-8 items-start">
             <div className="flex-shrink-0 w-24 h-24 rounded-sm overflow-hidden" style={{ border: `2px solid ${pillar.color}` }}>
-              {MENTOR_PHOTOS[pillar.id] ? (
+              {PRESENTER_PHOTOS[pillar.id] ? (
                 <img
-                  src={MENTOR_PHOTOS[pillar.id]}
-                  alt={pillar.mentor.name}
+                  src={PRESENTER_PHOTOS[pillar.id]}
+                  alt={`${pillar.presenter.name}, AI presenter for ${pillar.presenter.subject} classes`}
                   className="w-full h-full object-cover object-top"
                 />
               ) : (
@@ -488,14 +401,15 @@ export default function PillarPage() {
                   className="w-full h-full flex items-center justify-center text-white font-display text-2xl"
                   style={{ backgroundColor: pillar.color }}
                 >
-                  {pillar.mentor.name.charAt(0)}
+                  {pillar.presenter.name.charAt(0)}
                 </div>
               )}
             </div>
             <div>
-              <div className="text-xs font-ui tracking-widest uppercase text-[#9B8E7E] mb-2">{pillar.mentor.role}</div>
-              <h3 className="font-display text-2xl text-[#2C2416] mb-3">{pillar.mentor.name}</h3>
-              <p className="text-[#6B5E4E] leading-relaxed">{pillar.mentor.bio}</p>
+              <span className="inline-flex items-center mb-3 px-2 py-0.5 text-[10px] font-ui tracking-widest uppercase text-white" style={{ backgroundColor: "#162433" }}>AI</span>
+              <h3 className="font-display text-2xl text-[#2C2416] mb-1">{pillar.presenter.name}</h3>
+              <p className="text-sm font-ui tracking-wide uppercase mb-3" style={{ color: pillar.color }}>{pillar.presenter.subject}</p>
+              <p className="text-[#6B5E4E] leading-relaxed">{PRESENTER_LINE}</p>
             </div>
           </div>
         </div>
@@ -559,13 +473,12 @@ export default function PillarPage() {
               <p className="text-sm text-[#6B5E4E] mb-8">Full membership access from day one. No hidden tiers or competing plans.</p>
               <ul className="space-y-3 mb-10">
                 {[
-                  "Full curriculum access",
-                  "Weekly live mentor sessions",
-                  "Private member community",
-                  "AI tools and templates",
-                  "Monthly cohort check-ins",
-                  "Priority mentor scheduling",
-                  "Annual member retreat access",
+                  "Video classes taught by Carlos, an AI presenter, with a starter kit you keep. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.",
+                  "Field guides for five pathways",
+                  "The Pathfinder questions",
+                  "The Dock, where members trade notes (Bob reads every introduction)",
+                  "The Keeper's Log monthly, with a note just for members",
+                  "Harbor Hour: ask in the Dock, Bob answers on video",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-[#6B5E4E]">
                     <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: pillar.color }} />
@@ -578,7 +491,7 @@ export default function PillarPage() {
                 className="block text-center py-3 px-6 rounded-sm font-ui text-sm tracking-widest uppercase text-white transition-all duration-200 active:scale-[0.97]"
                 style={{ backgroundColor: pillar.color }}
               >
-                Reserve Your Spot
+                Review The Watch
               </a>
               <p className="text-center text-[10px] text-[#9B8E7E] font-ui tracking-wide mt-2 leading-snug">
                 Enrollment opens soon. Assessment required.

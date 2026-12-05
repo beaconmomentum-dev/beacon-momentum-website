@@ -39,7 +39,7 @@ const membershipCommitments = [
 const questions = [
   {
     question: "What does membership include?",
-    answer: "The Watch includes member access to Beacon curriculum pathways, practical operating guides, community structure, and the Watch's editorial brief as a member benefit. The exact member experience is shown before secure enrollment.",
+    answer: "The Watch includes video classes taught by Carlos, an AI presenter, with starter kits you keep, field guides for five pathways, the Pathfinder questions, the Dock where members trade notes, the Keeper's Log each month with a note just for members, and Harbor Hour, where Bob answers your question on video. Carlos is an AI presenter for Beacon classes. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts. The exact member experience is shown before secure enrollment.",
   },
   {
     question: WATCH_RATE.founding ? "What happens after the Founding Year period?" : "What do Founding Year members pay?",
@@ -228,6 +228,44 @@ export default function TheWatchPage() {
                 <p style={{ color: "rgba(22,36,51,0.7)", fontSize: "0.94rem", lineHeight: 1.7, margin: "1.15rem 0 0" }}>
                   A Founding Year member who stays continuously active and
                   paid retains the $497 annual renewal rate under the published terms.
+                </p>
+              </div>
+            </div>
+            <div style={{ marginTop: "clamp(3rem, 6vw, 4.5rem)", maxWidth: "760px" }}>
+              <FieldLabel>What membership includes</FieldLabel>
+              <ul style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "1.25rem 0 0", paddingLeft: "1.2rem" }}>
+                <li>Video classes taught by Carlos, an AI presenter, with a starter kit you keep. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.</li>
+                <li>Field guides for five pathways: Life, Work, Venture, Systems, and Labs</li>
+                <li>The Pathfinder questions</li>
+                <li>
+                  The Dock, where members trade notes. Bob reads every introduction.
+                  <span style={{ display: "block", marginTop: "0.35rem" }}>
+                    Harbor Guide, Beacon's AI guide, answers new posts so nobody posts into silence. It is an AI, and it says so.
+                  </span>
+                </li>
+                <li>The Keeper's Log each month, with a note just for members</li>
+                <li>
+                  Harbor Hour: members post a question in the Dock by the 15th, and Bob answers on video by the end of the month.
+                  <span style={{ display: "block", marginTop: "0.35rem" }}>
+                    Bob answers on video, as his AI avatar with his own cloned voice. He approves every word.
+                  </span>
+                </li>
+              </ul>
+              <div style={{ marginTop: "2.5rem" }}>
+                <FieldLabel>Classes included</FieldLabel>
+                <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "1rem 0 0" }}>
+                  <span style={{ background: "#162433", color: "#F5F3EC", display: "inline-block", fontFamily: "var(--beacon-ui)", fontSize: "0.62rem", fontWeight: 800, letterSpacing: "0.12em", marginRight: "0.45rem", padding: "0.15rem 0.4rem", verticalAlign: "middle" }}>AI</span>
+                  Video classes taught by Carlos, an AI presenter, in ten short chapters each, with a starter kit you keep. Included with The Watch. Carlos presents Build Your Own Backtesting Bot.
+                </p>
+                <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.75rem 0 0" }}>
+                  An AI presenter for Beacon classes. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.
+                </p>
+                <ul style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.85rem 0 0", paddingLeft: "1.2rem" }}>
+                  <li>Build Your Own Backtesting Bot: ready now</li>
+                  <li>One Week, One Offer: coming December</li>
+                </ul>
+                <p style={{ color: "rgba(22,36,51,0.7)", fontSize: "0.95rem", lineHeight: 1.7, margin: "0.85rem 0 0" }}>
+                  Four more are planned through April. We will tell you when each is ready.
                 </p>
               </div>
             </div>

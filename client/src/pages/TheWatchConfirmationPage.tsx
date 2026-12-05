@@ -1,6 +1,6 @@
 /**
  * Beacon Momentum — The Watch payment confirmation
- * Design reminder: calm operational confirmation, not a simulated member-access claim.
+ * Design reminder: calm operational confirmation, not a claim that member access already exists.
  */
 import { loadStripe } from "@stripe/stripe-js";
 import { useEffect, useMemo, useState } from "react";
