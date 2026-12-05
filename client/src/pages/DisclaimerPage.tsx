@@ -3,7 +3,7 @@
  * Design: Deep Water Editorial / Quiet Authority
  *
  * Covers all Beacon offerings: educational content, Beacon Trading education and practice,
- * AI tools, coaching, and community. Provides liability protection while
+ * AI tools, AI presenters, written lessons, and community. Provides liability protection while
  * maintaining the brand's honest, direct voice.
  *
  * Effective Date: June 2026
@@ -109,20 +109,20 @@ const SECTIONS: Section[] = [
   },
   {
     id: "coaching",
-    title: "Coaching, Mentorship, and Community Support",
+    title: "AI Presenters, Written Lessons, and Community Support",
     content: (
       <>
         <p>
-          Coaching, mentorship, and peer support provided through Beacon Momentum programs and
-          community platforms are offered as educational support and accountability resources.
-          They do not constitute licensed therapy, counseling, medical treatment, legal representation,
-          or financial advisory services.
+          AI presenters and written lessons in Beacon Momentum programs, and peer notes in member
+          community spaces, are educational material. They do not constitute licensed therapy,
+          counseling, medical treatment, legal representation, or financial advisory services.
         </p>
         <p>
-          Beacon Momentum coaches and mentors share their personal experience, frameworks, and
-          perspectives. Their guidance is not a substitute for professional services. If you are
-          experiencing a mental health crisis, medical emergency, or legal matter requiring
-          professional intervention, please seek qualified professional help immediately.
+          Beacon's class presenters are AI presenters, not people. An AI presenter for Beacon classes.
+          Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts. That teaching
+          is not a substitute for professional services. If you are experiencing a mental health crisis,
+          medical emergency, or legal matter requiring professional intervention, please seek qualified
+          professional help immediately.
         </p>
         <p>
           Results described by program participants represent individual experiences and are not

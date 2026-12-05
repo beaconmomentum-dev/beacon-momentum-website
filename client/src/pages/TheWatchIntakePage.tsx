@@ -49,7 +49,7 @@ const TRACKS = {
     label: "The Transition Track",
     icon: "⚓",
     description:
-      "For members navigating a major life or career shift — military separation, job change, relocation, or identity reset. Cohort focus: clarity, momentum, and landing on your feet.",
+      "For members navigating a major life or career shift — military separation, job change, relocation, or identity reset. Pathway focus: clarity, momentum, and landing on your feet.",
     tag: "BM_Track_Transition",
   },
   builder: {
@@ -57,7 +57,7 @@ const TRACKS = {
     label: "The Builder Track",
     icon: "⚙",
     description:
-      "For members building something — a business, a side venture, a consulting practice, or a new income stream. Cohort focus: execution, accountability, and revenue.",
+      "For members building something — a business, a side venture, a consulting practice, or a new income stream. Pathway focus: execution, accountability, and revenue.",
     tag: "BM_Track_Builder",
   },
   systems: {
@@ -65,7 +65,7 @@ const TRACKS = {
     label: "The Systems Track",
     icon: "◈",
     description:
-      "For members who want to integrate AI tools, automate workflows, and build durable personal operating systems. Cohort focus: leverage, efficiency, and future-proofing.",
+      "For members who want to integrate AI tools, automate workflows, and build durable personal operating systems. Pathway focus: leverage, efficiency, and future-proofing.",
     tag: "BM_Track_Systems",
   },
   legacy: {
@@ -73,7 +73,7 @@ const TRACKS = {
     label: "The Legacy Track",
     icon: "◉",
     description:
-      "For members focused on the long game — estate planning, knowledge transfer, mentorship, and building something that outlasts them. Cohort focus: permanence and impact.",
+      "For members focused on the long game — estate planning, knowledge transfer, and building something that outlasts them. Pathway focus: permanence and impact.",
     tag: "BM_Track_Legacy",
   },
 };

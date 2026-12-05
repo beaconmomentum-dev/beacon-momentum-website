@@ -571,8 +571,7 @@ export default function BeaconTradingPage() {
         </div>
       </section>
 
-      {/* Mentor Card */}
-      <section className="py-20 px-6 bg-[#F5F1EA]">
+      <section className="py-20 px-6 bg-[#F5F1EA]" data-section="class-presenters">
         <div className="max-w-5xl mx-auto">
           <motion.div
             variants={fadeUp}
@@ -590,22 +589,15 @@ export default function BeaconTradingPage() {
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-8 h-px bg-[#B8860B]" />
-                <span className="text-[#B8860B] text-xs tracking-[0.2em] uppercase font-ui">Your Mentor</span>
+                <span className="text-[#B8860B] text-xs tracking-[0.2em] uppercase font-ui">Your class presenters</span>
               </div>
+              <span className="inline-flex items-center mb-3 px-2 py-0.5 text-[10px] font-ui tracking-widest uppercase text-white bg-[#162433]">AI</span>
               <h3 className="font-display text-3xl text-[#2C2416] mb-2">Dante Rivera</h3>
-              <p className="text-[#B8860B] text-sm tracking-wide uppercase font-ui mb-6">
-                Beacon Venture · Financial Sovereignty Lead
+              <p className="text-[#B8860B] text-sm tracking-wide uppercase font-ui mb-4">
+                Beacon Venture · trading education
               </p>
-              <p className="text-[#6B5E4E] leading-relaxed max-w-2xl mb-6">
-                Dante Rivera built his financial literacy from zero after a decade of working-class
-                employment left him with no savings, no safety net, and no map. He spent three years
-                studying market structure, risk architecture, and behavioral finance before developing
-                the Beacon Trading curriculum. His approach is direct, practical, and built entirely
-                around one question: what does a person with no inherited wealth actually need to know
-                to build financial sovereignty from scratch?
-              </p>
-              <p className="text-[#8A7E6E] text-sm italic">
-                "The market does not care about your story. But your system can be built to survive it."
+              <p className="text-[#6B5E4E] leading-relaxed max-w-2xl">
+                An AI presenter for Beacon classes. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.
               </p>
             </div>
           </motion.div>

@@ -39,7 +39,7 @@ const membershipCommitments = [
 const questions = [
   {
     question: "What does membership include?",
-    answer: "The Watch includes video classes taught by Carlos with starter kits you keep, field guides for five pathways, the Pathfinder questions, the Dock where members trade notes, the Keeper's Log each month with a note just for members, and Harbor Hour, where Bob answers your question on video. The exact member experience is shown before secure enrollment.",
+    answer: "The Watch includes video classes taught by Carlos, an AI presenter, with starter kits you keep, field guides for five pathways, the Pathfinder questions, the Dock where members trade notes, the Keeper's Log each month with a note just for members, and Harbor Hour, where Bob answers your question on video. Carlos is an AI presenter for Beacon classes. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts. The exact member experience is shown before secure enrollment.",
   },
   {
     question: WATCH_RATE.founding ? "What happens after the Founding Year period?" : "What do Founding Year members pay?",
@@ -234,7 +234,7 @@ export default function TheWatchPage() {
             <div style={{ marginTop: "clamp(3rem, 6vw, 4.5rem)", maxWidth: "760px" }}>
               <FieldLabel>What membership includes</FieldLabel>
               <ul style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "1.25rem 0 0", paddingLeft: "1.2rem" }}>
-                <li>Video classes taught by Carlos, with a starter kit you keep</li>
+                <li>Video classes taught by Carlos, an AI presenter, with a starter kit you keep. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.</li>
                 <li>Field guides for five pathways: Life, Work, Venture, Systems, and Labs</li>
                 <li>The Pathfinder questions</li>
                 <li>
@@ -254,7 +254,11 @@ export default function TheWatchPage() {
               <div style={{ marginTop: "2.5rem" }}>
                 <FieldLabel>Classes included</FieldLabel>
                 <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "1rem 0 0" }}>
-                  Video classes taught by Carlos, in ten short chapters each, with a starter kit you keep. Included with The Watch.
+                  <span style={{ background: "#162433", color: "#F5F3EC", display: "inline-block", fontFamily: "var(--beacon-ui)", fontSize: "0.62rem", fontWeight: 800, letterSpacing: "0.12em", marginRight: "0.45rem", padding: "0.15rem 0.4rem", verticalAlign: "middle" }}>AI</span>
+                  Video classes taught by Carlos, an AI presenter, in ten short chapters each, with a starter kit you keep. Included with The Watch. Carlos presents Build Your Own Backtesting Bot.
+                </p>
+                <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.75rem 0 0" }}>
+                  An AI presenter for Beacon classes. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.
                 </p>
                 <ul style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.85rem 0 0", paddingLeft: "1.2rem" }}>
                   <li>Build Your Own Backtesting Bot: ready now</li>

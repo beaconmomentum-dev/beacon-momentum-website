@@ -172,7 +172,7 @@ export default function ManifestoQAPage() {
         {/* ── Q6: MEMBERSHIP ───────────────────────────────────────────────── */}
         <QA question={`"Is this a membership you're selling? What's the catch?"`}>
           <P>Beacon Momentum is a community with a membership component. The manifesto is not a sales pitch. It is a statement of values. You can read it, share it, and never give us a dollar, and we consider that a success — because every person who sees the world more clearly makes the world marginally better for everyone else.</P>
-          <P>For those who want to go deeper — who want the systems, the frameworks, the tools, and the community of people building on these principles — yes, there is a membership. {WATCH_RATE.rateLine} It is called The Watch. It includes video classes taught by Carlos with starter kits you keep, field guides for five pathways, the Pathfinder questions, and the Dock, where members trade notes.</P>
+          <P>For those who want to go deeper — who want the systems, the frameworks, the tools, and the community of people building on these principles — yes, there is a membership. {WATCH_RATE.rateLine} It is called The Watch. It includes video classes taught by Carlos, an AI presenter, with starter kits you keep, field guides for five pathways, the Pathfinder questions, and the Dock, where members trade notes. Carlos is an AI presenter for Beacon classes. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.</P>
           <P>But the values are free. The manifesto is free. The clarity is free. We are not gatekeeping the worldview. We are gatekeeping the systems that help you act on it.</P>
         </QA>
 

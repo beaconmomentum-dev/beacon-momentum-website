@@ -46,6 +46,34 @@ describe("Watch truth pass", () => {
     expect(footer).toContain("Education & practice boundary");
   });
 
+  it("labels class presenters as AI and drops human-mentor claims", () => {
+    const presenterLine =
+      "An AI presenter for Beacon classes. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.";
+    const pillar = source("client/src/pages/PillarPage.tsx");
+    const trading = source("client/src/pages/BeaconTradingPage.tsx");
+    const watch = source("client/src/pages/TheWatchPage.tsx");
+    const disclaimer = source("client/src/pages/DisclaimerPage.tsx");
+    const terms = source("client/src/pages/TermsPage.tsx");
+
+    expect(pillar).toContain("Your class presenters");
+    expect(pillar).toContain(presenterLine);
+    for (const name of ["Marcus Cole", "Elena Voss", "Dante Rivera"]) {
+      expect(pillar).toContain(name);
+    }
+    expect(pillar).not.toContain("Beacon Life Guide");
+    expect(pillar).not.toContain("two years documenting");
+    expect(trading).toContain("Your class presenters");
+    expect(trading).toContain(presenterLine);
+    expect(trading).not.toContain("Your Mentor");
+    expect(trading).not.toContain("decade of working-class");
+    expect(watch).toContain("Carlos, an AI presenter");
+    expect(watch).toContain(presenterLine);
+    expect(disclaimer).toContain("AI presenters, not people");
+    expect(disclaimer).not.toContain("coaches and mentors");
+    expect(terms).toContain("lessons from AI presenters");
+    expect(terms).not.toContain("coaching frameworks");
+  });
+
   it("keeps the Watch classes block honest about what is ready", () => {
     const watch = source("client/src/pages/TheWatchPage.tsx");
     expect(watch).toContain("Classes included");
