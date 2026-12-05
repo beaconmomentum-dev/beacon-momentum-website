@@ -9,7 +9,7 @@ import { Mail, Globe, Building2, ArrowUpRight } from "lucide-react";
 
 const AFFILIATED = [
   { name: "Beacon Labs",                        domain: "beaconlabs.ai",              role: "Signal Check, AI audit, and research delivery",                                                                                    href: "https://beaconlabs.ai" },
-  { name: "Beacon Trading \u00b7 Simulation Academy", domain: "beacontrading.ai",            role: "Financial sovereignty and market literacy academy",                                                                               href: "https://beacontrading.ai" },
+  { name: "Beacon Trading \u00b7 Trading Education", domain: "beacontrading.ai",            role: "Financial sovereignty and market literacy through education and practice",                                                                               href: "https://beacontrading.ai" },
   { name: "Beacon Community",                   domain: "beaconcommunity.net",         role: "The Lighthouse Platform — calm, ND-friendly support community for Navigators and the people who walk beside them",                    href: "https://beaconcommunity.net" },
   { name: "Hollow Threads",                     domain: "hollowthreads.store",         role: "Alternative lifestyle apparel brand — dark-aesthetic, made-to-order fashion for the beautifully complex",                          href: "https://hollowthreads.store" },
   { name: "Digital Grandpa",                    domain: "digitalgrandpa.org",          role: "Tech literacy and digital confidence for older adults navigating the AI era",                                                         href: "https://digitalgrandpa.org" },
@@ -103,7 +103,7 @@ export default function CompanyPage() {
             marginBottom: "4rem",
           }}>
             {[
-              { icon: Building2, label: "Legal Name", value: "Beacon Momentum" },
+              { icon: Building2, label: "Legal Name", value: "Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts." },
               { icon: Globe, label: "Primary Domain", value: "beaconmomentum.com" },
               { icon: Mail, label: "Business Inquiries", value: "Via Beacon Labs contact page" },
             ].map((item, i) => (
@@ -280,7 +280,7 @@ export default function CompanyPage() {
             fontWeight: 300, fontSize: "0.75rem",
             color: "rgba(250,248,244,0.3)", letterSpacing: "0.04em",
           }}>
-            © {new Date().getFullYear()} Beacon Momentum. All rights reserved.
+            Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts. © {new Date().getFullYear()} Beacon Momentum LLC.
           </p>
           <div style={{ display: "flex", gap: "1.5rem" }}>
             <Link href="/privacy" style={{ fontFamily: "'Outfit', system-ui, sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(250,248,244,0.3)", textDecoration: "none" }}>Privacy</Link>

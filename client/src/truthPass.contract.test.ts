@@ -1,0 +1,63 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const projectRoot = path.resolve(import.meta.dirname, "../..");
+const source = (relativePath: string) => readFileSync(path.join(projectRoot, relativePath), "utf8");
+
+const membershipPages = [
+  "client/src/pages/TheWatchPage.tsx",
+  "client/src/pages/PricingPage.tsx",
+  "client/src/pages/PillarPage.tsx",
+  "client/src/pages/TheWatchCheckoutPage.tsx",
+];
+
+describe("Watch truth pass", () => {
+  it("does not reintroduce retired Watch promises", () => {
+    for (const page of membershipPages) {
+      const content = source(page);
+      for (const phrase of ["Weekly live mentor", "retreat access", "cohort check-ins", "editorial brief"]) {
+        expect(content, `${page} still contains “${phrase}”`).not.toContain(phrase);
+      }
+      expect(content, page).not.toContain("Watch Brief Premium");
+    }
+  });
+
+  it("does not describe Beacon Trading as a simulation or as artificial capital", () => {
+    for (const page of [
+      "client/src/components/SharedFooter.tsx",
+      "client/src/pages/BeaconTradingPage.tsx",
+      "client/src/pages/CompanyPage.tsx",
+    ]) {
+      const content = source(page);
+      expect(content, page).not.toMatch(/simulat/i);
+      expect(content, page).not.toMatch(/artificial capital/i);
+    }
+  });
+
+  it("states the company line in the shared footer", () => {
+    const footer = source("client/src/components/SharedFooter.tsx");
+    expect(footer).toContain(
+      "Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts.",
+    );
+    expect(footer).toContain("COMPANY_LINE.slice(COMPANY_NAME.length)");
+    expect(footer).toContain('href="https://beaconmomentum.com/"');
+    expect(footer).toContain("Beacon Trading — trading education and practice");
+    expect(footer).toContain("Education & practice boundary");
+  });
+
+  it("keeps the Watch classes block honest about what is ready", () => {
+    const watch = source("client/src/pages/TheWatchPage.tsx");
+    expect(watch).toContain("Classes included");
+    expect(watch).toContain("Build Your Own Backtesting Bot: ready now");
+    expect(watch).toContain("One Week, One Offer: coming December");
+    expect(watch).toContain("Four more are planned through April. We will tell you when each is ready.");
+    expect(watch).not.toMatch(/coming (January|February|March|April)/);
+    expect(watch).toContain(
+      "Bob answers on video, as his AI avatar with his own cloned voice. He approves every word.",
+    );
+    expect(watch).toContain(
+      "Harbor Guide, Beacon's AI guide, answers new posts so nobody posts into silence. It is an AI, and it says so.",
+    );
+  });
+});

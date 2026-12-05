@@ -2,7 +2,7 @@
  * Beacon Momentum — Disclaimer Page
  * Design: Deep Water Editorial / Quiet Authority
  *
- * Covers all Beacon offerings: educational content, Beacon Trading simulation,
+ * Covers all Beacon offerings: educational content, Beacon Trading education and practice,
  * AI tools, coaching, and community. Provides liability protection while
  * maintaining the brand's honest, direct voice.
  *
@@ -14,7 +14,7 @@ import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import SharedFooter from "@/components/SharedFooter";
 
-const LAST_UPDATED = "June 13, 2026";
+const LAST_UPDATED = "December 5, 2026";
 
 interface Section {
   id: string;
@@ -50,18 +50,19 @@ const SECTIONS: Section[] = [
   },
   {
     id: "trading",
-    title: "Beacon Trading Education — Simulated Trading Disclaimer",
+    title: "Beacon Trading Education — Trading Education Disclaimer",
     content: (
       <>
         <p>
-          The Beacon Trading Education program, including all simulated trading exercises, market
-          analysis tools, strategy frameworks, and related content, is designed exclusively as an
-          <strong> educational simulation</strong>. It is not a live trading platform, investment
-          advisory service, brokerage, or financial planning service.
+          The Beacon Trading Education program, including practice on real historical market data, market
+          analysis tools, strategy frameworks, and related content, is designed exclusively as
+          <strong> trading education and practice</strong>. It is not a live trading platform, investment
+          advisory service, brokerage, or financial planning service. It does not connect to a brokerage,
+          place trades, or hold customer money.
         </p>
         <p>
-          <strong>Simulated trading results do not represent actual trading performance.</strong> Past
-          simulated results are not indicative of future actual results. Trading in real financial
+          <strong>Practice on historical market data does not represent actual trading performance.</strong> Past
+          performance does not predict future results. Trading in real financial
           markets involves substantial risk of loss and is not suitable for all individuals. You may
           lose some or all of your invested capital.
         </p>
