@@ -7,6 +7,9 @@
  */
 import { Link } from "wouter";
 
+const COMPANY_LINE = "Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts.";
+const COMPANY_NAME = "Beacon Momentum LLC";
+
 export default function SharedFooter() {
   const year = new Date().getFullYear();
 
@@ -39,8 +42,8 @@ export default function SharedFooter() {
       external: true,
     },
     {
-      label: "Beacon Trading — Educational simulation academy",
-      sublabel: "For market-literacy practice with artificial capital; no brokerage, custody, or advice.",
+      label: "Beacon Trading — trading education and practice",
+      sublabel: "Education and practice on real historical market data. No brokerage, no trades, no customer money.",
       href: "https://beacontrading.ai",
       external: true,
     },
@@ -58,7 +61,7 @@ export default function SharedFooter() {
     { label: "Terms of Use", href: "/terms" },
     { label: "Refund & cancellation policy", href: "/refund" },
     { label: "The Watch membership information", href: "/the-watch" },
-    { label: "Education & simulation boundary", href: "/disclaimer" },
+    { label: "Education & practice boundary", href: "/disclaimer" },
     { label: "Accessibility", href: "mailto:support@beaconmomentum.com?subject=Accessibility%20request" },
   ];
 
@@ -180,8 +183,10 @@ export default function SharedFooter() {
           </Link>
         </div>
 
-        <div style={{ borderBottom: "1px solid rgba(250,248,244,0.08)", color: "rgba(250,248,244,0.52)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "0.12em", paddingBottom: "1rem", textTransform: "uppercase" }}>
-          <a href="https://beaconmomentum.com/" style={{ color: "#FAF8F4", textDecoration: "underline", textUnderlineOffset: "0.2rem", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>Beacon Momentum LLC</a> · Founded by Bob Burr · Cheshire, Massachusetts
+        <div style={{ borderBottom: "1px solid rgba(250,248,244,0.08)", color: "rgba(250,248,244,0.52)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "0.12em", lineHeight: 1.7, paddingBottom: "1rem", textTransform: "uppercase" }}>
+          <a href="https://beaconmomentum.com/" style={{ color: "#FAF8F4", textDecoration: "underline", textUnderlineOffset: "0.2rem" }}>{COMPANY_NAME}</a>
+          <span>{COMPANY_LINE.slice(COMPANY_NAME.length)}</span>
+          <span> · Founded by Bob Burr</span>
         </div>
 
         {/* Four-column grid */}

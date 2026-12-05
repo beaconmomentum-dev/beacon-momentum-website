@@ -1067,7 +1067,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
 
       <h2>The Educational Mandate</h2>
 
-      <p>The Beacon educational platform exists to demystify that architecture. We do not provide financial advice, and we are not an institution. We provide the map. The simulation-first approach allows you to learn the mechanics of modern markets with real data, without risking the capital you need to survive.</p>
+      <p>The Beacon educational platform exists to demystify that architecture. We do not provide financial advice, and we are not an institution. We provide the map. Education and practice on real historical market data lets you learn the mechanics of modern markets, without risking the capital you need to survive. It does not connect to a brokerage, place trades, or hold customer money.</p>
 
       <p>The goal is not to turn you into a day trader. The goal is to ensure that when you make a decision about your life, your business, or your family, you are making it from a position of clarity, not desperation.</p>
 

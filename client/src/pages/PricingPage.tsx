@@ -31,7 +31,7 @@ const routes = [
     details: [
       "Five capability pathways and field guides",
       "Member resources and community structure",
-      "Members receive the Watch's editorial brief as part of the membership.",
+      "Members receive the Keeper's Log each month, with a note just for members.",
       "Sentinel, Navigator, and Quartermaster progression earned through participation",
     ],
     action: "Review Watch enrollment",

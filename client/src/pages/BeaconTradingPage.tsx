@@ -10,7 +10,8 @@
  * - Scholarship Fund One-Time: $97 one-time, limited to 10,000 units — curriculum access,
  *   free updates, delayed pricing support for testing only (no real-time support, no newsletter)
  *
- * Legal positioning: Educational simulation platform. Not a brokerage, not financial advice.
+ * Legal positioning: Trading education and practice on real historical market data.
+ * Not a brokerage, not financial advice. No trades and no customer money.
  * Historical context: Beacon Trading evolved from the Financial Sovereignty curriculum
  * and the Beacon Life four-stage path.
  */
@@ -47,7 +48,7 @@ const CURRICULUM = [
     module: "Module 1",
     title: "Market Literacy Foundations",
     description:
-      "Understand how markets actually work — price action, liquidity, macro forces, and the psychology of crowd behavior — before placing a single simulated trade.",
+      "Understand how markets actually work — price action, liquidity, macro forces, and the psychology of crowd behavior — before you practice on real historical market data.",
     icon: BookOpen,
     color: "#B8860B",
   },
@@ -69,9 +70,9 @@ const CURRICULUM = [
   },
   {
     module: "Module 4",
-    title: "Simulation Lab",
+    title: "Practice Lab",
     description:
-      "Execute your system in a live simulation environment. Track performance, identify behavioral patterns, and refine your approach before any real capital is at stake.",
+      "Practice your system on real historical market data. Track performance, identify behavioral patterns, and refine your approach. No brokerage, no trades, and no customer money.",
     icon: Target,
     color: "#4A3728",
   },
@@ -105,7 +106,7 @@ const SUBSCRIPTION_FEATURES = [
   "Full five-module Financial Sovereignty curriculum",
   "Real-time pricing support and market analysis",
   "Weekly Beacon Market Newsletter",
-  "Live simulation lab access",
+  "Practice on real historical market data",
   "System design and backtesting tools",
   "Community access — The Void (Discord)",
   "New content and strategy updates as released",
@@ -114,7 +115,7 @@ const SUBSCRIPTION_FEATURES = [
 
 const SCHOLARSHIP_FEATURES = [
   "Full five-module Financial Sovereignty curriculum",
-  "Delayed pricing support for simulation testing",
+  "Delayed pricing support for practice on historical market data",
   "Free curriculum updates for life",
   "Permanent access — no recurring charges",
   "Contributes directly to the Beacon Scholarship Fund",
@@ -205,7 +206,7 @@ export default function BeaconTradingPage() {
             className="font-display text-5xl md:text-7xl text-white leading-[1.05] mb-6"
           >
             Beacon Trading
-            <span className="block text-[#B8860B] italic mt-1">· Simulation Academy</span>
+            <span className="block text-[#B8860B] italic mt-1">· Trading Education</span>
           </motion.h1>
 
           <motion.p
@@ -654,7 +655,7 @@ export default function BeaconTradingPage() {
       <footer className="py-12 px-6 bg-[#2C2416] border-t border-[#3A3020]">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" style={{ flexShrink: 0 }}>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" style={{ flexShrink: 0, width: "2.5rem", height: "2.5rem" }}>
               <rect width="64" height="64" rx="12" fill="#0D1D29"/>
               <g fill="none" stroke="#F7F1E5" strokeWidth="3.25" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 19.5 14.5 16" opacity=".72"/>
@@ -672,7 +673,10 @@ export default function BeaconTradingPage() {
               </g>
               <circle cx="32" cy="22" r="2.2" fill="#E9BC52"/>
             </svg>
-            <span className="font-display text-white text-lg tracking-tight">Beacon Momentum</span>
+            <span>
+              <span className="font-display text-white text-lg tracking-tight block">Beacon Momentum</span>
+              <span className="text-[#8A7E6E] text-xs block max-w-xs mt-1">Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts.</span>
+            </span>
           </div>
           <div className="flex items-center gap-6 text-sm text-[#8A7E6E]">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -681,7 +685,7 @@ export default function BeaconTradingPage() {
             <a href="https://beaconlabs.ai" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Beacon Labs</a>
           </div>
           <p className="text-[#5A4E3E] text-xs font-ui">
-            Beacon Trading is an educational simulation platform. Not financial advice.
+            Beacon Trading is trading education and practice on real historical market data. Not financial advice. No brokerage, no trades, and no customer money.
           </p>
         </div>
       </footer>

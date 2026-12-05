@@ -55,7 +55,7 @@ const PILLARS: Record<string, PillarData> = {
       "Capacity Rebuilding: Physical, cognitive, and emotional recovery frameworks",
       "AI-Era Identity: Who you are when your job title no longer defines you",
       "Income Resilience: Building financial stability without a single employer",
-      "Community and Accountability: The Beacon Life cohort model",
+      "Community and Accountability: trading notes with other members in the Dock",
     ],
     cta: "Begin Your Pathfinder Assessment",
     ctaLink: "/assessment",
@@ -103,7 +103,7 @@ const PILLARS: Record<string, PillarData> = {
     mentor: {
       name: "Dante Rivera",
       role: "Beacon Venture Lead",
-      bio: "Dante built the Beacon Launch curriculum and has worked with solopreneurs, creators, and small business owners across multiple industries. He is the architect of the Beacon Venture income resilience framework and the lead instructor for the Beacon Trading educational simulation. His operating doctrine: prove demand before you build, earn trust before you spend, and never let a single platform own your income.",
+      bio: "Dante built the Beacon Launch curriculum and has worked with solopreneurs, creators, and small business owners across multiple industries. He is the architect of the Beacon Venture income resilience framework and the lead instructor for Beacon Trading education and practice. His operating doctrine: prove demand before you build, earn trust before you spend, and never let a single platform own your income.",
     },
     stages: [
       { name: "Validate", description: "Test your idea, skill, or offer before you build anything. Proof of demand first, product second." },
@@ -116,7 +116,7 @@ const PILLARS: Record<string, PillarData> = {
       "Digital Product Architecture: What to build, how to price it, and how to deliver it",
       "Venture Execution Sprint: Validate, launch, and systematize a working offer inside The Watch",
       "Organic Growth Engine: YouTube, content, and community before paid ads",
-      "The Beacon Trading Simulation: Understanding financial markets as a venture skill",
+      "Beacon Trading: Understanding financial markets as a venture skill, through education and practice on historical data",
       "AI-Assisted Operations: Running a solopreneur business with private AI tools",
       "The Limited Drop Strategy: Small, testable offers that prove demand before you scale",
       "Financial Sovereignty: Understanding capital, markets, and money as a founder skill",
@@ -158,7 +158,7 @@ const PILLARS: Record<string, PillarData> = {
     ctaLink: "/assessment",
     bridge: {
       label: "Beacon Trading Academy",
-      description: "The financial market literacy and simulation track inside Beacon Venture. Learn to read markets, understand capital flows, and build financial sovereignty — without risking real money until you are ready.",
+      description: "The financial market literacy and practice track inside Beacon Venture. Learn to read markets and understand capital flows through education and practice on real historical market data. No brokerage, no trades, and no customer money.",
       url: "https://beacontrading.ai",
     },
   },
@@ -185,7 +185,7 @@ const PILLARS: Record<string, PillarData> = {
       "The Beacon Systems Audit: A complete operational assessment for small organizations",
       "Private AI Infrastructure: Self-hosted and sovereign alternatives to SaaS dependency",
       "Odysseus Integration: The Beacon-secured AI workspace for internal operations",
-      "CRM and Lead Systems: GoHighLevel implementation without the agency markup",
+      "CRM and lead systems you own, without an agency markup",
       "Content Operations: AI-assisted content production, scheduling, and distribution",
       "The Phoenix Dashboard: Real-time operational visibility for Beacon-powered organizations",
     ],
@@ -559,13 +559,12 @@ export default function PillarPage() {
               <p className="text-sm text-[#6B5E4E] mb-8">Full membership access from day one. No hidden tiers or competing plans.</p>
               <ul className="space-y-3 mb-10">
                 {[
-                  "Full curriculum access",
-                  "Weekly live mentor sessions",
-                  "Private member community",
-                  "AI tools and templates",
-                  "Monthly cohort check-ins",
-                  "Priority mentor scheduling",
-                  "Annual member retreat access",
+                  "Video classes taught by Carlos, with a starter kit you keep",
+                  "Field guides for five pathways",
+                  "The Pathfinder questions",
+                  "The Dock, where members trade notes (Bob reads every introduction)",
+                  "The Keeper's Log monthly, with a note just for members",
+                  "Harbor Hour: ask in the Dock, Bob answers on video",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-[#6B5E4E]">
                     <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: pillar.color }} />
@@ -578,7 +577,7 @@ export default function PillarPage() {
                 className="block text-center py-3 px-6 rounded-sm font-ui text-sm tracking-widest uppercase text-white transition-all duration-200 active:scale-[0.97]"
                 style={{ backgroundColor: pillar.color }}
               >
-                Reserve Your Spot
+                Review The Watch
               </a>
               <p className="text-center text-[10px] text-[#9B8E7E] font-ui tracking-wide mt-2 leading-snug">
                 Enrollment opens soon. Assessment required.

@@ -150,7 +150,7 @@ const QUESTIONS: Question[] = [
     id: "accountability",
     step: 5,
     label: "What kind of accountability works best for you?",
-    sublabel: "We'll use this to structure your cohort experience.",
+    sublabel: "We'll use this to understand how you like to stay accountable. The Watch does not assign a cohort.",
     type: "radio",
     required: true,
     options: [
@@ -164,9 +164,9 @@ const QUESTIONS: Question[] = [
   {
     id: "track_choice",
     step: 6,
-    label: "Based on what you've shared, which cohort track fits you best?",
+    label: "Based on what you've shared, which pathway fits you best?",
     sublabel:
-      "We'll validate this against your answers and assign your cohort. You can always switch tracks after your first 30 days.",
+      "This is a starting pathway, not a cohort. You can change pathways as your work changes.",
     type: "track",
     required: true,
   },
@@ -552,7 +552,7 @@ export default function TheWatchIntakePage() {
               }}
             >
               A member of the Beacon team will review your request and send the
-              current enrollment details, next steps, and a recommended cohort
+              current enrollment details, next steps, and a recommended pathway
               path within 24 hours. Check your inbox — and your spam folder.
             </p>
             <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
