@@ -4,11 +4,7 @@
  * Purpose: Full landing page for beacontrading.ai within the Beacon ecosystem.
  * Positioned as the financial sovereignty and market literacy track inside Beacon Venture.
  *
- * Pricing model (updated June 2026):
- * - Monthly subscription: $97/month — full access, real-time pricing support, weekly market newsletter
- * - Annual subscription: $797/year — ~$66/month, same full access benefits
- * - Scholarship Fund One-Time: $97 one-time, limited to 10,000 units — curriculum access,
- *   free updates, delayed pricing support for testing only (no real-time support, no newsletter)
+ * Enrollment and current prices live at beacontrading.ai.
  *
  * Legal positioning: Trading education and practice on real historical market data.
  * Not a brokerage, not financial advice. No trades and no customer money.
@@ -16,12 +12,11 @@
  * and the Beacon Life four-stage path.
  */
 
-import { useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import {
   TrendingUp, BookOpen, Shield, Target, ArrowRight,
-  BarChart2, Compass, Award, ChevronRight, Check, Heart, Clock
+  BarChart2, Compass, Award, ChevronRight
 } from "lucide-react";
 
 const fadeUp = {
@@ -101,35 +96,7 @@ const PRINCIPLES = [
   },
 ];
 
-// Subscription plan features
-const SUBSCRIPTION_FEATURES = [
-  "Full five-module Financial Sovereignty curriculum",
-  "Real-time pricing support and market analysis",
-  "Weekly Beacon Market Newsletter",
-  "Practice on real historical market data",
-  "System design and backtesting tools",
-  "Community access — The Void (Discord)",
-  "New content and strategy updates as released",
-  "Cancel anytime",
-];
-
-const SCHOLARSHIP_FEATURES = [
-  "Full five-module Financial Sovereignty curriculum",
-  "Delayed pricing support for practice on historical market data",
-  "Free curriculum updates for life",
-  "Permanent access — no recurring charges",
-  "Contributes directly to the Beacon Scholarship Fund",
-];
-
-const SCHOLARSHIP_NOT_INCLUDED = [
-  "Real-time pricing support",
-  "Weekly Market Newsletter",
-  "Community access",
-];
-
 export default function BeaconTradingPage() {
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
-
   return (
     <div className="min-h-screen bg-[#FAF8F4] font-body">
       {/* Navigation */}
@@ -238,10 +205,12 @@ export default function BeaconTradingPage() {
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="#pricing"
+              href="https://beacontrading.ai"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border border-[#A8B8C4]/40 text-[#A8B8C4] px-8 py-4 text-sm tracking-widest uppercase font-ui hover:border-[#B8860B] hover:text-[#B8860B] transition-all duration-200"
             >
-              View Pricing
+              See current offers
             </a>
           </motion.div>
         </div>
@@ -353,7 +322,7 @@ export default function BeaconTradingPage() {
             whileInView="visible"
             viewport={{ once: true }}
             custom={0}
-            className="mb-14 text-center"
+            className="text-center"
           >
             <div className="flex items-center justify-center gap-3 mb-4">
               <div className="w-8 h-px bg-[#B8860B]" />
@@ -361,212 +330,21 @@ export default function BeaconTradingPage() {
               <div className="w-8 h-px bg-[#B8860B]" />
             </div>
             <h2 className="font-display text-4xl md:text-5xl text-white mb-4">
-              Choose your path into the Academy
+              Current offers live at the Academy
             </h2>
-            <p className="text-[#A8B8C4] max-w-xl mx-auto leading-relaxed">
-              The subscription model is the full Beacon Trading experience.
-              The Scholarship Option exists to make financial education accessible
-              to those who need it most — and to fund the Beacon Scholarship Fund.
+            <p className="text-[#A8B8C4] max-w-xl mx-auto leading-relaxed mb-10">
+              Enrollment for the class, the build, and the bot is at beacontrading.ai,
+              where the current prices are listed.
             </p>
-          </motion.div>
-
-          {/* Billing toggle */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={0.1}
-            className="flex items-center justify-center gap-4 mb-12"
-          >
-            <button
-              onClick={() => setBillingCycle("monthly")}
-              className={`px-5 py-2 text-sm tracking-wide uppercase font-ui transition-all duration-200 ${
-                billingCycle === "monthly"
-                  ? "bg-[#B8860B] text-white"
-                  : "text-[#A8B8C4] border border-[#A8B8C4]/30 hover:border-[#B8860B]/50"
-              }`}
+            <a
+              href="https://beacontrading.ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#B8860B] text-white px-8 py-4 text-sm tracking-widest uppercase font-ui hover:bg-[#9A7009] transition-all duration-200 active:scale-[0.97]"
             >
-              Monthly
-            </button>
-            <button
-              onClick={() => setBillingCycle("annual")}
-              className={`px-5 py-2 text-sm tracking-wide uppercase font-ui transition-all duration-200 relative ${
-                billingCycle === "annual"
-                  ? "bg-[#B8860B] text-white"
-                  : "text-[#A8B8C4] border border-[#A8B8C4]/30 hover:border-[#B8860B]/50"
-              }`}
-            >
-              Annual
-              <span className="ml-2 text-xs bg-[#2A7F6F] text-white px-1.5 py-0.5 rounded-sm">
-                Save 31%
-              </span>
-            </button>
-          </motion.div>
-
-          {/* Pricing cards */}
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
-
-            {/* Subscription Card */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              custom={0.2}
-              className="bg-[#1A2D3D] border-2 border-[#B8860B] p-8 relative"
-            >
-              <div className="absolute -top-3 left-8">
-                <span className="bg-[#B8860B] text-white text-xs tracking-widest uppercase font-ui px-4 py-1">
-                  Full Access
-                </span>
-              </div>
-
-              <div className="mb-8 pt-2">
-                <h3 className="font-display text-2xl text-white mb-1">Beacon Trading Subscription</h3>
-                <p className="text-[#A8B8C4] text-sm leading-relaxed">
-                  The complete Financial Sovereignty experience — real-time support, weekly newsletter, and full community access.
-                </p>
-              </div>
-
-              <div className="mb-8">
-                {billingCycle === "monthly" ? (
-                  <div>
-                    <div className="flex items-end gap-2">
-                      <span className="font-display text-5xl text-white">$97</span>
-                      <span className="text-[#A8B8C4] text-sm mb-2 font-ui">/month</span>
-                    </div>
-                    <p className="text-[#7A8E9A] text-xs mt-1 font-ui">Cancel anytime. No contracts.</p>
-                  </div>
-                ) : (
-                  <div>
-                    <div className="flex items-end gap-2">
-                      <span className="font-display text-5xl text-white">$797</span>
-                      <span className="text-[#A8B8C4] text-sm mb-2 font-ui">/year</span>
-                    </div>
-                    <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[#2A7F6F] text-xs font-ui">~$66/month · Save $367 vs. monthly</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <ul className="space-y-3 mb-8">
-                {SUBSCRIPTION_FEATURES.map((f) => (
-                  <li key={f} className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-[#B8860B] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#C8D8E4] text-sm leading-relaxed">{f}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href="https://beacontrading.ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full bg-[#B8860B] text-white py-4 text-sm tracking-widest uppercase font-ui hover:bg-[#9A7009] transition-all duration-200 active:scale-[0.98]"
-              >
-                Start Subscription
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </motion.div>
-
-            {/* Scholarship Fund Card */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              custom={0.3}
-              className="bg-[#1A2D3D] border border-[#3A5060] p-8 relative"
-            >
-              <div className="absolute -top-3 left-8">
-                <span className="bg-[#2A7F6F] text-white text-xs tracking-widest uppercase font-ui px-4 py-1 flex items-center gap-1.5">
-                  <Heart className="w-3 h-3" />
-                  Scholarship Fund
-                </span>
-              </div>
-
-              <div className="mb-8 pt-2">
-                <h3 className="font-display text-2xl text-white mb-1">Scholarship Access</h3>
-                <p className="text-[#A8B8C4] text-sm leading-relaxed">
-                  One-time purchase. Permanent curriculum access. Your purchase directly funds the Beacon Scholarship Fund for those who cannot afford the subscription.
-                </p>
-              </div>
-
-              <div className="mb-6">
-                <div className="flex items-end gap-2">
-                  <span className="font-display text-5xl text-white">$97</span>
-                  <span className="text-[#A8B8C4] text-sm mb-2 font-ui">one-time</span>
-                </div>
-                <div className="flex items-center gap-2 mt-2">
-                  <Clock className="w-3.5 h-3.5 text-[#B8860B]" />
-                  <span className="text-[#B8860B] text-xs font-ui tracking-wide">Limited to 10,000 units</span>
-                </div>
-              </div>
-
-              {/* Units remaining indicator */}
-              <div className="mb-8 bg-[#0D1F2D] p-4 border border-[#2A3D4D]">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[#7A8E9A] text-xs font-ui uppercase tracking-wide">Units Available</span>
-                  <span className="text-white text-xs font-ui">10,000 total</span>
-                </div>
-                <div className="w-full bg-[#0D1F2D] border border-[#2A3D4D] h-1.5 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#2A7F6F] rounded-full" style={{ width: "100%" }} />
-                </div>
-                <p className="text-[#7A8E9A] text-xs mt-2 font-ui">
-                  Once 10,000 units are sold, this option closes permanently.
-                </p>
-              </div>
-
-              <ul className="space-y-3 mb-4">
-                {SCHOLARSHIP_FEATURES.map((f) => (
-                  <li key={f} className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-[#2A7F6F] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#C8D8E4] text-sm leading-relaxed">{f}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <ul className="space-y-2 mb-8">
-                {SCHOLARSHIP_NOT_INCLUDED.map((f) => (
-                  <li key={f} className="flex items-start gap-3">
-                    <span className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#4A5E6E] text-xs flex items-center justify-center">✕</span>
-                    <span className="text-[#4A5E6E] text-sm line-through leading-relaxed">{f}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href="https://beacontrading.ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full border border-[#2A7F6F] text-[#2A7F6F] py-4 text-sm tracking-widest uppercase font-ui hover:bg-[#2A7F6F]/10 transition-all duration-200 active:scale-[0.98]"
-              >
-                <Heart className="w-4 h-4" />
-                Claim Scholarship Access
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Scholarship fund explainer */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={0.4}
-            className="bg-[#0D1F2D] border border-[#2A3D4D] p-8 text-center"
-          >
-            <Heart className="w-6 h-6 text-[#2A7F6F] mx-auto mb-4" />
-            <h3 className="font-display text-2xl text-white mb-3">The Beacon Scholarship Fund</h3>
-            <p className="text-[#A8B8C4] max-w-2xl mx-auto leading-relaxed text-sm">
-              Every Scholarship Access purchase contributes directly to the Beacon Scholarship Fund —
-              a dedicated pool that provides full subscription access to individuals who cannot afford
-              the monthly rate. Financial education should not be a luxury. The 10,000-unit limit
-              ensures the fund remains meaningful and the offer remains exclusive. When the units
-              are gone, this option closes permanently.
-            </p>
+              Enter the Academy
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </motion.div>
         </div>
       </section>
@@ -633,10 +411,12 @@ export default function BeaconTradingPage() {
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="#pricing"
+                href="https://beacontrading.ai"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border-2 border-white text-white px-10 py-4 text-sm tracking-widest uppercase font-ui hover:bg-white/10 transition-all duration-200"
               >
-                View Pricing
+                See current offers
               </a>
             </div>
           </motion.div>

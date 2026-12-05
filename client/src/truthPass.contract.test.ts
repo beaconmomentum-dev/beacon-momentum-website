@@ -74,6 +74,27 @@ describe("Watch truth pass", () => {
     expect(terms).not.toContain("coaching frameworks");
   });
 
+  it("drops retired Beacon Trading prices and the scholarship unit cap", () => {
+    const trading = source("client/src/pages/BeaconTradingPage.tsx");
+    expect(trading).not.toMatch(/\$97\b/);
+    expect(trading).not.toMatch(/\$797\b/);
+    expect(trading).not.toMatch(/10,000/);
+    expect(trading).not.toMatch(/[Ss]cholarship/);
+    expect(trading).toContain('href="https://beacontrading.ai"');
+    expect(trading).toContain("where the current prices are listed");
+  });
+
+  it("does not mention an Execution Sprint", () => {
+    for (const page of [
+      ...membershipPages,
+      "client/src/pages/BeaconTradingPage.tsx",
+      "client/src/pages/TheWatchPage.tsx",
+      "client/src/index.css",
+    ]) {
+      expect(source(page), page).not.toMatch(/execution sprint/i);
+    }
+  });
+
   it("keeps the Watch classes block honest about what is ready", () => {
     const watch = source("client/src/pages/TheWatchPage.tsx");
     expect(watch).toContain("Classes included");
