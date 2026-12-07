@@ -168,7 +168,7 @@ Connected, never pushed. Take what helps and leave the rest. There is no countdo
 
 If you are in transition — a new tool, a new job, a new season of life — you do not need a countdown. You need a few habits that still work when the names on the models change: keep your files; write down how you work; check the claim; sign off yourself; watch what it costs.
 
-That is the work I intend to keep doing from this lab in 2027. We hope to reach our first profitable quarter in 2027. That is a hope I will work toward, not a result I can promise, and not an invitation to invest.
+That is the work I intend to keep doing from this lab in 2027. We hope to reach profitability in the first quarter of 2027. That is a hope I will work toward, not a result I can promise, and not an invitation to invest, but if you believe in our vision and find our approach and products useful, then please join us. We welcome your support and the means to serve this community. It's why we're here.
 
 I am glad you read this far.
 

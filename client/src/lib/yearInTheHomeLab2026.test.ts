@@ -77,6 +77,12 @@ describe("2026 home-lab letter preview", () => {
     expect(plain).toContain(
       "This is what we're here for: to support the communities that need it to reach their goals, even if the American dream no longer looks the way it did when I was a boy.",
     );
+    expect(plain).toContain(
+      "That is the work I intend to keep doing from this lab in 2027. We hope to reach profitability in the first quarter of 2027. That is a hope I will work toward, not a result I can promise, and not an invitation to invest, but if you believe in our vision and find our approach and products useful, then please join us. We welcome your support and the means to serve this community. It's why we're here.",
+    );
+    expect(plain).not.toContain("our first profitable quarter");
+    expect(plain).not.toContain("profitablity");
+    expect(plain).not.toContain("communty");
     expect(plain).toContain("Beacon Momentum LLC, Sheridan, Wyoming");
     expect(plain).toContain("GraceHouse Transitional Ministries");
     expect(plain).not.toContain("Grace House");
