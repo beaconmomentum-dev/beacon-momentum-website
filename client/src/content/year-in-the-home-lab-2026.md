@@ -191,7 +191,7 @@ The Signal Check Working Session is $197 until 12:01 AM ET December 12, 2026, th
 
 The Readiness Map is a free printable, and it does not require joining a list or a program. [Readiness Map](https://beaconmomentum.com/readiness-map)
 
-The Porch Light Library founding-year digital package is $99 for seven books, digital only, through December 31, 2026, at 11:59 PM Eastern. Volume 7 is The Work You Still Carry. The songs come out on Spotify and Apple Music on December 23. Print is separate: $27.95 per volume for volumes 2–6, $33.95 for Storm Navigator's Guide, and $165 for the six-book print set. [Porch Light founding-year package](https://digitalgrandpa.org/founding-year)
+The Porch Light Library founding-year digital package is $99 for seven books, digital only, through December 31, 2026, at 11:59 PM Eastern. Volume 7 is The Work You Still Carry. The songs come out on Spotify and Apple Music on December 23. Print is separate, when print is offered: $27.95 per volume for volumes 2–6, $33.95 for Storm Navigator's Guide, $165 for the Volumes 1–6 print set, and $189 for the seven-book print set. [Porch Light founding-year package](https://digitalgrandpa.org/founding-year)
 
 The 90-Day Operator Engagement is $15,000 per 90 days, or $6,000 a month, on founding terms for a January start. It is by inquiry only. [Beacon Labs](https://beaconlabs.ai/)
 
