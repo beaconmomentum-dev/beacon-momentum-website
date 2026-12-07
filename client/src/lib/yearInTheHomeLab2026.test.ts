@@ -65,7 +65,7 @@ function blockBeforeFigure(blocks: LetterBlock[], id: string) {
   return blocks[index - 1];
 }
 
-describe("2026 home-lab letter preview", () => {
+describe("2026 home-lab letter", () => {
   const markdown = read("client/src/content/year-in-the-home-lab-2026.md");
   const blocks = parseYearLetter(markdown);
   const plain = letterPlainText(blocks);
@@ -136,7 +136,7 @@ describe("2026 home-lab letter preview", () => {
     }
   });
 
-  it("registers the route and metadata without adding nav or sitemap entries", () => {
+  it("registers the route in metadata and the sitemap, and leaves the nav unchanged", () => {
     const app = read("client/src/App.tsx");
     const metadata = read("shared/routeMetadata.ts");
     const nav = read("client/src/components/SharedNav.tsx");
@@ -150,7 +150,9 @@ describe("2026 home-lab letter preview", () => {
     expect(metadata).toContain('"/year-in-the-home-lab-2026"');
     expect(nav).not.toContain("year-in-the-home-lab-2026");
     expect(footer).not.toContain("year-in-the-home-lab-2026");
-    expect(sitemap).not.toContain("year-in-the-home-lab-2026");
+    expect(sitemap).toContain(
+      "https://beaconmomentum.com/year-in-the-home-lab-2026",
+    );
     expect(server).not.toContain("year-in-the-home-lab-2026");
 
     const route = getRouteMetadata("/year-in-the-home-lab-2026");

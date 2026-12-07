@@ -331,12 +331,12 @@ export async function submitCaptureToGhl(
   input: CaptureInput,
   options: RelayOptions = {},
 ): Promise<void> {
-  const apiKey = options.apiKey ?? ENV.ghlApiKey;
+  const apiKey = (options.apiKey ?? ENV.ghlApiKey).trim();
   const fetchImpl = options.fetchImpl ?? fetch;
 
-  if (!apiKey) {
-    throw new CaptureRelayError("not_configured");
-  }
+  // HighLevel is retired. An empty key skips the request instead of failing
+  // the visitor. Beacon's own capture log is written by the live submit path.
+  if (!apiKey) return;
 
   let response: Response;
   try {

@@ -1,8 +1,8 @@
 /**
- * Preview letter: /year-in-the-home-lab-2026
- * Wording comes from the public recap, unchanged.
+ * Year letter: /year-in-the-home-lab-2026
+ * Wording comes from the public recap.
  * Fraunces and Manrope are the fonts already loaded by client/index.html.
- * This route is intentionally absent from SharedNav and sitemap.xml.
+ * This route is listed in sitemap.xml and intentionally absent from SharedNav.
  */
 
 import { Fragment } from "react";

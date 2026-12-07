@@ -455,7 +455,7 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: "The Watch member cohort workspace.",
     robots: "noindex, follow",
   },
-  // Preview letter. Intentionally absent from SharedNav and sitemap.xml until go-live.
+  // Public letter. Listed in sitemap.xml. Intentionally absent from SharedNav.
   "/year-in-the-home-lab-2026": {
     title: "A Year in Beacon's Home Lab, 2026",
     description:
