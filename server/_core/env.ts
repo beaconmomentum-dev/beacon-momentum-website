@@ -5,12 +5,10 @@ export const ENV = {
   ownerOpenId: process.env.OWNER_OPEN_ID ?? "",
   isProduction: process.env.NODE_ENV === "production",
   /**
-   * Server-only HighLevel credential for the public capture relay. New
-   * deployments must use GHL_API_KEY. The second lookup is a production-only
-   * compatibility bridge for the pre-existing server environment; no browser
-   * source reads it, and it should be retired once the host variable is moved.
+   * Retired HighLevel credential. Production leaves this empty. An empty value
+   * must not send a HighLevel request.
    */
-  ghlApiKey: process.env.GHL_API_KEY ?? process.env.VITE_GHL_API_KEY ?? "",
+  ghlApiKey: (process.env.GHL_API_KEY ?? process.env.VITE_GHL_API_KEY ?? "").trim(),
   /** Shared password for cohort lead dashboard access */
   cohortLeadPassword: process.env.COHORT_LEAD_PASSWORD ?? "",
   /** Server-only Stripe credentials for Beacon-controlled The Watch enrollment. */

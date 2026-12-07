@@ -91,6 +91,9 @@ const StormNavigatorsGuidePage = lazy(
   () => import("@/pages/StormNavigatorsGuidePage"),
 );
 const ReadinessMapPage = lazy(() => import("@/pages/ReadinessMapPage"));
+const YearInTheHomeLab2026Page = lazy(
+  () => import("@/pages/YearInTheHomeLab2026Page"),
+);
 
 function LegacyBlogIndexRedirect() {
   const [, setLocation] = useLocation();
@@ -231,6 +234,10 @@ function Router() {
       <Route path="/start" component={StarterPackPage} />
       <Route path="/ReadinessMap" component={ReadinessMapPage} />
       <Route path="/readiness-map" component={ReadinessMapPage} />
+      <Route
+        path="/year-in-the-home-lab-2026"
+        component={YearInTheHomeLab2026Page}
+      />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

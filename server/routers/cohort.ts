@@ -185,8 +185,8 @@ export const cohortRouter = router({
 
   /**
    * Submit intake answers from the intake form.
-   * Called by TheWatchIntakePage after successful GHL submission.
-   * This is a public procedure — no session required — so any completed intake is persisted.
+   * Called by TheWatchIntakePage. Saves to Beacon's own store and does not
+   * call HighLevel. This is a public procedure — no session required.
    */
   submitIntake: publicProcedure
     .input(
