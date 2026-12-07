@@ -455,6 +455,14 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: "The Watch member cohort workspace.",
     robots: "noindex, follow",
   },
+  // Preview letter. Intentionally absent from SharedNav and sitemap.xml until go-live.
+  "/year-in-the-home-lab-2026": {
+    title: "A Year in Beacon's Home Lab, 2026",
+    description:
+      "Bob Burr's year-end letter from the home lab: what held in 2026, what had to be replaced, and why Beacon intends to keep the light in 2027.",
+    type: "article",
+    image: `${BEACON_SITE_URL}/images/year-in-the-home-lab-2026/01-desk-at-dusk.jpg`,
+  },
 };
 
 function normalizePath(pathname: string): string {
