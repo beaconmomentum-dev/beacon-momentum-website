@@ -53,6 +53,12 @@ export default function SharedFooter() {
       href: "https://digitalgrandpa.org",
       external: true,
     },
+    {
+      label: "Beacon Merch — Beacon-branded gear",
+      sublabel: "Made to order, with its own checkout. Items ship after production.",
+      href: "https://awards.beaconmomentum.com/",
+      external: true,
+    },
   ];
 
   const SUPPORT_AND_POLICIES = [
