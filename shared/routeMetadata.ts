@@ -32,17 +32,6 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description:
       "A self-guided field-test kit for defining the boundaries, acceptance checks, evidence, and recovery path of one recurring AI workflow.",
   },
-  "/community-build-grant": {
-    title: "Community Build Grant",
-    description:
-      "Beacon Momentum's Community Build Grant separates free random selection from a practical purpose package for verified recipients.",
-  },
-  "/community-build-grant/social": {
-    title: "Community Build Grant Social Kit",
-    description:
-      "Public sharing guidance and source materials for the Beacon Momentum Community Build Grant.",
-    robots: "noindex, follow",
-  },
   "/cookies": {
     title: "Cookie Policy",
     description:
@@ -67,13 +56,6 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: "Digital Ramp-Up Field Notes",
     description:
       "Practical public notes on durable capability, evidence, human review, clear relationships, and accountable AI assistance.",
-  },
-  "/field-notes/chance-first-purpose-after-selection": {
-    title: "Chance First. Purpose After Selection.",
-    description:
-      "The Community Build Award framework keeps free random selection separate from the practical purpose package that follows verified selection.",
-    type: "article",
-    image: `${BEACON_SITE_URL}/images/field-notes/field-note-06-chance-first.jpg`,
   },
   "/field-notes/choose-the-right-door": {
     title: "Choose the Right Door",

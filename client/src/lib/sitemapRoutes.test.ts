@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -13,12 +12,12 @@ describe("public sitemap routes", () => {
     expect(sitemap).not.toContain("/pathways");
   });
 
-  it("includes the active Field Notes and Community Build public destinations", () => {
+  it("keeps the Field Notes index and omits the retired award and field-note URLs", () => {
     expect(sitemap).toContain("https://beaconmomentum.com/field-notes");
-    expect(sitemap).toContain(
+    expect(sitemap).not.toContain(
       "https://beaconmomentum.com/field-notes/chance-first-purpose-after-selection",
     );
-    expect(sitemap).toContain(
+    expect(sitemap).not.toContain(
       "https://beaconmomentum.com/community-build-grant",
     );
   });
