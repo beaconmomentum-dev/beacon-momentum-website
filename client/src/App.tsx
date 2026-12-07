@@ -64,12 +64,6 @@ const ControlledAIWorkflowKitPage = lazy(
 const ControlledWorkflowPilotsPage = lazy(
   () => import("@/pages/ControlledWorkflowPilotsPage"),
 );
-const CommunityBuildGrantPage = lazy(
-  () => import("@/pages/CommunityBuildGrantPage"),
-);
-const CommunityBuildSocialPage = lazy(
-  () => import("@/pages/CommunityBuildSocialPage"),
-);
 const DigitalRampUpFieldNotesIndexPage = lazy(
   () => import("@/pages/DigitalRampUpFieldNotesIndexPage"),
 );
@@ -166,14 +160,6 @@ function Router() {
       <Route path="/signal" component={BlogPage} />
       <Route path="/blog/:slug" component={LegacyBlogArticleRedirect} />
       <Route path="/blog" component={LegacyBlogIndexRedirect} />
-      <Route
-        path="/community-build-grant"
-        component={CommunityBuildGrantPage}
-      />
-      <Route
-        path="/community-build-grant/social"
-        component={CommunityBuildSocialPage}
-      />
       <Route path="/field-notes" component={DigitalRampUpFieldNotesIndexPage} />
       <Route path="/how-beacon-works" component={HowBeaconWorksPage} />
       <Route path="/foundation" component={FoundationYearPage} />
