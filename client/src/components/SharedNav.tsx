@@ -22,6 +22,7 @@ const EXPLORE_LINKS: NavigationLink[] = [
   { label: "Resources", href: "/resources" },
   { label: "Beacon Trading", href: "https://beacontrading.ai", external: true },
   { label: "Digital Grandpa", href: "https://digitalgrandpa.org", external: true },
+  { label: "Beacon Merch", href: "https://awards.beaconmomentum.com/", external: true },
 ];
 
 const RAIL = { background: "#162433", elevated: "#223345", text: "#F5F3EC", muted: "#C7CFD2", line: "rgba(245, 243, 236, 0.18)", focus: "#C49F53", accent: "#C49F53" };

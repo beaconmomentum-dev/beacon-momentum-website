@@ -64,12 +64,6 @@ const ControlledAIWorkflowKitPage = lazy(
 const ControlledWorkflowPilotsPage = lazy(
   () => import("@/pages/ControlledWorkflowPilotsPage"),
 );
-const CommunityBuildGrantPage = lazy(
-  () => import("@/pages/CommunityBuildGrantPage"),
-);
-const CommunityBuildSocialPage = lazy(
-  () => import("@/pages/CommunityBuildSocialPage"),
-);
 const DigitalRampUpFieldNotesIndexPage = lazy(
   () => import("@/pages/DigitalRampUpFieldNotesIndexPage"),
 );
@@ -91,6 +85,9 @@ const StormNavigatorsGuidePage = lazy(
   () => import("@/pages/StormNavigatorsGuidePage"),
 );
 const ReadinessMapPage = lazy(() => import("@/pages/ReadinessMapPage"));
+const YearInTheHomeLab2026Page = lazy(
+  () => import("@/pages/YearInTheHomeLab2026Page"),
+);
 
 function LegacyBlogIndexRedirect() {
   const [, setLocation] = useLocation();
@@ -163,14 +160,6 @@ function Router() {
       <Route path="/signal" component={BlogPage} />
       <Route path="/blog/:slug" component={LegacyBlogArticleRedirect} />
       <Route path="/blog" component={LegacyBlogIndexRedirect} />
-      <Route
-        path="/community-build-grant"
-        component={CommunityBuildGrantPage}
-      />
-      <Route
-        path="/community-build-grant/social"
-        component={CommunityBuildSocialPage}
-      />
       <Route path="/field-notes" component={DigitalRampUpFieldNotesIndexPage} />
       <Route path="/how-beacon-works" component={HowBeaconWorksPage} />
       <Route path="/foundation" component={FoundationYearPage} />
@@ -231,6 +220,10 @@ function Router() {
       <Route path="/start" component={StarterPackPage} />
       <Route path="/ReadinessMap" component={ReadinessMapPage} />
       <Route path="/readiness-map" component={ReadinessMapPage} />
+      <Route
+        path="/year-in-the-home-lab-2026"
+        component={YearInTheHomeLab2026Page}
+      />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

@@ -31,7 +31,7 @@ const properties = [
   ["Beacon Momentum", "Public orientation, practical resources, and The Watch membership path.", "Start here"],
   ["The Watch", "Annual learning and member practice for people building a steadier way of working.", "Separate membership experience"],
   ["Beacon Labs", "A separate organization service for research, diagnostics, and practical systems work.", "Separate organization path"],
-  ["Beacon Trading", "A separate education and simulation destination for people studying markets with care.", "Separate education property"],
+  ["Beacon Trading", "A separate education and practice destination for people studying markets with care.", "Separate education property"],
   ["Digital Grandpa", "A separate legacy and wisdom property grounded in hope, love, compassion, and direction.", "Separate legacy property"],
   ["Hollow Threads", "A separate retail property with its own products, orders, and customer support.", "Separate commerce property"],
 ];

@@ -2,8 +2,8 @@
  * Beacon Momentum — Disclaimer Page
  * Design: Deep Water Editorial / Quiet Authority
  *
- * Covers all Beacon offerings: educational content, Beacon Trading simulation,
- * AI tools, coaching, and community. Provides liability protection while
+ * Covers all Beacon offerings: educational content, Beacon Trading education and practice,
+ * AI tools, AI presenters, written lessons, and community. Provides liability protection while
  * maintaining the brand's honest, direct voice.
  *
  * Effective Date: June 2026
@@ -14,7 +14,7 @@ import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import SharedFooter from "@/components/SharedFooter";
 
-const LAST_UPDATED = "June 13, 2026";
+const LAST_UPDATED = "December 5, 2026";
 
 interface Section {
   id: string;
@@ -50,18 +50,19 @@ const SECTIONS: Section[] = [
   },
   {
     id: "trading",
-    title: "Beacon Trading Education — Simulated Trading Disclaimer",
+    title: "Beacon Trading Education — Trading Education Disclaimer",
     content: (
       <>
         <p>
-          The Beacon Trading Education program, including all simulated trading exercises, market
-          analysis tools, strategy frameworks, and related content, is designed exclusively as an
-          <strong> educational simulation</strong>. It is not a live trading platform, investment
-          advisory service, brokerage, or financial planning service.
+          The Beacon Trading Education program, including practice on real historical market data, market
+          analysis tools, strategy frameworks, and related content, is designed exclusively as
+          <strong> trading education and practice</strong>. It is not a live trading platform, investment
+          advisory service, brokerage, or financial planning service. It does not connect to a brokerage,
+          place trades, or hold customer money.
         </p>
         <p>
-          <strong>Simulated trading results do not represent actual trading performance.</strong> Past
-          simulated results are not indicative of future actual results. Trading in real financial
+          <strong>Practice on historical market data does not represent actual trading performance.</strong> Past
+          performance does not predict future results. Trading in real financial
           markets involves substantial risk of loss and is not suitable for all individuals. You may
           lose some or all of your invested capital.
         </p>
@@ -108,20 +109,20 @@ const SECTIONS: Section[] = [
   },
   {
     id: "coaching",
-    title: "Coaching, Mentorship, and Community Support",
+    title: "AI Presenters, Written Lessons, and Community Support",
     content: (
       <>
         <p>
-          Coaching, mentorship, and peer support provided through Beacon Momentum programs and
-          community platforms are offered as educational support and accountability resources.
-          They do not constitute licensed therapy, counseling, medical treatment, legal representation,
-          or financial advisory services.
+          AI presenters and written lessons in Beacon Momentum programs, and peer notes in member
+          community spaces, are educational material. They do not constitute licensed therapy,
+          counseling, medical treatment, legal representation, or financial advisory services.
         </p>
         <p>
-          Beacon Momentum coaches and mentors share their personal experience, frameworks, and
-          perspectives. Their guidance is not a substitute for professional services. If you are
-          experiencing a mental health crisis, medical emergency, or legal matter requiring
-          professional intervention, please seek qualified professional help immediately.
+          Beacon's class presenters are AI presenters, not people. An AI presenter for Beacon classes.
+          Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts. That teaching
+          is not a substitute for professional services. If you are experiencing a mental health crisis,
+          medical emergency, or legal matter requiring professional intervention, please seek qualified
+          professional help immediately.
         </p>
         <p>
           Results described by program participants represent individual experiences and are not

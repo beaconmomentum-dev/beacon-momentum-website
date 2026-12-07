@@ -12,6 +12,7 @@ import {
 } from "../payment/watchWebhook";
 import { deliverPendingPaymentNotifications } from "../payment/paymentNotificationOutbox";
 import { registerReadinessMapRoutes } from "../readinessMap";
+import { registerRetiredAwardRedirects } from "./retiredAwardRedirects";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise((resolve) => {
@@ -101,6 +102,12 @@ async function startServer() {
   app.get(["/watch-brief-premium", "/watch-brief-premium/"], (req, res) => {
     res.redirect(301, `https://beaconmomentum.com/signal${legacySearch(req)}`);
   });
+
+  // Dec 6, 2026: Bob Burr took down the Community Build Award (0 entries) and
+  // cancelled the Customer Appreciation awards. Field Note 06 came down with
+  // them. Archive, do not delete, under archive/community-build-award-2026-12-06/.
+  // These 301s are registered before the SPA fallback.
+  registerRetiredAwardRedirects(app);
 
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);

@@ -1,7 +1,12 @@
+import { mkdtemp, readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import sgMail from "@sendgrid/mail";
 import {
   buildGhlUpsertPayload,
   captureInputSchema,
+  captureRouter,
   isAllowedOrigin,
   submitCaptureToGhl,
 } from "./capture";
@@ -206,15 +211,78 @@ describe("public capture relay contract", () => {
     ).rejects.toThrow("upstream_rejected");
   });
 
-  it("fails closed when no server-only credential has been configured", async () => {
+  it("skips HighLevel without a request when the key is empty", async () => {
+    const fetchImpl = vi.fn();
     const input = captureInputSchema.parse({
       event: "starter_pack_request",
       email: "person@example.com",
     });
 
-    await expect(submitCaptureToGhl(input, { apiKey: "" })).rejects.toThrow(
-      "not_configured",
-    );
+    await expect(
+      submitCaptureToGhl(input, { apiKey: "", fetchImpl }),
+    ).resolves.toBeUndefined();
+    await expect(
+      submitCaptureToGhl(input, { apiKey: "   ", fetchImpl }),
+    ).resolves.toBeUndefined();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("saves a contact inquiry to Beacon's log when HighLevel is unset", async () => {
+    const priorGhl = process.env.GHL_API_KEY;
+    const priorViteGhl = process.env.VITE_GHL_API_KEY;
+    const priorSendgrid = process.env.SENDGRID_API_KEY;
+    const priorLog = process.env.MOMENTUM_CAPTURE_LOG;
+    delete process.env.GHL_API_KEY;
+    delete process.env.VITE_GHL_API_KEY;
+    process.env.SENDGRID_API_KEY = "local-sendgrid";
+    const dir = await mkdtemp(path.join(tmpdir(), "capture-submit-"));
+    const logPath = path.join(dir, "momentum-capture.jsonl");
+    process.env.MOMENTUM_CAPTURE_LOG = logPath;
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const send = vi
+      .spyOn(sgMail, "send")
+      .mockResolvedValue([{ statusCode: 202 }] as never);
+    vi.spyOn(sgMail, "setApiKey").mockImplementation(() => undefined);
+
+    try {
+      const caller = captureRouter.createCaller({
+        req: {
+          get: (header: string) =>
+            header.toLowerCase() === "origin"
+              ? "https://beaconmomentum.com"
+              : undefined,
+          headers: {},
+        },
+        res: {},
+        user: null,
+      } as never);
+      const result = await caller.submit({
+        event: "contact_inquiry",
+        email: "person@example.com",
+        firstName: "Person",
+        message: "A question from the public form.",
+        consentVersion: "beacon-contact-v1",
+      });
+
+      expect(result.success).toBe(true);
+      const recorded = await readFile(logPath, "utf8");
+      expect(recorded).toContain("person@example.com");
+      expect(recorded).toContain("contact_inquiry");
+      expect(recorded).toContain("A question from the public form.");
+      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(send).toHaveBeenCalled();
+    } finally {
+      fetchSpy.mockRestore();
+      vi.restoreAllMocks();
+      if (priorGhl === undefined) delete process.env.GHL_API_KEY;
+      else process.env.GHL_API_KEY = priorGhl;
+      if (priorViteGhl === undefined) delete process.env.VITE_GHL_API_KEY;
+      else process.env.VITE_GHL_API_KEY = priorViteGhl;
+      if (priorSendgrid === undefined) delete process.env.SENDGRID_API_KEY;
+      else process.env.SENDGRID_API_KEY = priorSendgrid;
+      if (priorLog === undefined) delete process.env.MOMENTUM_CAPTURE_LOG;
+      else process.env.MOMENTUM_CAPTURE_LOG = priorLog;
+    }
   });
 
   it("requires an approved browser origin in production", () => {

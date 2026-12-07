@@ -321,12 +321,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://beaconmomentum.com/field-notes/chance-first-purpose-after-selection</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://beaconmomentum.com/community-build-grant</loc>
+    <loc>https://beaconmomentum.com/year-in-the-home-lab-2026</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
