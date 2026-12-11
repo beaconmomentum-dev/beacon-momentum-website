@@ -6,6 +6,7 @@
  */
 
 import { Fragment } from "react";
+import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import SharedNav from "@/components/SharedNav";
 import letterSource from "../content/year-in-the-home-lab-2026.md?raw";
 import {
@@ -160,6 +161,7 @@ export default function YearInTheHomeLab2026Page() {
         </article>
       </main>
       <footer className="year-letter-footer">
+        <NoAiSlopNotice tone="light" />
         <p>
           {footer && footer.type === "footer" ? (
             <Inlines nodes={footer.inlines} />

@@ -6,6 +6,7 @@
  * Public copy identifies the next useful route before related properties.
  */
 import { Link } from "wouter";
+import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 
 const COMPANY_LINE = "Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts.";
 const COMPANY_NAME = "Beacon Momentum LLC";
@@ -227,6 +228,8 @@ export default function SharedFooter() {
             {SUPPORT_AND_POLICIES.map((l) => <NavLink key={l.label} href={l.href} label={l.label} />)}
           </div>
         </div>
+
+        <NoAiSlopNotice />
 
         {/* Bottom bar */}
         <div style={{

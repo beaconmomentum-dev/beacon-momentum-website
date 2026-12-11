@@ -13,6 +13,7 @@
  */
 
 import { Link } from "wouter";
+import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import { motion } from "framer-motion";
 import {
   TrendingUp, BookOpen, Shield, Target, ArrowRight,
@@ -425,7 +426,9 @@ export default function BeaconTradingPage() {
 
       {/* Footer bridge */}
       <footer className="py-12 px-6 bg-[#2C2416] border-t border-[#3A3020]">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="max-w-5xl mx-auto flex flex-col gap-8">
+          <NoAiSlopNotice />
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" style={{ flexShrink: 0, width: "2.5rem", height: "2.5rem" }}>
               <rect width="64" height="64" rx="12" fill="#0D1D29"/>
@@ -459,6 +462,7 @@ export default function BeaconTradingPage() {
           <p className="text-[#5A4E3E] text-xs font-ui">
             Beacon Trading is trading education and practice on real historical market data. Not financial advice. No brokerage, no trades, and no customer money.
           </p>
+          </div>
         </div>
       </footer>
     </div>
