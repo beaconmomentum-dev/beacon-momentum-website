@@ -5,6 +5,7 @@
 import { loadStripe } from "@stripe/stripe-js";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
+import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import { trpc } from "@/lib/trpc";
 
 const C = { deep: "#071523", water: "#0D263B", amber: "#D4A94D", cream: "#F7F1E5", mist: "rgba(247,241,229,0.70)", line: "rgba(212,169,77,0.26)" };
@@ -60,7 +61,8 @@ export default function TheWatchConfirmationPage() {
         : { title: "Confirm your enrollment status.", body: "We cannot verify a payment from this browser session. Please check the email used at checkout or contact Beacon support with your receipt details." };
 
   return (
-    <main id="main-content" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "2rem", background: "radial-gradient(circle at 78% 15%, rgba(212,169,77,0.14), transparent 25%), #071523", color: C.cream, fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "radial-gradient(circle at 78% 15%, rgba(212,169,77,0.14), transparent 25%), #071523", color: C.cream, fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
+    <main id="main-content" style={{ flex: "1 1 auto", display: "grid", placeItems: "center", padding: "2rem" }}>
       <section style={{ maxWidth: "720px", width: "100%", background: C.water, border: `1px solid ${C.line}`, padding: "clamp(1.75rem, 5vw, 4rem)", boxShadow: "0 28px 100px rgba(0,0,0,0.35)" }}>
         <p style={{ margin: 0, color: C.amber, textTransform: "uppercase", letterSpacing: "0.16em", fontWeight: 800, fontSize: "0.72rem" }}>The Watch · Enrollment status</p>
         <h1 style={{ margin: "1rem 0 0", fontFamily: "Georgia, serif", fontWeight: 500, fontSize: "clamp(2.25rem, 5vw, 4rem)", letterSpacing: "-0.04em", lineHeight: 1.04 }}>{copy.title}</h1>
@@ -72,5 +74,7 @@ export default function TheWatchConfirmationPage() {
         </div>
       </section>
     </main>
+    <div style={{ padding: "0 1.25rem 2rem" }}><NoAiSlopNotice /></div>
+    </div>
   );
 }

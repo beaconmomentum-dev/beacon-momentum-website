@@ -6,6 +6,7 @@
 
 import { Link } from "wouter";
 import { Mail, Globe, Building2, ArrowUpRight } from "lucide-react";
+import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 
 const AFFILIATED = [
   { name: "Beacon Labs",                        domain: "beaconlabs.ai",              role: "Signal Check, AI audit, and research delivery",                                                                                    href: "https://beaconlabs.ai" },
@@ -274,7 +275,9 @@ export default function CompanyPage() {
 
       {/* Footer */}
       <footer style={{ background: "var(--beacon-charcoal)", borderTop: "1px solid rgba(250,248,244,0.06)", padding: "2.5rem 0" }}>
-        <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
+        <div className="container" style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+          <NoAiSlopNotice />
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
           <p style={{
             fontFamily: "'Outfit', system-ui, sans-serif",
             fontWeight: 300, fontSize: "0.75rem",
@@ -293,6 +296,7 @@ export default function CompanyPage() {
           }}>
             Earn · Prove · Amplify
           </p>
+          </div>
         </div>
       </footer>
     </div>

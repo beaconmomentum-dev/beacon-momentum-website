@@ -13,6 +13,7 @@
  */
 
 import { Link, useParams } from "wouter";
+import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import { motion } from "framer-motion";
 import { ArrowRight, Compass, CheckCircle2 } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -305,7 +306,9 @@ export default function PillarSharePage() {
 
       {/* Footer */}
       <footer className="border-t border-[#E8E4DC] py-8 px-6">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto flex flex-col gap-6">
+          <NoAiSlopNotice tone="light" />
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#9B8E7E]">
             Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts.
           </p>
@@ -314,6 +317,7 @@ export default function PillarSharePage() {
             <Link href="/terms" className="text-xs text-[#9B8E7E] hover:text-[#6B5E4E] transition-colors">Terms</Link>
             <Link href="/disclaimer" className="text-xs text-[#9B8E7E] hover:text-[#6B5E4E] transition-colors">Disclaimer</Link>
           </div>
+        </div>
         </div>
       </footer>
     </div>

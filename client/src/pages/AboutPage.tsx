@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ArrowRight, Compass, HeartHandshake, Lightbulb, UsersRound } from "lucide-react";
 import { Link } from "wouter";
 import SharedFooter from "@/components/SharedFooter";
@@ -41,6 +42,11 @@ function FieldLabel({ children, light = false }: { children: string; light?: boo
 }
 
 export default function AboutPage() {
+  useEffect(() => {
+    if (window.location.hash !== "#how-i-use-ai") return;
+    document.getElementById("how-i-use-ai")?.scrollIntoView({ block: "start" });
+  }, []);
+
   return (
     <div data-about-v3="true" style={{ background: "var(--beacon-parchment)", color: "var(--beacon-charcoal)", minHeight: "100vh" }}>
       <SharedNav />
@@ -77,6 +83,15 @@ export default function AboutPage() {
               <p>Beacon didn't start with me alone. My lifelong friend Scott Ferero, my brother from another mother, is one of the most faithful people I know. He carries his own light, and he shared it with me when much of this work was still only an idea. He stood behind me morally, financially, and emotionally, and without that light, none of this would exist. He also guided the music for the Porch Light songs.</p>
               <p>My son, John Burr, has been my lamp. Since I came home, his faithful weekly visits helped us rebuild, and his light helped me find the way to build Beacon.</p>
               <p className="about-manifesto">— Bob Burr</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="about-gratitude" id="how-i-use-ai" style={{ scrollMarginTop: "8.5rem" }}>
+          <div className="container about-split">
+            <div><h2>How I use AI</h2></div>
+            <div>
+              <p>I'm Bob Burr, a sole entrepreneur working from a home lab in the mountains of Cheshire, Massachusetts. I use AI tools to help with my production: research, drafting help, editing, video, music, and images. The content is still genuine, because every word comes from my own story and ideas, and I approve every word before it's published. Where you see me on video, it's my own face as a digital avatar, with a digital version of my own voice, speaking words I wrote and approved. The Digital Grandpa songs carry my lyrics, with music co-written with Scott Ferero and produced with AI tools, and the Porch Light books use AI-made images. The tools help me do more. The judgment, and the responsibility, stay with me.</p>
             </div>
           </div>
         </section>
