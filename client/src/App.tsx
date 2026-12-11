@@ -85,6 +85,16 @@ const StormNavigatorsGuidePage = lazy(
   () => import("@/pages/StormNavigatorsGuidePage"),
 );
 const ReadinessMapPage = lazy(() => import("@/pages/ReadinessMapPage"));
+const OutagePlanPage = lazy(() =>
+  import("@/pages/BriefingDownloadPage").then((module) => ({
+    default: module.OutagePlanPage,
+  })),
+);
+const DefineYourFreedomPage = lazy(() =>
+  import("@/pages/BriefingDownloadPage").then((module) => ({
+    default: module.DefineYourFreedomPage,
+  })),
+);
 const YearInTheHomeLab2026Page = lazy(
   () => import("@/pages/YearInTheHomeLab2026Page"),
 );
@@ -220,6 +230,8 @@ function Router() {
       <Route path="/start" component={StarterPackPage} />
       <Route path="/ReadinessMap" component={ReadinessMapPage} />
       <Route path="/readiness-map" component={ReadinessMapPage} />
+      <Route path="/outage-plan" component={OutagePlanPage} />
+      <Route path="/define-your-freedom" component={DefineYourFreedomPage} />
       <Route
         path="/year-in-the-home-lab-2026"
         component={YearInTheHomeLab2026Page}

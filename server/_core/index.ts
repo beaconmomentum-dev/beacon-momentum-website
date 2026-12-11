@@ -12,6 +12,8 @@ import {
 } from "../payment/watchWebhook";
 import { deliverPendingPaymentNotifications } from "../payment/paymentNotificationOutbox";
 import { registerReadinessMapRoutes } from "../readinessMap";
+import { registerBriefingDownloadRoutes } from "../briefingDownloads";
+import { startBriefingContactRetry } from "../briefingContacts";
 import { registerRetiredAwardRedirects } from "./retiredAwardRedirects";
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -76,6 +78,7 @@ async function startServer() {
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerReadinessMapRoutes(app);
+  registerBriefingDownloadRoutes(app);
   app.use(
     "/api/trpc",
     createExpressMiddleware({
@@ -151,6 +154,9 @@ async function startServer() {
   };
   void deliverPaymentOutbox();
   setInterval(() => void deliverPaymentOutbox(), 60_000).unref();
+  // Retries briefing contacts left pending when the hub intake was down.
+  // No-ops until HUB_INTAKE_URL and HUB_INTAKE_SECRET are both set.
+  startBriefingContactRetry();
 }
 
 startServer().catch(console.error);
