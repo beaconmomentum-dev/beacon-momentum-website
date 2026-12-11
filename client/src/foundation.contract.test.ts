@@ -49,9 +49,10 @@ describe("Foundation phase public-presence contract", () => {
     const cookieConsent = source("client/src/components/CookieConsent.tsx");
 
     expect(pricing).not.toContain("Most Popular");
-    expect(cookieConsent).toContain('right: "1.5rem"');
+    expect(cookieConsent).toContain("beacon-consent-banner");
+    expect(cookieConsent).not.toContain('position: "fixed"');
     expect(cookieConsent).not.toContain('left: "50%"');
-    expect(cookieConsent).not.toContain('translateX(-50%)');
+    expect(cookieConsent).not.toContain("translateX(-50%)");
   });
 
   it("ships the updated public metadata without a hype-led recommendation claim", () => {

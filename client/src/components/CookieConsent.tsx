@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Link } from "wouter";
+import { toScrollOptions } from "@/lib/consentViewport";
 import {
   getBeaconAnalyticsConsent,
   loadBeaconAnalytics,
@@ -23,6 +24,47 @@ export default function CookieConsent() {
     }
   }, []);
 
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const scroller = document.querySelector<HTMLElement>(".beacon-app-scroll");
+
+    if (!visible) {
+      delete root.dataset.beaconConsent;
+      return;
+    }
+
+    const previousTop = window.scrollY;
+    root.dataset.beaconConsent = "open";
+    if (scroller) scroller.scrollTop = previousTop;
+
+    const nativeScrollTo = window.scrollTo.bind(window);
+    const nativeScroll = window.scroll.bind(window);
+    const redirectScroll = (...args: unknown[]) => {
+      const options = toScrollOptions(args);
+      if (scroller) {
+        scroller.scrollTo(options);
+        return;
+      }
+      nativeScrollTo(options);
+    };
+    window.scrollTo = redirectScroll as typeof window.scrollTo;
+    window.scroll = redirectScroll as typeof window.scroll;
+
+    const forwardScroll = () => {
+      window.dispatchEvent(new Event("scroll"));
+    };
+    scroller?.addEventListener("scroll", forwardScroll, { passive: true });
+
+    return () => {
+      scroller?.removeEventListener("scroll", forwardScroll);
+      const top = scroller?.scrollTop ?? previousTop;
+      window.scrollTo = nativeScrollTo;
+      window.scroll = nativeScroll;
+      delete root.dataset.beaconConsent;
+      if (top !== 0) nativeScrollTo(0, top);
+    };
+  }, [visible]);
+
   function allowAnalytics() {
     setBeaconAnalyticsConsent("granted");
     loadBeaconAnalytics();
@@ -38,33 +80,15 @@ export default function CookieConsent() {
 
   return (
     <div
+      className="beacon-consent-banner"
       role="dialog"
       aria-label="Analytics preference"
       aria-live="polite"
-      style={{
-        position: "fixed",
-        bottom: "1.5rem",
-        right: "1.5rem",
-        zIndex: 9999,
-        width: "min(92vw, 540px)",
-        background: "var(--beacon-charcoal, #162433)",
-        borderRadius: "4px",
-        padding: "1.25rem 1.5rem",
-        display: "flex",
-        alignItems: "center",
-        gap: "1.25rem",
-        flexWrap: "wrap",
-        boxShadow: "0 8px 32px rgba(0,0,0,0.35)",
-        animation: "beaconConsentSlideUp 0.28s cubic-bezier(0.23,1,0.32,1) both",
-      }}
     >
       <style>{`
         @keyframes beaconConsentSlideUp {
           from { opacity: 0; transform: translateY(1rem); }
           to   { opacity: 1; transform: translateY(0); }
-        }
-        @media (max-width: 640px) {
-          [aria-label="Analytics preference"] { bottom: 1rem !important; right: 1rem !important; }
         }
       `}</style>
 
