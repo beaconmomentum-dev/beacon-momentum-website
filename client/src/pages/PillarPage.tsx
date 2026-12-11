@@ -13,6 +13,7 @@
  */
 
 import { Link, useParams } from "wouter";
+import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowLeft, CheckCircle2, ExternalLink } from "lucide-react";
 import { watchRateAt } from "@shared/watchRate";
@@ -219,11 +220,14 @@ export default function PillarPage() {
 
   if (!pillar) {
     return (
-      <div className="min-h-screen bg-[#FAF8F4] flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAF8F4] flex flex-col">
+        <div className="flex flex-1 items-center justify-center">
         <div className="text-center">
           <p className="text-[#9B8E7E] mb-4">That path doesn't exist yet.</p>
           <Link href="/" className="text-[#1A5C6B] hover:underline">Return home</Link>
         </div>
+        </div>
+        <div className="px-6 pb-8 max-w-5xl mx-auto w-full"><NoAiSlopNotice tone="light" /></div>
       </div>
     );
   }
@@ -539,6 +543,11 @@ export default function PillarPage() {
           </div>
         </div>
       </section>
+      <div className="px-6 py-8">
+        <div className="max-w-5xl mx-auto">
+          <NoAiSlopNotice tone="light" />
+        </div>
+      </div>
     </div>
   );
 }
