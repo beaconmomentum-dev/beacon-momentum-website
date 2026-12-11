@@ -281,6 +281,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://beaconmomentum.com/outage-plan</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://beaconmomentum.com/define-your-freedom</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://beaconmomentum.com/storm-navigators-guide</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

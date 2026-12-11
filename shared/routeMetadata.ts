@@ -1,3 +1,4 @@
+import { BRIEFING_DOWNLOADS } from "./briefingDownloads";
 import { watchRateAt } from "./watchRate";
 
 export const BEACON_SITE_URL = "https://beaconmomentum.com";
@@ -139,6 +140,14 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: "The Readiness Map",
     description:
       "A free printable worksheet to map one real job, set a boundary, keep human judgment visible, and choose a practical next step.",
+  },
+  "/outage-plan": {
+    title: BRIEFING_DOWNLOADS["outage-plan"].title,
+    description: BRIEFING_DOWNLOADS["outage-plan"].description,
+  },
+  "/define-your-freedom": {
+    title: BRIEFING_DOWNLOADS["define-your-freedom"].title,
+    description: BRIEFING_DOWNLOADS["define-your-freedom"].description,
   },
   "/privacy": {
     title: "Privacy Policy",
@@ -532,7 +541,10 @@ function replaceTag(
  * switch the same offer is rewritten to the $997 annual price and the expired
  * founding validity date is removed.
  */
-export function applyWatchOfferStructuredData(template: string, now?: number): string {
+export function applyWatchOfferStructuredData(
+  template: string,
+  now?: number,
+): string {
   const rate = watchRateAt(now);
   if (rate.founding) return template;
   return template.replace(
