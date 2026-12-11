@@ -248,17 +248,21 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
-          <CookieConsent />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:min-h-[44px] focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:bg-[#1A5C6B] focus:text-white focus:text-sm focus:font-ui focus:tracking-widest focus:uppercase"
-          >
-            Skip to main content
-          </a>
-          <RouteMetadataController />
-          <Suspense fallback={<RouteLoading />}>
-            <Router />
-          </Suspense>
+          <div className="beacon-app-frame">
+            <CookieConsent />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:min-h-[44px] focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:bg-[#1A5C6B] focus:text-white focus:text-sm focus:font-ui focus:tracking-widest focus:uppercase"
+            >
+              Skip to main content
+            </a>
+            <div className="beacon-app-scroll">
+              <RouteMetadataController />
+              <Suspense fallback={<RouteLoading />}>
+                <Router />
+              </Suspense>
+            </div>
+          </div>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
