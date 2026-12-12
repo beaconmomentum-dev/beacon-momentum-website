@@ -98,6 +98,12 @@ const DefineYourFreedomPage = lazy(() =>
 const YearInTheHomeLab2026Page = lazy(
   () => import("@/pages/YearInTheHomeLab2026Page"),
 );
+const HomeLabWebinarPage = lazy(() => import("@/pages/HomeLabWebinarPage"));
+const HomeLabThanksPage = lazy(() => import("@/pages/HomeLabThanksPage"));
+const HomeLabReplayPage = lazy(() => import("@/pages/HomeLabReplayPage"));
+const HomeLabWorksheetPage = lazy(() => import("@/pages/HomeLabWorksheetPage"));
+const HomeLabPackPage = lazy(() => import("@/pages/HomeLabPackPage"));
+const HomeLabPackConfirmationPage = lazy(() => import("@/pages/HomeLabPackConfirmationPage"));
 
 function LegacyBlogIndexRedirect() {
   const [, setLocation] = useLocation();
@@ -236,6 +242,12 @@ function Router() {
         path="/year-in-the-home-lab-2026"
         component={YearInTheHomeLab2026Page}
       />
+      <Route path="/home-lab-webinar/thanks" component={HomeLabThanksPage} />
+      <Route path="/home-lab-webinar/replay" component={HomeLabReplayPage} />
+      <Route path="/home-lab-webinar/worksheet" component={HomeLabWorksheetPage} />
+      <Route path="/home-lab-webinar" component={HomeLabWebinarPage} />
+      <Route path="/home-lab-pack/confirmation" component={HomeLabPackConfirmationPage} />
+      <Route path="/home-lab-pack" component={HomeLabPackPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

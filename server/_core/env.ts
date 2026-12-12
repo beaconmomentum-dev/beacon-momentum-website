@@ -28,6 +28,11 @@ export const ENV = {
     process.env.STRIPE_TEST_WATCH_STANDARD_PRICE_ID ?? "",
   stripeTestWatchWebhookSecret:
     process.env.STRIPE_TEST_WATCH_WEBHOOK_SECRET ?? "",
+  /** Signed webhook for the Home-Lab pack. Separate from The Watch endpoint. */
+  homeLabWebhookSecret: process.env.STRIPE_HOME_LAB_WEBHOOK_SECRET ?? "",
+  /** Optional https URL for the replay file. Empty until the recording is published. */
+  homeLabReplayVideoUrl: process.env.HOME_LAB_REPLAY_VIDEO_URL ?? "",
+  homeLabReplayCaptionsUrl: process.env.HOME_LAB_REPLAY_CAPTIONS_URL ?? "",
   /** SendGrid API key for other existing transactional notifications. */
   sendgridApiKey: process.env.SENDGRID_API_KEY ?? "",
   /** Admin email for system notifications (defaults to support@beaconmomentum.com). */

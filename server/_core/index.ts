@@ -6,6 +6,7 @@ import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { registerHomeLabStripeWebhook } from "../homeLab/webhook";
 import {
   registerWatchStripeTestWebhook,
   registerWatchStripeWebhook,
@@ -75,6 +76,7 @@ async function startServer() {
   // the global JSON parser and any middleware that consumes request bodies.
   registerWatchStripeWebhook(app);
   registerWatchStripeTestWebhook(app);
+  registerHomeLabStripeWebhook(app);
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerReadinessMapRoutes(app);
