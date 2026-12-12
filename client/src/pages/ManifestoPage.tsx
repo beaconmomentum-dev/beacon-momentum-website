@@ -243,7 +243,7 @@ export default function ManifestoPage() {
           <P>Ownership steadies people. A skill, a home, a trade, your own judgment, your own information.</P>
           <P>Plain talk is a kindness. We will say what a thing is, the long way if it needs it.</P>
           <P>The children coming up deserve to look ahead and hope. We build for them, one board at a time, the way you build a porch.</P>
-          <P>That is why the work looks the way it does. The Porch Light Library is written for the hours when someone is starting over. The Watch is a year of steady practice beside others who are doing the same. Both grew out of Durham. At Grace House, the people we served returned to prison at 7–8%, against North Carolina's 55–60%. I don't claim a formula. I claim that when people are given dignity, a plain path, and someone who stays, they can rebuild.</P>
+          <P>That is why the work looks the way it does. The Porch Light Library is written for the hours when someone is starting over. The Watch is a year of steady practice beside others who are doing the same. Both grew out of Durham. At GraceHouse, the people we served returned to prison at 7–8%, against North Carolina's 55–60%. I don't claim a formula. I claim that when people are given dignity, a plain path, and someone who stays, they can rebuild.</P>
           <P>This holds whoever you voted for. Hard seasons don't ask first.</P>
           <P>Connected, never pushed. Take what helps and leave the rest. There is no countdown here. We keep the light. You steer.</P>
         </Prose>
