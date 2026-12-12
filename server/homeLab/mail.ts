@@ -91,7 +91,7 @@ export function buildRegistrationConfirmation(input: {
     "Replay (open through January 28, 2027): https://beaconmomentum.com/home-lab-webinar/replay",
     "Add to calendar: https://beaconmomentum.com/downloads/home-lab-webinar-2027-01-14.ics",
     "",
-    "You'll get a reminder the day before, a reminder an hour before, and the replay link. Field notes only if you checked the box.",
+    "Field notes only if you checked the box.",
     "To stop those notes, reply to this email and say unsubscribe.",
   ];
   if (input.partnerName) {
