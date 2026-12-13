@@ -19,6 +19,7 @@ type RelayEvent =
   | { event: "watch_brief_premium_interest"; email: string; firstName?: string; consentVersion: string }
   | { event: "pathfinder_result"; email: string; firstName?: string; pillar: PathfinderPillar; consentVersion: string }
   | { event: "digital_grandpa_library_interest"; email: string; consentVersion: string }
+  | { event: "light_kept_traveling_download"; email: string; firstName?: string; updatesConsent: boolean; consentVersion: string }
   | { event: "watch_intake_submission"; email: string; firstName?: string; track: WatchTrack; entryStage: "sentinel"; answers: Record<string, string>; consentVersion: string };
 
 async function submitCapture(payload: RelayEvent): Promise<boolean> {
@@ -53,6 +54,16 @@ export function requestStarterPack(email: string, firstName?: string) {
 
 export function requestDigitalGrandpaLibraryInterest(email: string) {
   return submitCapture({ event: "digital_grandpa_library_interest", email, consentVersion: "digital-grandpa-library-v1" });
+}
+
+export function requestLightKeptTravelingDownload(email: string, updatesConsent: boolean, firstName?: string) {
+  return submitCapture({
+    event: "light_kept_traveling_download",
+    email,
+    firstName,
+    updatesConsent,
+    consentVersion: "light-kept-traveling-download-v1",
+  });
 }
 
 export function submitWatchIntake(email: string, firstName: string | undefined, track: WatchTrack, answers: Record<string, string>) {

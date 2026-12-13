@@ -16,6 +16,7 @@ import { registerReadinessMapRoutes } from "../readinessMap";
 import { registerBriefingDownloadRoutes } from "../briefingDownloads";
 import { startBriefingContactRetry } from "../briefingContacts";
 import { registerRetiredAwardRedirects } from "./retiredAwardRedirects";
+import { applyCaptureCors } from "../routers/capture";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise((resolve) => {
@@ -81,6 +82,24 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerReadinessMapRoutes(app);
   registerBriefingDownloadRoutes(app);
+  app.use("/api/trpc/capture.submit", (req, res, next) => {
+    const decision = applyCaptureCors(
+      req.get("origin"),
+      req.method,
+      (name, value) => {
+        res.setHeader(name, value);
+      },
+    );
+    if (decision === "preflight") {
+      res.status(204).end();
+      return;
+    }
+    if (decision === "preflight-denied") {
+      res.status(403).end();
+      return;
+    }
+    next();
+  });
   app.use(
     "/api/trpc",
     createExpressMiddleware({

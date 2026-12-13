@@ -17,6 +17,7 @@ export const EVENT_TITLES: Record<string, string> = {
   watch_join: "Watch join request",
   readiness_kit_beta_interest: "AI Workflow Readiness Kit inquiry",
   digital_grandpa_library_interest: "Digital Grandpa library waitlist",
+  light_kept_traveling_download: "Light Kept Traveling download",
   watch_intake_submission: "Watch intake",
 };
 
@@ -41,6 +42,8 @@ export type CaptureNotice = {
   stage?: string;
   paidIntent?: string;
   followUpConsent?: boolean;
+  /** Explicit optional permission for Digital Grandpa notes. False is a download receipt only. */
+  updatesConsent?: boolean;
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
@@ -92,8 +95,12 @@ export function buildCaptureNotification(
   receivedAt = new Date().toISOString(),
 ) {
   const title = eventTitle(input.event);
+  const recordedOn =
+    input.event === "light_kept_traveling_download"
+      ? "digitalgrandpa.org"
+      : "beaconmomentum.com";
   const lines = [
-    `New ${title} submission (beaconmomentum.com).`,
+    `New ${title} submission (${recordedOn}).`,
     "",
     `Event: ${input.event}`,
     `Request ID: ${requestId}`,
@@ -114,6 +121,9 @@ export function buildCaptureNotification(
   if (input.paidIntent) lines.push(`Paid intent: ${input.paidIntent}`);
   if (input.followUpConsent !== undefined) {
     lines.push(`Follow-up consent: ${input.followUpConsent ? "yes" : "no"}`);
+  }
+  if (input.updatesConsent !== undefined) {
+    lines.push(`Digital Grandpa updates: ${input.updatesConsent ? "yes" : "no"}`);
   }
   if (input.workflow) {
     lines.push("", "Workflow:", input.workflow);
