@@ -187,7 +187,7 @@ The founding-year price for The Watch is $497 a year, through December 31, 2026.
 
 The Signal Check is free. [Signal Check](https://beaconlabs.ai/signal-check)
 
-The Signal Check Working Session is $197 until 12:01 AM ET December 12, 2026, then $297. All of that work is in writing; there are no sales calls. [Signal Check Working Session](https://beaconlabs.ai/working-session/)
+The Signal Check Working Session is $297. All of that work is in writing; there are no sales calls. [Signal Check Working Session](https://beaconlabs.ai/working-session/)
 
 The Readiness Map is a free printable, and it does not require joining a list or a program. [Readiness Map](https://beaconmomentum.com/readiness-map)
 
