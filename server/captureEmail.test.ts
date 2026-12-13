@@ -50,6 +50,25 @@ describe("public capture email delivery", () => {
     expect(message.text).not.toContain("hello@beaconlabs.ai");
   });
 
+  it("names the Digital Grandpa EP download and records whether notes were requested", () => {
+    const message = buildCaptureNotification(
+      {
+        event: "light_kept_traveling_download",
+        email: "person@example.com",
+        firstName: "Pat",
+        updatesConsent: false,
+        consentVersion: "light-kept-traveling-download-v1",
+      },
+      "req-ep",
+      "2026-12-13T22:00:00.000Z",
+    );
+
+    expect(message.subject).toContain("Light Kept Traveling download: person@example.com");
+    expect(message.text).toContain("digitalgrandpa.org");
+    expect(message.text).toContain("Digital Grandpa updates: no");
+    expect(message.text).toContain("Consent version: light-kept-traveling-download-v1");
+  });
+
   it("treats a filled website field as a honeypot", () => {
     expect(isHoneypotTriggered({ website: "" })).toBe(false);
     expect(isHoneypotTriggered({})).toBe(false);

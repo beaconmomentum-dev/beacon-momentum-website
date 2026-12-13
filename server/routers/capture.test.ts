@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  applyCaptureCors,
   buildGhlUpsertPayload,
   captureInputSchema,
   isAllowedOrigin,
@@ -147,6 +148,75 @@ describe("public capture relay contract", () => {
         followUpConsent: false,
       }),
     ).toThrow();
+  });
+
+  it("keeps the Light Kept Traveling download separate from optional Digital Grandpa notes", () => {
+    const downloadOnly = captureInputSchema.parse({
+      event: "light_kept_traveling_download",
+      email: "  PERSON@EXAMPLE.COM ",
+      firstName: "  Pat  ",
+      updatesConsent: false,
+      consentVersion: "light-kept-traveling-download-v1",
+    });
+    const withNotes = captureInputSchema.parse({
+      event: "light_kept_traveling_download",
+      email: "person@example.com",
+      updatesConsent: true,
+    });
+
+    expect(buildGhlUpsertPayload(downloadOnly)).toMatchObject({
+      email: "person@example.com",
+      firstName: "Pat",
+      source: "digitalgrandpa.org/the-light-kept-traveling",
+      tags: ["DG_Light_Kept_Traveling_Download"],
+    });
+    expect(buildGhlUpsertPayload(withNotes).tags).toEqual([
+      "DG_Light_Kept_Traveling_Download",
+      "DG_Light_Kept_Traveling_Updates",
+    ]);
+    expect(() =>
+      captureInputSchema.parse({
+        event: "light_kept_traveling_download",
+        email: "person@example.com",
+      }),
+    ).toThrow();
+  });
+
+  it("allows the Digital Grandpa origin to call capture and does not reflect other origins", () => {
+    const headers = new Map<string, string>();
+    const setHeader = (name: string, value: string) => {
+      headers.set(name, value);
+    };
+
+    expect(
+      applyCaptureCors(
+        "https://digitalgrandpa.org",
+        "OPTIONS",
+        setHeader,
+        true,
+      ),
+    ).toBe("preflight");
+    expect(headers.get("Access-Control-Allow-Origin")).toBe(
+      "https://digitalgrandpa.org",
+    );
+
+    headers.clear();
+    expect(
+      applyCaptureCors("https://evil.example", "OPTIONS", setHeader, true),
+    ).toBe("preflight-denied");
+    expect(headers.size).toBe(0);
+
+    expect(
+      applyCaptureCors(
+        "https://www.digitalgrandpa.org",
+        "POST",
+        setHeader,
+        true,
+      ),
+    ).toBe("next");
+    expect(headers.get("Access-Control-Allow-Origin")).toBe(
+      "https://www.digitalgrandpa.org",
+    );
   });
 
   it("maps the Digital Grandpa library waitlist on the server without browser-selected tags", () => {
