@@ -1,3 +1,4 @@
+import { unsubscribeHeaders } from "./unsubscribe";
 import sgMail from "@sendgrid/mail";
 import { CAPTURE_FROM_EMAIL, CAPTURE_FROM_NAME, CAPTURE_NOTIFY_TO } from "../captureEmail";
 import { formatUsd, homeLabGoogleCalendarUrl, HOME_LAB_DEFAULT_JOIN_URL, partnerIntroductionLine, type PackageTier } from "../../shared/homeLab";
@@ -9,6 +10,7 @@ export const HOME_LAB_TRACKING_OFF = {
 };
 
 export interface HomeLabOutboundMail {
+  headers?: Record<string, string>;
   to: string | string[];
   from: { email: string; name: string };
   replyTo?: string;
@@ -23,6 +25,15 @@ export interface HomeLabMailClient {
   send(message: HomeLabOutboundMail): Promise<unknown>;
 }
 
+/** Turns the signed unsubscribe URL in the plain text into a clickable link. */
+function linkifyUnsubscribe(escaped: string): string {
+  return escaped.replace(/https:\/\/beaconmomentum\.com\/home-lab-webinar\/unsubscribe\?[^\s<]+/g, (url) => `<a href="${url}">${url}</a>`);
+}
+
+function unsubscribeLines(url: string | null | undefined): string[] {
+  return url ? ["Unsubscribe in one click: " + url] : ["To stop webinar emails, reply to this email and say unsubscribe."];
+}
+
 function escapeHtml(value: string): string {
   return value.replace(/[&<>'"]/g, (character) => {
     const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" };
@@ -34,7 +45,7 @@ function message(input: Omit<HomeLabOutboundMail, "html" | "trackingSettings" | 
   return {
     ...input,
     from: input.from ?? { email: CAPTURE_FROM_EMAIL, name: CAPTURE_FROM_NAME },
-    html: `<pre style="font-family:Menlo,monospace;font-size:13px;white-space:pre-wrap">${escapeHtml(input.text)}</pre>`,
+    html: `<pre style="font-family:Menlo,monospace;font-size:13px;white-space:pre-wrap">${linkifyUnsubscribe(escapeHtml(input.text))}</pre>`,
     trackingSettings: HOME_LAB_TRACKING_OFF,
   };
 }
@@ -74,6 +85,7 @@ export function buildRegistrationConfirmation(input: {
   email: string;
   firstName: string | null;
   partnerName: string | null;
+  unsubscribeUrl?: string | null;
 }): HomeLabOutboundMail {
   const greeting = input.firstName ? `Hello ${input.firstName},` : "Hello,";
   const lines = [
@@ -92,7 +104,7 @@ export function buildRegistrationConfirmation(input: {
     "Add to calendar: https://beaconmomentum.com/downloads/home-lab-webinar-2027-01-14.ics",
     "",
     "Field notes only if you checked the box.",
-    "To stop those notes, reply to this email and say unsubscribe.",
+    ...unsubscribeLines(input.unsubscribeUrl),
   ];
   if (input.partnerName) {
     lines.push("", partnerIntroductionLine(input.partnerName), "It doesn't change your price.");
@@ -103,6 +115,7 @@ export function buildRegistrationConfirmation(input: {
     replyTo: CAPTURE_FROM_EMAIL,
     subject: "You're in — home-lab webinar, January 14",
     text: lines.join("\n"),
+    headers: unsubscribeHeaders(input.unsubscribeUrl ?? null),
   });
 }
 
@@ -162,7 +175,7 @@ export async function deliverHomeLabMail(
 }
 
 
-function reminderFooter(): string[] {
+function reminderFooter(unsubscribeUrl?: string | null): string[] {
   return [
     "",
     "Bob Burr",
@@ -170,7 +183,7 @@ function reminderFooter(): string[] {
     "support@beaconmomentum.com",
     "",
     "You're getting this because you registered at beaconmomentum.com/home-lab-webinar.",
-    "To stop webinar emails, reply to this email and say unsubscribe.",
+    ...unsubscribeLines(unsubscribeUrl),
   ];
 }
 
@@ -179,7 +192,7 @@ export function homeLabJoinUrl(): string {
   return /^https:\/\//i.test(configured) ? configured : HOME_LAB_DEFAULT_JOIN_URL;
 }
 
-export function buildDayBeforeReminder(input: { email: string; firstName: string | null; joinUrl?: string }): HomeLabOutboundMail {
+export function buildDayBeforeReminder(input: { email: string; firstName: string | null; joinUrl?: string; unsubscribeUrl?: string | null }): HomeLabOutboundMail {
   const joinUrl = input.joinUrl ?? homeLabJoinUrl();
   const lines = [
     input.firstName ? "Hello " + input.firstName + "," : "Hello,",
@@ -203,17 +216,18 @@ export function buildDayBeforeReminder(input: { email: string; firstName: string
     "https://beaconmomentum.com/home-lab-webinar/replay",
     "",
     "See you tomorrow night.",
-    ...reminderFooter(),
+    ...reminderFooter(input.unsubscribeUrl),
   ];
   return message({
     to: input.email,
     replyTo: CAPTURE_FROM_EMAIL,
     subject: "Tomorrow night: the home-lab webinar, 7 PM ET",
     text: lines.join("\n"),
+    headers: unsubscribeHeaders(input.unsubscribeUrl ?? null),
   });
 }
 
-export function buildHourBeforeReminder(input: { email: string; firstName: string | null; joinUrl?: string }): HomeLabOutboundMail {
+export function buildHourBeforeReminder(input: { email: string; firstName: string | null; joinUrl?: string; unsubscribeUrl?: string | null }): HomeLabOutboundMail {
   const joinUrl = input.joinUrl ?? homeLabJoinUrl();
   const lines = [
     input.firstName ? "Hello " + input.firstName + "," : "Hello,",
@@ -231,12 +245,13 @@ export function buildHourBeforeReminder(input: { email: string; firstName: strin
     "https://beaconmomentum.com/home-lab-webinar/replay",
     "",
     "See you soon.",
-    ...reminderFooter(),
+    ...reminderFooter(input.unsubscribeUrl),
   ];
   return message({
     to: input.email,
     replyTo: CAPTURE_FROM_EMAIL,
     subject: "We start in an hour: the home-lab webinar",
     text: lines.join("\n"),
+    headers: unsubscribeHeaders(input.unsubscribeUrl ?? null),
   });
 }

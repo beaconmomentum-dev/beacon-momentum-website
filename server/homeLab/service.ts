@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { appendCaptureLog } from "../captureEmail";
 import { readReferralCookies } from "./cookies";
+import { homeLabUnsubscribeUrl } from "./unsubscribe";
 import { REGISTRATION_CLOSED_MESSAGE } from "../../shared/homeLabCopy";
 import type { ReferralLedger } from "./ledger";
 import {
@@ -212,7 +213,7 @@ export async function registerForHomeLabWebinar(
     mailOptions,
   );
   const confirmationSent = await deliverHomeLabMail(
-    buildRegistrationConfirmation({ email, firstName, partnerName: activePartner?.name ?? null }),
+    buildRegistrationConfirmation({ email, firstName, partnerName: activePartner?.name ?? null, unsubscribeUrl: homeLabUnsubscribeUrl(contact.id) }),
     mailOptions,
   );
   return {

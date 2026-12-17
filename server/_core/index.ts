@@ -10,6 +10,7 @@ import { registerHomeLabStripeWebhook } from "../homeLab/webhook";
 import { registerHomeLabConfirmationGate } from "../homeLab/confirmationRoute";
 import { startHomeLabReminderScheduler } from "../homeLab/reminders";
 import { getHomeLabLedger } from "../homeLab/ledger";
+import { registerHomeLabUnsubscribeRoutes } from "../homeLab/unsubscribe";
 import {
   registerWatchStripeTestWebhook,
   registerWatchStripeWebhook,
@@ -139,6 +140,9 @@ async function startServer() {
   // Dec 17, 2026: the pack confirmation is shown only after Stripe says this
   // visitor's payment succeeded. Everyone else goes back to /home-lab-pack.
   registerHomeLabConfirmationGate(app);
+
+  // Dec 17, 2026: one-click unsubscribe from the webinar emails.
+  registerHomeLabUnsubscribeRoutes(app);
 
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);
