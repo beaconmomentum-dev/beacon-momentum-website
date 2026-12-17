@@ -156,7 +156,8 @@ async function main() {
       const kind = need(opts, "kind") as HomeLabReminderKind;
       if (kind !== "dayBefore" && kind !== "hourBefore") throw new Error("--kind must be dayBefore or hourBefore");
       const to = normalizeEmail(need(opts, "to"));
-      const mail = buildReminder(kind, { email: to, firstName: typeof opts.name === "string" ? opts.name : null });
+      const existing = await ledger.getContactByEmail(to);
+      const mail = buildReminder(kind, { id: existing?.id, email: to, firstName: typeof opts.name === "string" ? opts.name : existing?.firstName ?? null });
       if (opts.print) {
         console.log("Subject: " + mail.subject + "\n\n" + mail.text);
         return;
