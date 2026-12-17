@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Beacon Momentum LLC//Home Lab Webinar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:home-lab-webinar-2027-01-14@beaconmomentum.com
+DTSTAMP:20261212T000000Z
+DTSTART:20270115T000000Z
+DTEND:20270115T010000Z
+SUMMARY:Build a one-person business from a home lab
+DESCRIPTION:Free Beacon Momentum webinar. The teaching is recorded with Bob's digital avatar and cloned voice. The questions at the end are live. https://beaconmomentum.com/home-lab-webinar
+LOCATION:Online
+END:VEVENT
+END:VCALENDAR

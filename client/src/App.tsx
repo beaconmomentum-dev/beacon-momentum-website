@@ -91,6 +91,12 @@ const StormNavigatorsGuidePage = lazy(
   () => import("@/pages/StormNavigatorsGuidePage"),
 );
 const ReadinessMapPage = lazy(() => import("@/pages/ReadinessMapPage"));
+const HomeLabWebinarPage = lazy(() => import("@/pages/HomeLabWebinarPage"));
+const HomeLabThanksPage = lazy(() => import("@/pages/HomeLabThanksPage"));
+const HomeLabReplayPage = lazy(() => import("@/pages/HomeLabReplayPage"));
+const HomeLabWorksheetPage = lazy(() => import("@/pages/HomeLabWorksheetPage"));
+const HomeLabPackPage = lazy(() => import("@/pages/HomeLabPackPage"));
+const HomeLabPackConfirmationPage = lazy(() => import("@/pages/HomeLabPackConfirmationPage"));
 
 function LegacyBlogIndexRedirect() {
   const [, setLocation] = useLocation();
@@ -231,6 +237,12 @@ function Router() {
       <Route path="/start" component={StarterPackPage} />
       <Route path="/ReadinessMap" component={ReadinessMapPage} />
       <Route path="/readiness-map" component={ReadinessMapPage} />
+      <Route path="/home-lab-webinar/thanks" component={HomeLabThanksPage} />
+      <Route path="/home-lab-webinar/replay" component={HomeLabReplayPage} />
+      <Route path="/home-lab-webinar/worksheet" component={HomeLabWorksheetPage} />
+      <Route path="/home-lab-webinar" component={HomeLabWebinarPage} />
+      <Route path="/home-lab-pack/confirmation" component={HomeLabPackConfirmationPage} />
+      <Route path="/home-lab-pack" component={HomeLabPackPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

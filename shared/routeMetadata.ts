@@ -143,6 +143,33 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description:
       "See Beacon Momentum's practical rhythm: name the work, try a small improvement, check the result, and keep what helps.",
   },
+  "/home-lab-webinar": {
+    title: "Build a one-person business from a home lab",
+    description:
+      "A free Beacon Momentum webinar on Thursday, January 14, 2027, at 7:00 PM ET. Replay open through January 28.",
+  },
+  "/home-lab-webinar/thanks": {
+    title: "You're in",
+    description: "Your seat is saved for the Beacon Momentum home-lab webinar on January 14, 2027.",
+    robots: "noindex, follow",
+  },
+  "/home-lab-webinar/replay": {
+    title: "Home-lab webinar replay",
+    description: "Replay of Build a one-person business from a home lab. Open through January 28, 2027.",
+  },
+  "/home-lab-webinar/worksheet": {
+    title: "Lab Readiness Worksheet",
+    description: "A free one-page first week for the Beacon Momentum home-lab webinar. No sign-up.",
+  },
+  "/home-lab-pack": {
+    title: "Home-Lab Pack",
+    description: "Lab Starter at $1,197 or Lab and Plan at $1,597. Charged once by Beacon Momentum LLC. 14-day refund.",
+  },
+  "/home-lab-pack/confirmation": {
+    title: "Home-Lab Pack payment",
+    description: "Your Home-Lab Pack payment was submitted to Beacon Momentum.",
+    robots: "noindex, follow",
+  },
   "/pricing": {
     title: "Choose Your Beacon Route",
     description:

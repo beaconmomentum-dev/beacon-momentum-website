@@ -134,3 +134,79 @@ export const communityBuildEntries = mysqlTable("community_build_entries", {
 
 export type CommunityBuildEntry = typeof communityBuildEntries.$inferSelect;
 export type InsertCommunityBuildEntry = typeof communityBuildEntries.$inferInsert;
+
+/**
+ * Home-Lab TIM referral ledger (relational shape).
+ * The running store is the JSON snapshot in server/homeLab/ledger.ts, the same
+ * local-file pattern as the public intake log. These tables are ready for a
+ * later cutover; they are not required for the webhook to record a sale.
+ */
+export const homeLabPartners = mysqlTable("home_lab_partners", {
+  code: varchar("code", { length: 32 }).primaryKey(),
+  name: varchar("name", { length: 128 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  payoutMethod: varchar("payoutMethod", { length: 32 }),
+  taxFormOnFile: int("taxFormOnFile").notNull().default(0),
+  status: mysqlEnum("partnerStatus", ["pending", "active", "removed"]).notNull().default("pending"),
+  approvedBy: varchar("approvedBy", { length: 128 }),
+  approvedAt: timestamp("approvedAt"),
+  agreementVersion: varchar("agreementVersion", { length: 64 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const homeLabReferrals = mysqlTable("home_lab_referrals", {
+  id: int("id").autoincrement().primaryKey(),
+  contactId: varchar("contactId", { length: 64 }).notNull().unique(),
+  partnerCode: varchar("partnerCode", { length: 32 }).notNull(),
+  firstRefAt: timestamp("firstRefAt").notNull(),
+  sourceUrl: varchar("sourceUrl", { length: 512 }),
+});
+
+export const homeLabCommissions = mysqlTable("home_lab_commissions", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  stripePaymentIntent: varchar("stripePaymentIntent", { length: 128 }).notNull(),
+  stripeEventId: varchar("stripeEventId", { length: 128 }).notNull(),
+  contactId: varchar("contactId", { length: 64 }).notNull(),
+  partnerCode: varchar("partnerCode", { length: 32 }).notNull(),
+  packageTier: varchar("packageTier", { length: 32 }).notNull(),
+  saleAmountCents: int("saleAmountCents").notNull(),
+  rateBps: int("rateBps").notNull(),
+  commissionCents: int("commissionCents").notNull(),
+  status: mysqlEnum("commissionStatus", ["pending", "approved", "paid", "void", "reversed", "on_hold"]).notNull(),
+  statusBeforeHold: varchar("statusBeforeHold", { length: 32 }),
+  holdUntil: timestamp("holdUntil").notNull(),
+  paidAt: timestamp("paidAt"),
+  payoutRef: varchar("payoutRef", { length: 128 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const homeLabProcessedEvents = mysqlTable("home_lab_processed_events", {
+  stripeEventId: varchar("stripeEventId", { length: 128 }).primaryKey(),
+  type: varchar("type", { length: 96 }).notNull(),
+  receivedAt: timestamp("receivedAt").defaultNow().notNull(),
+});
+
+export const homeLabContacts = mysqlTable("home_lab_contacts", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  firstName: varchar("firstName", { length: 128 }),
+  question: text("question"),
+  fieldNotesConsent: int("fieldNotesConsent").notNull().default(0),
+  tags: json("tags").notNull(),
+  partnerCode: varchar("partnerCode", { length: 32 }),
+  firstRefAt: timestamp("firstRefAt"),
+  sourceUrl: varchar("sourceUrl", { length: 512 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const homeLabPurchases = mysqlTable("home_lab_purchases", {
+  stripePaymentIntent: varchar("stripePaymentIntent", { length: 128 }).primaryKey(),
+  contactId: varchar("contactId", { length: 64 }),
+  email: varchar("email", { length: 320 }).notNull(),
+  packageTier: varchar("packageTier", { length: 32 }).notNull(),
+  amountCents: int("amountCents").notNull(),
+  status: mysqlEnum("purchaseStatus", ["active", "failed", "revoked"]).notNull(),
+  partnerCode: varchar("partnerCode", { length: 32 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});

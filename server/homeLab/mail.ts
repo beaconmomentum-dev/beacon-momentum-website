@@ -1,0 +1,162 @@
+import sgMail from "@sendgrid/mail";
+import { CAPTURE_FROM_EMAIL, CAPTURE_FROM_NAME, CAPTURE_NOTIFY_TO } from "../captureEmail";
+import { formatUsd, partnerIntroductionLine, type PackageTier } from "../../shared/homeLab";
+import { HOME_LAB_PACKAGES } from "../../shared/homeLab";
+
+export const HOME_LAB_TRACKING_OFF = {
+  clickTracking: { enable: false as const, enableText: false as const },
+  openTracking: { enable: false as const },
+};
+
+export interface HomeLabOutboundMail {
+  to: string | string[];
+  from: { email: string; name: string };
+  replyTo?: string;
+  subject: string;
+  text: string;
+  html: string;
+  trackingSettings: typeof HOME_LAB_TRACKING_OFF;
+}
+
+export interface HomeLabMailClient {
+  setApiKey(apiKey: string): void;
+  send(message: HomeLabOutboundMail): Promise<unknown>;
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>'"]/g, (character) => {
+    const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" };
+    return entities[character] ?? character;
+  });
+}
+
+function message(input: Omit<HomeLabOutboundMail, "html" | "trackingSettings" | "from"> & { from?: HomeLabOutboundMail["from"] }): HomeLabOutboundMail {
+  return {
+    ...input,
+    from: input.from ?? { email: CAPTURE_FROM_EMAIL, name: CAPTURE_FROM_NAME },
+    html: `<pre style="font-family:Menlo,monospace;font-size:13px;white-space:pre-wrap">${escapeHtml(input.text)}</pre>`,
+    trackingSettings: HOME_LAB_TRACKING_OFF,
+  };
+}
+
+export function buildRegistrationAdminNotice(input: {
+  email: string;
+  firstName: string | null;
+  question: string | null;
+  fieldNotesConsent: boolean;
+  partnerCode: string | null;
+  tags: string[];
+  requestId: string;
+}): HomeLabOutboundMail {
+  const lines = [
+    "New home-lab webinar registration (beaconmomentum.com/home-lab-webinar).",
+    "",
+    `Request ID: ${input.requestId}`,
+    `Email: ${input.email}`,
+    `First name: ${input.firstName || "(not given)"}`,
+    `Question: ${input.question || "(none)"}`,
+    `Field notes consent: ${input.fieldNotesConsent ? "yes" : "no"}`,
+    `Partner code: ${input.partnerCode || "(none)"}`,
+    `Tags: ${input.tags.join(", ")}`,
+    "",
+    "A confirmation is sent to the registrant when SendGrid accepts it.",
+    "Reply to this email to answer the registrant directly.",
+  ];
+  return message({
+    to: [...CAPTURE_NOTIFY_TO],
+    replyTo: input.email,
+    subject: `[Beacon Momentum] Home-lab webinar registration: ${input.email}`,
+    text: lines.join("\n"),
+  });
+}
+
+export function buildRegistrationConfirmation(input: {
+  email: string;
+  firstName: string | null;
+  partnerName: string | null;
+}): HomeLabOutboundMail {
+  const greeting = input.firstName ? `Hello ${input.firstName},` : "Hello,";
+  const lines = [
+    greeting,
+    "",
+    "You're registered for Build a one-person business from a home lab.",
+    "",
+    "Thursday, January 14, 2027",
+    "7:00–8:00 PM ET",
+    "Free",
+    "",
+    "The teaching is recorded with my digital avatar and a digital version of my voice, saying words I wrote and approved. The questions at the end are live, and that's me.",
+    "",
+    "Page: https://beaconmomentum.com/home-lab-webinar",
+    "Replay (open through January 28, 2027): https://beaconmomentum.com/home-lab-webinar/replay",
+    "Add to calendar: https://beaconmomentum.com/downloads/home-lab-webinar-2027-01-14.ics",
+    "",
+    "Field notes only if you checked the box.",
+    "To stop those notes, reply to this email and say unsubscribe.",
+  ];
+  if (input.partnerName) {
+    lines.push("", partnerIntroductionLine(input.partnerName), "It doesn't change your price.");
+  }
+  lines.push("", "Bob Burr", "Beacon Momentum LLC", "support@beaconmomentum.com");
+  return message({
+    to: input.email,
+    replyTo: CAPTURE_FROM_EMAIL,
+    subject: "You're in — home-lab webinar, January 14",
+    text: lines.join("\n"),
+  });
+}
+
+export function buildPackReceipt(input: { email: string; packageTier: PackageTier; partnerName: string | null }): HomeLabOutboundMail {
+  const pack = HOME_LAB_PACKAGES[input.packageTier];
+  const lines = [
+    "Your payment to Beacon Momentum LLC is recorded.",
+    "",
+    `Package: ${pack.name}`,
+    `Amount: ${formatUsd(pack.amountCents)}`,
+    "Charged once, in US dollars.",
+    "",
+    "Refund: 14 days from purchase, full refund, by emailing support@beaconmomentum.com and naming the Home-Lab Pack. Because The Watch is inside the pack, a pack refund also ends that Watch access.",
+    "The Watch does not renew automatically unless you choose that separately.",
+    "Nothing else was added. Nothing was pre-checked.",
+    "",
+    "This is education, not financial, legal, tax, or security advice. No income or results are promised.",
+  ];
+  if (input.partnerName) {
+    lines.push("", `${partnerIntroductionLine(input.partnerName)} It doesn't change your price.`);
+  }
+  lines.push("", "Beacon Momentum LLC", "support@beaconmomentum.com");
+  return message({
+    to: input.email,
+    replyTo: CAPTURE_FROM_EMAIL,
+    subject: `Home-Lab Pack receipt — ${pack.name}`,
+    text: lines.join("\n"),
+  });
+}
+
+export function buildPaymentFailedNote(input: { email: string }): HomeLabOutboundMail {
+  return message({
+    to: input.email,
+    replyTo: CAPTURE_FROM_EMAIL,
+    subject: "Home-Lab Pack payment was not completed",
+    text: [
+      "We could not complete the Home-Lab Pack payment. You have not been charged for that attempt.",
+      "",
+      "You can try again at https://beaconmomentum.com/home-lab-pack",
+      "Or write to support@beaconmomentum.com and name the page.",
+      "",
+      "Beacon Momentum LLC",
+    ].join("\n"),
+  });
+}
+
+export async function deliverHomeLabMail(
+  mail: HomeLabOutboundMail,
+  options: { apiKey?: string; client?: HomeLabMailClient } = {},
+): Promise<boolean> {
+  const apiKey = options.apiKey ?? process.env.SENDGRID_API_KEY ?? "";
+  if (!apiKey) return false;
+  const client = options.client ?? (sgMail as unknown as HomeLabMailClient);
+  client.setApiKey(apiKey);
+  await client.send(mail);
+  return true;
+}

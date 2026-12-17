@@ -37,3 +37,4 @@ client/public/__manus__/
 
 # Local public-form intake records (runtime only)
 intake/
+.data/
