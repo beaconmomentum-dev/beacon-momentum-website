@@ -59,6 +59,8 @@ export interface ContactRecord {
   sourceUrl: string | null;
   createdAt: string;
   updatedAt: string;
+  /** ISO times the webinar reminders went out. Absent means not sent. */
+  reminders?: { dayBefore?: string | null; hourBefore?: string | null };
 }
 
 export interface ReferralRecord {
@@ -168,9 +170,28 @@ export function zonedWallTimeToUtc(
   return new Date(corrected);
 }
 
-export const HOME_LAB_REGISTRATION_OPENS_AT = zonedWallTimeToUtc({ year: 2026, month: 12, day: 30, hour: 0, minute: 0 });
+/** Dec 17, 2026: Bob Burr opened registration immediately (it had defaulted to Dec 30). */
+export const HOME_LAB_REGISTRATION_OPENS_AT = zonedWallTimeToUtc({ year: 2026, month: 12, day: 17, hour: 0, minute: 0 });
 export const HOME_LAB_ORDERS_OPEN_AT = zonedWallTimeToUtc({ year: 2027, month: 1, day: 14, hour: 19, minute: 0 });
 export const HOME_LAB_SESSION_ENDS_AT = zonedWallTimeToUtc({ year: 2027, month: 1, day: 14, hour: 20, minute: 0 });
+/** Day-before reminder: sent from 7:00 PM ET on Jan 13 until midnight, so "tomorrow" stays true. */
+export const HOME_LAB_REMINDER_DAY_BEFORE_AT = zonedWallTimeToUtc({ year: 2027, month: 1, day: 13, hour: 19, minute: 0 });
+export const HOME_LAB_REMINDER_DAY_BEFORE_UNTIL = zonedWallTimeToUtc({ year: 2027, month: 1, day: 14, hour: 0, minute: 0 });
+/** Hour-before reminder: sent from 6:00 PM ET on Jan 14 until the session starts at 7:00 PM ET. */
+export const HOME_LAB_REMINDER_HOUR_BEFORE_AT = zonedWallTimeToUtc({ year: 2027, month: 1, day: 14, hour: 18, minute: 0 });
+export const HOME_LAB_REMINDER_HOUR_BEFORE_UNTIL = HOME_LAB_ORDERS_OPEN_AT;
+export const HOME_LAB_DEFAULT_JOIN_URL = "https://beaconmomentum.com/home-lab-webinar";
+export type HomeLabReminderKind = "dayBefore" | "hourBefore";
+export const HOME_LAB_UNSUBSCRIBED_TAG = "webinar-emails-unsubscribed";
+
+/** Which reminder, if any, is due right now. Outside both windows nothing is sent. */
+export function dueHomeLabReminder(now: Date): HomeLabReminderKind | null {
+  const t = now.getTime();
+  if (t >= HOME_LAB_REMINDER_DAY_BEFORE_AT.getTime() && t < HOME_LAB_REMINDER_DAY_BEFORE_UNTIL.getTime()) return "dayBefore";
+  if (t >= HOME_LAB_REMINDER_HOUR_BEFORE_AT.getTime() && t < HOME_LAB_REMINDER_HOUR_BEFORE_UNTIL.getTime()) return "hourBefore";
+  return null;
+}
+
 export const HOME_LAB_OFFER_CLOSES_AT = zonedWallTimeToUtc({
   year: 2027,
   month: 1,
@@ -195,6 +216,10 @@ export function isWithinHomeLabOrderWindow(now: Date): boolean {
  * or by running outside production. "0" forces the date gate in every environment.
  */
 export function isHomeLabPackOrdersOpen(now: Date, env: HomeLabGateEnv = {}): boolean {
+  // In production "1" opens orders early, but never past the published offer close.
+  if (flagOn(env.ordersOpen) && (env.nodeEnv ?? "development") === "production") {
+    return now.getTime() <= HOME_LAB_OFFER_CLOSES_AT.getTime();
+  }
   if (previewOpen(env, env.ordersOpen)) return true;
   return isWithinHomeLabOrderWindow(now);
 }

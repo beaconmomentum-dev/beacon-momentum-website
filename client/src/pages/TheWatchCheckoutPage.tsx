@@ -186,7 +186,7 @@ export default function TheWatchCheckoutPage() {
                 : `This is a Beacon-controlled annual enrollment. ${WATCH_RATE.rateLine}`}
             </p>
             <div style={{ marginTop: "2rem", padding: "1.25rem", borderLeft: `2px solid ${C.amber}`, background: "rgba(247,241,229,0.045)" }}>
-              <p style={{ margin: 0, color: C.cream, lineHeight: 1.65 }}><strong>What begins here:</strong> Sentinel membership, the Beacon Venture Execution Sprint, the Watch's editorial brief as a member benefit, Pathfinder Assessment, resource library, and the current execution field kit.</p>
+              <p style={{ margin: 0, color: C.cream, lineHeight: 1.65 }}><strong>What begins here:</strong> Sentinel membership, the Keeper's Log each month, with a note just for members, Pathfinder Assessment, resource library, and the current execution field kit.</p>
             </div>
           </div>
 

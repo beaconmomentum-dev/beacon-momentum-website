@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMMUNITY_BUILD_RELEASE } from "@/data/communityBuildRelease";
+import { COMMUNITY_BUILD_RELEASE } from "./communityBuildRelease";
 
 describe("Community Build framework release content", () => {
   it("records the current open-entry state while retaining its historical framework archive", () => {

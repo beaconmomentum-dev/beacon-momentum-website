@@ -11,6 +11,7 @@ import { useState, useEffect, useCallback } from "react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
+import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 
 // ─── Design tokens (matching The Watch dark navy aesthetic) ───────────────────
 const C = {
@@ -85,11 +86,10 @@ function LoginScreen({ onLogin }: { onLogin: (email: string) => void }) {
         minHeight: "100vh",
         background: C.navy,
         display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "2rem",
+        flexDirection: "column",
       }}
     >
+      <div style={{ flex: "1 1 auto", display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
       <div
         style={{
           width: "100%",
@@ -263,6 +263,8 @@ function LoginScreen({ onLogin }: { onLogin: (email: string) => void }) {
           for access.
         </p>
       </div>
+      </div>
+      <div style={{ padding: "0 1.25rem 1.5rem" }}><NoAiSlopNotice /></div>
     </div>
   );
 }
@@ -1210,6 +1212,7 @@ function Dashboard({ leadEmail, onLogout }: { leadEmail: string; onLogout: () =>
           onAssigned={(memberId, leadEmail, group) => handleAssigned(memberId, leadEmail, group)}
         />
       )}
+      <div style={{ padding: "0 1.25rem 1.5rem" }}><NoAiSlopNotice /></div>
     </div>
   );
 }
@@ -1240,13 +1243,15 @@ export default function CohortDashboardPage() {
           minHeight: "100vh",
           background: C.navy,
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          flexDirection: "column",
         }}
       >
+        <div style={{ flex: "1 1 auto", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ fontFamily: body, fontSize: "0.875rem", color: C.muted, letterSpacing: "0.06em" }}>
           Loading…
         </div>
+        </div>
+        <div style={{ padding: "0 1.25rem 1.5rem" }}><NoAiSlopNotice /></div>
       </div>
     );
   }

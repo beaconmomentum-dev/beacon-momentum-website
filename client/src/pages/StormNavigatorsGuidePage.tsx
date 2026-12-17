@@ -54,7 +54,7 @@ export default function StormNavigatorsGuidePage() {
                 A compass for the moment when the old map no longer fits.
               </p>
               <p style={{ color: "rgba(250,248,244,0.8)", fontFamily: "'Lora', Georgia, serif", fontSize: "1.04rem", lineHeight: 1.85, margin: "1.75rem 0 0", maxWidth: "650px" }}>
-                The Storm Navigator’s Guide is Volume 1 of the Porch Light Library, written by Bob Burr as Digital Grandpa and published by Beacon Momentum LLC, Sheridan, Wyoming. It is a practical companion for people facing a difficult change, carrying an unfinished question, or trying to find one responsible next move. It is not a promise of a particular outcome. It is a place to begin looking again.
+                The Storm Navigator’s Guide is Volume 1 of the Porch Light Library, written by Bob Burr as Digital Grandpa and published by Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts. It is a practical companion for people facing a difficult change, carrying an unfinished question, or trying to find one responsible next move. It is not a promise of a particular outcome. It is a place to begin looking again.
               </p>
               <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "0.85rem", marginTop: "2rem" }}>
                 <a href="https://digitalgrandpa.org/founding-year" className="storm-book-primary-action" style={{ alignItems: "center", background: "#D8A94A", color: "#061A29", display: "inline-flex", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.74rem", fontWeight: 800, gap: "0.5rem", letterSpacing: "0.08em", padding: "0.95rem 1.1rem", textDecoration: "none", textTransform: "uppercase" }}>

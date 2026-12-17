@@ -1,7 +1,13 @@
+import { mkdtemp, readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import sgMail from "@sendgrid/mail";
 import {
+  applyCaptureCors,
   buildGhlUpsertPayload,
   captureInputSchema,
+  captureRouter,
   isAllowedOrigin,
   submitCaptureToGhl,
 } from "./capture";
@@ -149,6 +155,75 @@ describe("public capture relay contract", () => {
     ).toThrow();
   });
 
+  it("keeps the Light Kept Traveling download separate from optional Digital Grandpa notes", () => {
+    const downloadOnly = captureInputSchema.parse({
+      event: "light_kept_traveling_download",
+      email: "  PERSON@EXAMPLE.COM ",
+      firstName: "  Pat  ",
+      updatesConsent: false,
+      consentVersion: "light-kept-traveling-download-v1",
+    });
+    const withNotes = captureInputSchema.parse({
+      event: "light_kept_traveling_download",
+      email: "person@example.com",
+      updatesConsent: true,
+    });
+
+    expect(buildGhlUpsertPayload(downloadOnly)).toMatchObject({
+      email: "person@example.com",
+      firstName: "Pat",
+      source: "digitalgrandpa.org/the-light-kept-traveling",
+      tags: ["DG_Light_Kept_Traveling_Download"],
+    });
+    expect(buildGhlUpsertPayload(withNotes).tags).toEqual([
+      "DG_Light_Kept_Traveling_Download",
+      "DG_Light_Kept_Traveling_Updates",
+    ]);
+    expect(() =>
+      captureInputSchema.parse({
+        event: "light_kept_traveling_download",
+        email: "person@example.com",
+      }),
+    ).toThrow();
+  });
+
+  it("allows the Digital Grandpa origin to call capture and does not reflect other origins", () => {
+    const headers = new Map<string, string>();
+    const setHeader = (name: string, value: string) => {
+      headers.set(name, value);
+    };
+
+    expect(
+      applyCaptureCors(
+        "https://digitalgrandpa.org",
+        "OPTIONS",
+        setHeader,
+        true,
+      ),
+    ).toBe("preflight");
+    expect(headers.get("Access-Control-Allow-Origin")).toBe(
+      "https://digitalgrandpa.org",
+    );
+
+    headers.clear();
+    expect(
+      applyCaptureCors("https://evil.example", "OPTIONS", setHeader, true),
+    ).toBe("preflight-denied");
+    expect(headers.size).toBe(0);
+
+    expect(
+      applyCaptureCors(
+        "https://www.digitalgrandpa.org",
+        "POST",
+        setHeader,
+        true,
+      ),
+    ).toBe("next");
+    expect(headers.get("Access-Control-Allow-Origin")).toBe(
+      "https://www.digitalgrandpa.org",
+    );
+  });
+
   it("maps the Digital Grandpa library waitlist on the server without browser-selected tags", () => {
     const input = captureInputSchema.parse({
       event: "digital_grandpa_library_interest",
@@ -206,15 +281,78 @@ describe("public capture relay contract", () => {
     ).rejects.toThrow("upstream_rejected");
   });
 
-  it("fails closed when no server-only credential has been configured", async () => {
+  it("skips HighLevel without a request when the key is empty", async () => {
+    const fetchImpl = vi.fn();
     const input = captureInputSchema.parse({
       event: "starter_pack_request",
       email: "person@example.com",
     });
 
-    await expect(submitCaptureToGhl(input, { apiKey: "" })).rejects.toThrow(
-      "not_configured",
-    );
+    await expect(
+      submitCaptureToGhl(input, { apiKey: "", fetchImpl }),
+    ).resolves.toBeUndefined();
+    await expect(
+      submitCaptureToGhl(input, { apiKey: "   ", fetchImpl }),
+    ).resolves.toBeUndefined();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("saves a contact inquiry to Beacon's log when HighLevel is unset", async () => {
+    const priorGhl = process.env.GHL_API_KEY;
+    const priorViteGhl = process.env.VITE_GHL_API_KEY;
+    const priorSendgrid = process.env.SENDGRID_API_KEY;
+    const priorLog = process.env.MOMENTUM_CAPTURE_LOG;
+    delete process.env.GHL_API_KEY;
+    delete process.env.VITE_GHL_API_KEY;
+    process.env.SENDGRID_API_KEY = "local-sendgrid";
+    const dir = await mkdtemp(path.join(tmpdir(), "capture-submit-"));
+    const logPath = path.join(dir, "momentum-capture.jsonl");
+    process.env.MOMENTUM_CAPTURE_LOG = logPath;
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const send = vi
+      .spyOn(sgMail, "send")
+      .mockResolvedValue([{ statusCode: 202 }] as never);
+    vi.spyOn(sgMail, "setApiKey").mockImplementation(() => undefined);
+
+    try {
+      const caller = captureRouter.createCaller({
+        req: {
+          get: (header: string) =>
+            header.toLowerCase() === "origin"
+              ? "https://beaconmomentum.com"
+              : undefined,
+          headers: {},
+        },
+        res: {},
+        user: null,
+      } as never);
+      const result = await caller.submit({
+        event: "contact_inquiry",
+        email: "person@example.com",
+        firstName: "Person",
+        message: "A question from the public form.",
+        consentVersion: "beacon-contact-v1",
+      });
+
+      expect(result.success).toBe(true);
+      const recorded = await readFile(logPath, "utf8");
+      expect(recorded).toContain("person@example.com");
+      expect(recorded).toContain("contact_inquiry");
+      expect(recorded).toContain("A question from the public form.");
+      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(send).toHaveBeenCalled();
+    } finally {
+      fetchSpy.mockRestore();
+      vi.restoreAllMocks();
+      if (priorGhl === undefined) delete process.env.GHL_API_KEY;
+      else process.env.GHL_API_KEY = priorGhl;
+      if (priorViteGhl === undefined) delete process.env.VITE_GHL_API_KEY;
+      else process.env.VITE_GHL_API_KEY = priorViteGhl;
+      if (priorSendgrid === undefined) delete process.env.SENDGRID_API_KEY;
+      else process.env.SENDGRID_API_KEY = priorSendgrid;
+      if (priorLog === undefined) delete process.env.MOMENTUM_CAPTURE_LOG;
+      else process.env.MOMENTUM_CAPTURE_LOG = priorLog;
+    }
   });
 
   it("requires an approved browser origin in production", () => {

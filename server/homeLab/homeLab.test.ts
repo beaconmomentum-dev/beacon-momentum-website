@@ -133,7 +133,7 @@ async function postSigned(app: express.Express, payload: string, signature: stri
 
 describe("home-lab schedule and order gate", () => {
   it("places the session, registration, and offer window on America/New_York instants", () => {
-    expect(HOME_LAB_REGISTRATION_OPENS_AT.toISOString()).toBe("2026-12-30T05:00:00.000Z");
+    expect(HOME_LAB_REGISTRATION_OPENS_AT.toISOString()).toBe("2026-12-17T05:00:00.000Z");
     expect(HOME_LAB_ORDERS_OPEN_AT.toISOString()).toBe("2027-01-15T00:00:00.000Z");
     expect(HOME_LAB_SESSION_ENDS_AT.toISOString()).toBe("2027-01-15T01:00:00.000Z");
     expect(HOME_LAB_OFFER_CLOSES_AT.toISOString()).toBe("2027-01-29T04:59:59.000Z");
@@ -146,12 +146,13 @@ describe("home-lab schedule and order gate", () => {
     expect(isHomeLabPackOrdersOpen(HOME_LAB_OFFER_CLOSES_AT, { nodeEnv: "production" })).toBe(true);
     expect(isHomeLabPackOrdersOpen(new Date("2027-01-29T05:00:00.000Z"), { nodeEnv: "production" })).toBe(false);
     expect(isHomeLabPackOrdersOpen(before, { nodeEnv: "production", ordersOpen: "1" })).toBe(true);
+    expect(isHomeLabPackOrdersOpen(new Date("2027-01-29T05:00:00.000Z"), { nodeEnv: "production", ordersOpen: "1" })).toBe(false);
     expect(isHomeLabPackOrdersOpen(before, { nodeEnv: "development" })).toBe(true);
     expect(isHomeLabPackOrdersOpen(before, { nodeEnv: "development", ordersOpen: "0" })).toBe(false);
   });
 
-  it("opens registration on December 30, 2026, with the same env override", () => {
-    const before = new Date("2026-12-30T04:59:00.000Z");
+  it("opens registration on December 17, 2026 (Bob opened it early), with the same env override", () => {
+    const before = new Date("2026-12-17T04:59:00.000Z");
     expect(isHomeLabRegistrationOpen(before, { nodeEnv: "production" })).toBe(false);
     expect(isHomeLabRegistrationOpen(HOME_LAB_REGISTRATION_OPENS_AT, { nodeEnv: "production" })).toBe(true);
     expect(isHomeLabRegistrationOpen(before, { nodeEnv: "production", registrationOpen: "1" })).toBe(true);
@@ -272,18 +273,18 @@ describe("home-lab registration and first-touch referral", () => {
     expect(logged).not.toContain("spam.example");
   });
 
-  it("refuses registration before December 30 in production", async () => {
+  it("refuses registration before it opens in production", async () => {
     const ledger = new MemoryReferralLedger();
     await expect(
       registerForHomeLabWebinar(
         {
           email: "early@example.com",
           env: { nodeEnv: "production" },
-          now: new Date("2026-12-29T15:00:00.000Z"),
+          now: new Date("2026-12-16T15:00:00.000Z"),
         },
         ledger,
       ),
-    ).rejects.toThrow(/December 30, 2026/);
+    ).rejects.toThrow(/isn't open right now/);
   });
 
   it("sets a 90-day HttpOnly SameSite=Lax cookie", () => {

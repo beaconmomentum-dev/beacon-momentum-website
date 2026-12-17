@@ -7,12 +7,19 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { registerHomeLabStripeWebhook } from "../homeLab/webhook";
+import { registerHomeLabConfirmationGate } from "../homeLab/confirmationRoute";
+import { startHomeLabReminderScheduler } from "../homeLab/reminders";
+import { getHomeLabLedger } from "../homeLab/ledger";
 import {
   registerWatchStripeTestWebhook,
   registerWatchStripeWebhook,
 } from "../payment/watchWebhook";
 import { deliverPendingPaymentNotifications } from "../payment/paymentNotificationOutbox";
 import { registerReadinessMapRoutes } from "../readinessMap";
+import { registerBriefingDownloadRoutes } from "../briefingDownloads";
+import { startBriefingContactRetry } from "../briefingContacts";
+import { registerRetiredAwardRedirects } from "./retiredAwardRedirects";
+import { applyCaptureCors } from "../routers/capture";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise((resolve) => {
@@ -77,6 +84,25 @@ async function startServer() {
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerReadinessMapRoutes(app);
+  registerBriefingDownloadRoutes(app);
+  app.use("/api/trpc/capture.submit", (req, res, next) => {
+    const decision = applyCaptureCors(
+      req.get("origin"),
+      req.method,
+      (name, value) => {
+        res.setHeader(name, value);
+      },
+    );
+    if (decision === "preflight") {
+      res.status(204).end();
+      return;
+    }
+    if (decision === "preflight-denied") {
+      res.status(403).end();
+      return;
+    }
+    next();
+  });
   app.use(
     "/api/trpc",
     createExpressMiddleware({
@@ -104,6 +130,16 @@ async function startServer() {
     res.redirect(301, `https://beaconmomentum.com/signal${legacySearch(req)}`);
   });
 
+  // Dec 6, 2026: Bob Burr took down the Community Build Award (0 entries) and
+  // cancelled the Customer Appreciation awards. Field Note 06 came down with
+  // them. Archive, do not delete, under archive/community-build-award-2026-12-06/.
+  // These 301s are registered before the SPA fallback.
+  registerRetiredAwardRedirects(app);
+
+  // Dec 17, 2026: the pack confirmation is shown only after Stripe says this
+  // visitor's payment succeeded. Everyone else goes back to /home-lab-pack.
+  registerHomeLabConfirmationGate(app);
+
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);
   } else {
@@ -124,6 +160,7 @@ async function startServer() {
   const host = process.env.HOST?.trim() || undefined;
   if (port !== preferredPort)
     console.log(`Port ${preferredPort} is busy, using port ${port} instead`);
+  if (process.env.NODE_ENV === "production") startHomeLabReminderScheduler(getHomeLabLedger);
   server.listen(port, host, () =>
     console.log(`Server running on http://${host || "localhost"}:${port}/`),
   );
@@ -146,6 +183,9 @@ async function startServer() {
   };
   void deliverPaymentOutbox();
   setInterval(() => void deliverPaymentOutbox(), 60_000).unref();
+  // Retries briefing contacts left pending when the hub intake was down.
+  // No-ops until HUB_INTAKE_URL and HUB_INTAKE_SECRET are both set.
+  startBriefingContactRetry();
 }
 
 startServer().catch(console.error);

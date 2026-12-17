@@ -1,3 +1,4 @@
+import { BRIEFING_DOWNLOADS } from "./briefingDownloads";
 import { watchRateAt } from "./watchRate";
 
 export const BEACON_SITE_URL = "https://beaconmomentum.com";
@@ -32,17 +33,6 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description:
       "A self-guided field-test kit for defining the boundaries, acceptance checks, evidence, and recovery path of one recurring AI workflow.",
   },
-  "/community-build-grant": {
-    title: "Community Build Grant",
-    description:
-      "Beacon Momentum's Community Build Grant separates free random selection from a practical purpose package for verified recipients.",
-  },
-  "/community-build-grant/social": {
-    title: "Community Build Grant Social Kit",
-    description:
-      "Public sharing guidance and source materials for the Beacon Momentum Community Build Grant.",
-    robots: "noindex, follow",
-  },
   "/cookies": {
     title: "Cookie Policy",
     description:
@@ -67,13 +57,6 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: "Digital Ramp-Up Field Notes",
     description:
       "Practical public notes on durable capability, evidence, human review, clear relationships, and accountable AI assistance.",
-  },
-  "/field-notes/chance-first-purpose-after-selection": {
-    title: "Chance First. Purpose After Selection.",
-    description:
-      "The Community Build Award framework keeps free random selection separate from the practical purpose package that follows verified selection.",
-    type: "article",
-    image: `${BEACON_SITE_URL}/images/field-notes/field-note-06-chance-first.jpg`,
   },
   "/field-notes/choose-the-right-door": {
     title: "Choose the Right Door",
@@ -184,6 +167,14 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: "The Readiness Map",
     description:
       "A free printable worksheet to map one real job, set a boundary, keep human judgment visible, and choose a practical next step.",
+  },
+  "/outage-plan": {
+    title: BRIEFING_DOWNLOADS["outage-plan"].title,
+    description: BRIEFING_DOWNLOADS["outage-plan"].description,
+  },
+  "/define-your-freedom": {
+    title: BRIEFING_DOWNLOADS["define-your-freedom"].title,
+    description: BRIEFING_DOWNLOADS["define-your-freedom"].description,
   },
   "/privacy": {
     title: "Privacy Policy",
@@ -482,6 +473,14 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: "The Watch member cohort workspace.",
     robots: "noindex, follow",
   },
+  // Public letter. Listed in sitemap.xml. Intentionally absent from SharedNav.
+  "/year-in-the-home-lab-2026": {
+    title: "A Year in Beacon's Home Lab, 2026",
+    description:
+      "Bob Burr's year-end letter from the home lab: what held in 2026, what had to be replaced, and why Beacon intends to keep the light in 2027.",
+    type: "article",
+    image: `${BEACON_SITE_URL}/images/year-in-the-home-lab-2026/01-desk-at-dusk.jpg`,
+  },
 };
 
 function normalizePath(pathname: string): string {
@@ -569,7 +568,10 @@ function replaceTag(
  * switch the same offer is rewritten to the $997 annual price and the expired
  * founding validity date is removed.
  */
-export function applyWatchOfferStructuredData(template: string, now?: number): string {
+export function applyWatchOfferStructuredData(
+  template: string,
+  now?: number,
+): string {
   const rate = watchRateAt(now);
   if (rate.founding) return template;
   return template.replace(

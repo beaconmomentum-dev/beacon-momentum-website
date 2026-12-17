@@ -174,6 +174,13 @@ export default function ManifestoPage() {
             letterSpacing: "0.1em",
             margin: "0 0 1rem",
           }}>Watch: Against the Noise — 6:02</p>
+          <p style={{
+            fontFamily: sans,
+            fontSize: "0.95rem",
+            color: "var(--beacon-charcoal)",
+            lineHeight: 1.6,
+            margin: "0 0 1rem",
+          }}>Bob answers on video, as his AI avatar with his own cloned voice. He approves every word.</p>
         </Prose>
 
         <Divider />

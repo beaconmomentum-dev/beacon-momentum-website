@@ -13,6 +13,7 @@
  */
 
 import { Link, useParams } from "wouter";
+import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import { motion } from "framer-motion";
 import { ArrowRight, Compass, CheckCircle2 } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -67,19 +68,19 @@ const PILLAR_WHAT_YOU_GET: Record<string, string[]> = {
     "The four-stage Stabilize → Build → Rise → Reclaim path",
     "Daily structure frameworks for people in the middle of change",
     "AI-era identity and income resilience modules",
-    "Cohort accountability and community access",
+    "The Dock, where members trade notes",
   ],
   work: [
     "AI-era skills audit and professional value mapping",
     "Workflow adaptation playbooks for your specific role",
     "Proof-of-value portfolio frameworks",
-    "Peer cohort of professionals navigating the same transition",
+    "The Dock, where members trade notes",
   ],
   venture: [
     "Solopreneur launch system — from idea to first revenue",
     "Digital product and service positioning frameworks",
     "Resilient income architecture (not single-stream dependency)",
-    "Beacon Venture community and mentor access",
+    "The Dock, where members trade notes, and field guides for the venture pathway",
   ],
   systems: [
     "AI operations audit for your organization",
@@ -305,15 +306,18 @@ export default function PillarSharePage() {
 
       {/* Footer */}
       <footer className="border-t border-[#E8E4DC] py-8 px-6">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto flex flex-col gap-6">
+          <NoAiSlopNotice tone="light" />
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#9B8E7E]">
-            © {new Date().getFullYear()} Beacon Momentum. All rights reserved.
+            Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts.
           </p>
           <div className="flex items-center gap-5">
             <Link href="/privacy" className="text-xs text-[#9B8E7E] hover:text-[#6B5E4E] transition-colors">Privacy</Link>
             <Link href="/terms" className="text-xs text-[#9B8E7E] hover:text-[#6B5E4E] transition-colors">Terms</Link>
             <Link href="/disclaimer" className="text-xs text-[#9B8E7E] hover:text-[#6B5E4E] transition-colors">Disclaimer</Link>
           </div>
+        </div>
         </div>
       </footer>
     </div>

@@ -64,12 +64,6 @@ const ControlledAIWorkflowKitPage = lazy(
 const ControlledWorkflowPilotsPage = lazy(
   () => import("@/pages/ControlledWorkflowPilotsPage"),
 );
-const CommunityBuildGrantPage = lazy(
-  () => import("@/pages/CommunityBuildGrantPage"),
-);
-const CommunityBuildSocialPage = lazy(
-  () => import("@/pages/CommunityBuildSocialPage"),
-);
 const DigitalRampUpFieldNotesIndexPage = lazy(
   () => import("@/pages/DigitalRampUpFieldNotesIndexPage"),
 );
@@ -91,6 +85,19 @@ const StormNavigatorsGuidePage = lazy(
   () => import("@/pages/StormNavigatorsGuidePage"),
 );
 const ReadinessMapPage = lazy(() => import("@/pages/ReadinessMapPage"));
+const OutagePlanPage = lazy(() =>
+  import("@/pages/BriefingDownloadPage").then((module) => ({
+    default: module.OutagePlanPage,
+  })),
+);
+const DefineYourFreedomPage = lazy(() =>
+  import("@/pages/BriefingDownloadPage").then((module) => ({
+    default: module.DefineYourFreedomPage,
+  })),
+);
+const YearInTheHomeLab2026Page = lazy(
+  () => import("@/pages/YearInTheHomeLab2026Page"),
+);
 const HomeLabWebinarPage = lazy(() => import("@/pages/HomeLabWebinarPage"));
 const HomeLabThanksPage = lazy(() => import("@/pages/HomeLabThanksPage"));
 const HomeLabReplayPage = lazy(() => import("@/pages/HomeLabReplayPage"));
@@ -169,14 +176,6 @@ function Router() {
       <Route path="/signal" component={BlogPage} />
       <Route path="/blog/:slug" component={LegacyBlogArticleRedirect} />
       <Route path="/blog" component={LegacyBlogIndexRedirect} />
-      <Route
-        path="/community-build-grant"
-        component={CommunityBuildGrantPage}
-      />
-      <Route
-        path="/community-build-grant/social"
-        component={CommunityBuildSocialPage}
-      />
       <Route path="/field-notes" component={DigitalRampUpFieldNotesIndexPage} />
       <Route path="/how-beacon-works" component={HowBeaconWorksPage} />
       <Route path="/foundation" component={FoundationYearPage} />
@@ -237,6 +236,12 @@ function Router() {
       <Route path="/start" component={StarterPackPage} />
       <Route path="/ReadinessMap" component={ReadinessMapPage} />
       <Route path="/readiness-map" component={ReadinessMapPage} />
+      <Route path="/outage-plan" component={OutagePlanPage} />
+      <Route path="/define-your-freedom" component={DefineYourFreedomPage} />
+      <Route
+        path="/year-in-the-home-lab-2026"
+        component={YearInTheHomeLab2026Page}
+      />
       <Route path="/home-lab-webinar/thanks" component={HomeLabThanksPage} />
       <Route path="/home-lab-webinar/replay" component={HomeLabReplayPage} />
       <Route path="/home-lab-webinar/worksheet" component={HomeLabWorksheetPage} />
@@ -255,17 +260,21 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
-          <CookieConsent />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:min-h-[44px] focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:bg-[#1A5C6B] focus:text-white focus:text-sm focus:font-ui focus:tracking-widest focus:uppercase"
-          >
-            Skip to main content
-          </a>
-          <RouteMetadataController />
-          <Suspense fallback={<RouteLoading />}>
-            <Router />
-          </Suspense>
+          <div className="beacon-app-frame">
+            <CookieConsent />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:min-h-[44px] focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:bg-[#1A5C6B] focus:text-white focus:text-sm focus:font-ui focus:tracking-widest focus:uppercase"
+            >
+              Skip to main content
+            </a>
+            <div className="beacon-app-scroll">
+              <RouteMetadataController />
+              <Suspense fallback={<RouteLoading />}>
+                <Router />
+              </Suspense>
+            </div>
+          </div>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

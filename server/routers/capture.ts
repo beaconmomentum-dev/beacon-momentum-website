@@ -115,6 +115,12 @@ export const captureInputSchema = z.discriminatedUnion("event", [
   }),
   z.object({
     ...commonCaptureFields,
+    /** Free personal-use download of the Digital Grandpa EP. Updates are never implied. */
+    event: z.literal("light_kept_traveling_download"),
+    updatesConsent: z.boolean(),
+  }),
+  z.object({
+    ...commonCaptureFields,
     event: z.literal("watch_intake_submission"),
     track: z.enum(["transition", "builder", "systems", "legacy"]),
     entryStage: z.literal("sentinel"),
@@ -293,6 +299,14 @@ export function buildGhlUpsertPayload(
         source: "beaconmomentum.com/digital-grandpa/library",
         tags: ["BM_Digital_Grandpa_Library_Waitlist"],
       };
+    case "light_kept_traveling_download":
+      return {
+        ...payload,
+        source: "digitalgrandpa.org/the-light-kept-traveling",
+        tags: input.updatesConsent
+          ? ["DG_Light_Kept_Traveling_Download", "DG_Light_Kept_Traveling_Updates"]
+          : ["DG_Light_Kept_Traveling_Download"],
+      };
     case "watch_intake_submission": {
       const trackTags = {
         transition: "BM_Track_Transition",
@@ -331,12 +345,12 @@ export async function submitCaptureToGhl(
   input: CaptureInput,
   options: RelayOptions = {},
 ): Promise<void> {
-  const apiKey = options.apiKey ?? ENV.ghlApiKey;
+  const apiKey = (options.apiKey ?? ENV.ghlApiKey).trim();
   const fetchImpl = options.fetchImpl ?? fetch;
 
-  if (!apiKey) {
-    throw new CaptureRelayError("not_configured");
-  }
+  // HighLevel is retired. An empty key skips the request instead of failing
+  // the visitor. Beacon's own capture log is written by the live submit path.
+  if (!apiKey) return;
 
   let response: Response;
   try {
@@ -424,6 +438,31 @@ export function isAllowedOrigin(
   ]);
   if (productionOrigins.has(origin)) return true;
   return !isProduction && /^http:\/\/localhost(?::\d+)?$/.test(origin);
+}
+
+/**
+ * Browser CORS for the public capture route. digitalgrandpa.org is already an
+ * allowed origin; without these headers a static page on that host cannot
+ * read the response. Disallowed origins are not reflected.
+ */
+export function applyCaptureCors(
+  origin: string | undefined,
+  method: string,
+  setHeader: (name: string, value: string) => void,
+  isProduction = ENV.isProduction,
+): "next" | "preflight" | "preflight-denied" {
+  const allowed = Boolean(origin) && isAllowedOrigin(origin, isProduction);
+  if (allowed && origin) {
+    setHeader("Access-Control-Allow-Origin", origin);
+    setHeader("Vary", "Origin");
+    setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    setHeader("Access-Control-Allow-Headers", "Content-Type");
+    setHeader("Access-Control-Max-Age", "600");
+  }
+  if (method.toUpperCase() === "OPTIONS") {
+    return allowed ? "preflight" : "preflight-denied";
+  }
+  return "next";
 }
 
 function publicCaptureError(

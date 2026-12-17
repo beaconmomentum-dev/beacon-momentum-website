@@ -117,4 +117,5 @@ export const FIELD_NOTES_CHECKBOX =
 export const ORDERS_CLOSED_MESSAGE =
   "The Home-Lab Pack takes orders starting Thursday, January 14, 2027, at 7:00 PM ET, and stays open through January 28, 2027. It is not offered beside The Watch's current rate.";
 
-export const REGISTRATION_CLOSED_MESSAGE = "Registration opens Wednesday, December 30, 2026.";
+export const REGISTRATION_CLOSED_MESSAGE =
+  "Registration isn't open right now. Write to support@beaconmomentum.com and I'll save you a seat.";
