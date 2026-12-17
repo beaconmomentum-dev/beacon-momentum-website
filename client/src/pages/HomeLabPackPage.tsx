@@ -1,7 +1,7 @@
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { loadStripe, type StripeElementsOptions } from "@stripe/stripe-js";
 import { useMemo, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { formatUsd, HOME_LAB_PACKAGES, initialHomeLabPackage, type PackageTier } from "@shared/homeLab";
 import { HOME_LAB_TERMS, HOME_LAB_WATCH_TERMS, ORDERS_CLOSED_MESSAGE } from "@shared/homeLabCopy";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -23,7 +23,6 @@ const appearance: StripeElementsOptions["appearance"] = {
 function PaymentForm({ email, packageName }: { email: string; packageName: string }) {
   const stripe = useStripe();
   const elements = useElements();
-  const [, navigate] = useLocation();
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -51,9 +50,19 @@ function PaymentForm({ email, packageName }: { email: string; packageName: strin
       setSubmitting(false);
       return;
     }
-    if (result.paymentIntent?.status === "succeeded" || result.paymentIntent?.status === "processing") {
-      sessionStorage.setItem("home_lab_pack_receipt", JSON.stringify({ email, packageName, status: result.paymentIntent.status }));
-      navigate("/home-lab-pack/confirmation");
+    if (result.paymentIntent?.status === "succeeded" && result.paymentIntent.client_secret) {
+      // Full page load so the server checks this payment with Stripe before
+      // the confirmation renders. The same query names Stripe uses on redirect.
+      const params = new URLSearchParams({
+        payment_intent: result.paymentIntent.id,
+        payment_intent_client_secret: result.paymentIntent.client_secret,
+      });
+      window.location.assign("/home-lab-pack/confirmation?" + params.toString());
+      return;
+    }
+    if (result.paymentIntent?.status === "processing") {
+      setError("Your bank is still processing this payment. A receipt from Beacon Momentum follows once Stripe confirms it. Please don't pay twice; write to support@beaconmomentum.com if nothing arrives.");
+      setSubmitting(false);
       return;
     }
     setError("Your payment needs another step. Please follow any authentication prompt, or contact support@beaconmomentum.com.");

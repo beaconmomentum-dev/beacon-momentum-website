@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { appendCaptureLog } from "../captureEmail";
 import { readReferralCookies } from "./cookies";
+import { REGISTRATION_CLOSED_MESSAGE } from "../../shared/homeLabCopy";
 import type { ReferralLedger } from "./ledger";
 import {
   buildRegistrationAdminNotice,
@@ -126,7 +127,7 @@ export async function registerForHomeLabWebinar(
   }
 
   if (!isHomeLabRegistrationOpen(now, input.env)) {
-    throw new HomeLabClosedError("Registration opens Wednesday, December 30, 2026.");
+    throw new HomeLabClosedError(REGISTRATION_CLOSED_MESSAGE);
   }
 
   const email = normalizeEmail(input.email);

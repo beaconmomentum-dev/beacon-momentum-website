@@ -20,6 +20,7 @@ import {
 } from "../../shared/homeLab";
 import { readReferralCookies, serializeReferralCookies } from "./cookies";
 import { getHomeLabLedger } from "./ledger";
+import { verifyHomeLabPayment, type HomeLabPaymentLookup } from "./confirmation";
 import { HomeLabClosedError, HomeLabConfigError, prepareHomeLabPayment, registerForHomeLabWebinar, type HomeLabStripe } from "./service";
 
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -165,6 +166,19 @@ export const homeLabRouter = router({
           message: "We could not save your seat right now. Please try again, or write to support@beaconmomentum.com.",
         });
       }
+    }),
+
+  /** The confirmation page asks this before it says anything about payment. */
+  confirmPayment: publicProcedure
+    .input(
+      z.object({
+        paymentIntentId: z.string().trim().max(80),
+        clientSecret: z.string().trim().max(200),
+      }),
+    )
+    .query(async ({ input }) => {
+      const stripe = ENV.stripeSecretKey ? (new Stripe(ENV.stripeSecretKey) as unknown as HomeLabPaymentLookup) : null;
+      return verifyHomeLabPayment(stripe, input);
     }),
 
   createPaymentIntent: publicProcedure

@@ -7,6 +7,9 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { registerHomeLabStripeWebhook } from "../homeLab/webhook";
+import { registerHomeLabConfirmationGate } from "../homeLab/confirmationRoute";
+import { startHomeLabReminderScheduler } from "../homeLab/reminders";
+import { getHomeLabLedger } from "../homeLab/ledger";
 import {
   registerWatchStripeTestWebhook,
   registerWatchStripeWebhook,
@@ -133,6 +136,10 @@ async function startServer() {
   // These 301s are registered before the SPA fallback.
   registerRetiredAwardRedirects(app);
 
+  // Dec 17, 2026: the pack confirmation is shown only after Stripe says this
+  // visitor's payment succeeded. Everyone else goes back to /home-lab-pack.
+  registerHomeLabConfirmationGate(app);
+
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);
   } else {
@@ -153,6 +160,7 @@ async function startServer() {
   const host = process.env.HOST?.trim() || undefined;
   if (port !== preferredPort)
     console.log(`Port ${preferredPort} is busy, using port ${port} instead`);
+  if (process.env.NODE_ENV === "production") startHomeLabReminderScheduler(getHomeLabLedger);
   server.listen(port, host, () =>
     console.log(`Server running on http://${host || "localhost"}:${port}/`),
   );

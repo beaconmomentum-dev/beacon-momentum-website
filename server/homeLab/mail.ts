@@ -1,6 +1,6 @@
 import sgMail from "@sendgrid/mail";
 import { CAPTURE_FROM_EMAIL, CAPTURE_FROM_NAME, CAPTURE_NOTIFY_TO } from "../captureEmail";
-import { formatUsd, partnerIntroductionLine, type PackageTier } from "../../shared/homeLab";
+import { formatUsd, homeLabGoogleCalendarUrl, HOME_LAB_DEFAULT_JOIN_URL, partnerIntroductionLine, type PackageTier } from "../../shared/homeLab";
 import { HOME_LAB_PACKAGES } from "../../shared/homeLab";
 
 export const HOME_LAB_TRACKING_OFF = {
@@ -159,4 +159,84 @@ export async function deliverHomeLabMail(
   client.setApiKey(apiKey);
   await client.send(mail);
   return true;
+}
+
+
+function reminderFooter(): string[] {
+  return [
+    "",
+    "Bob Burr",
+    "Beacon Momentum LLC",
+    "support@beaconmomentum.com",
+    "",
+    "You're getting this because you registered at beaconmomentum.com/home-lab-webinar.",
+    "To stop webinar emails, reply to this email and say unsubscribe.",
+  ];
+}
+
+export function homeLabJoinUrl(): string {
+  const configured = process.env.HOME_LAB_JOIN_URL?.trim() ?? "";
+  return /^https:\/\//i.test(configured) ? configured : HOME_LAB_DEFAULT_JOIN_URL;
+}
+
+export function buildDayBeforeReminder(input: { email: string; firstName: string | null; joinUrl?: string }): HomeLabOutboundMail {
+  const joinUrl = input.joinUrl ?? homeLabJoinUrl();
+  const lines = [
+    input.firstName ? "Hello " + input.firstName + "," : "Hello,",
+    "",
+    "A quick reminder: the home-lab webinar is tomorrow night.",
+    "",
+    "Build a one-person business from a home lab",
+    "Thursday, January 14, 2027",
+    "7:00–8:00 PM ET",
+    "Free",
+    "",
+    "Join here: " + joinUrl,
+    "Add it to your calendar: https://beaconmomentum.com/downloads/home-lab-webinar-2027-01-14.ics",
+    "Google Calendar: " + homeLabGoogleCalendarUrl(),
+    "",
+    "The teaching is recorded with my digital avatar and a digital version of my voice, saying words I wrote and approved. The questions at the end are live, and that's me.",
+    "",
+    "If there's something you'd like me to answer, reply to this email with your question before we start.",
+    "",
+    "If tomorrow doesn't work for you, the replay stays open through January 28, 2027:",
+    "https://beaconmomentum.com/home-lab-webinar/replay",
+    "",
+    "See you tomorrow night.",
+    ...reminderFooter(),
+  ];
+  return message({
+    to: input.email,
+    replyTo: CAPTURE_FROM_EMAIL,
+    subject: "Tomorrow night: the home-lab webinar, 7 PM ET",
+    text: lines.join("\n"),
+  });
+}
+
+export function buildHourBeforeReminder(input: { email: string; firstName: string | null; joinUrl?: string }): HomeLabOutboundMail {
+  const joinUrl = input.joinUrl ?? homeLabJoinUrl();
+  const lines = [
+    input.firstName ? "Hello " + input.firstName + "," : "Hello,",
+    "",
+    "We start in about an hour, at 7:00 PM ET.",
+    "",
+    "Join here: " + joinUrl,
+    "",
+    "If you'd like something to write on while we go, the Lab Readiness Worksheet is here:",
+    "https://beaconmomentum.com/home-lab-webinar/worksheet",
+    "",
+    "The teaching runs about 45 minutes. After that I'm there live for your questions.",
+    "",
+    "If tonight doesn't work out, no trouble. The replay stays open through January 28, 2027:",
+    "https://beaconmomentum.com/home-lab-webinar/replay",
+    "",
+    "See you soon.",
+    ...reminderFooter(),
+  ];
+  return message({
+    to: input.email,
+    replyTo: CAPTURE_FROM_EMAIL,
+    subject: "We start in an hour: the home-lab webinar",
+    text: lines.join("\n"),
+  });
 }
