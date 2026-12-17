@@ -7,6 +7,7 @@
  * on Jan 14. The sent time is written to the ledger after SendGrid accepts it.
  */
 import type { ReferralLedger } from "./ledger";
+import { homeLabUnsubscribeUrl } from "./unsubscribe";
 import { buildDayBeforeReminder, buildHourBeforeReminder, deliverHomeLabMail, type HomeLabMailClient } from "./mail";
 import { dueHomeLabReminder, HOME_LAB_UNSUBSCRIBED_TAG, type ContactRecord, type HomeLabReminderKind } from "../../shared/homeLab";
 
@@ -21,8 +22,9 @@ export function reminderRecipients(contacts: ContactRecord[], kind: HomeLabRemin
   );
 }
 
-export function buildReminder(kind: HomeLabReminderKind, contact: { email: string; firstName: string | null }) {
-  return kind === "dayBefore" ? buildDayBeforeReminder(contact) : buildHourBeforeReminder(contact);
+export function buildReminder(kind: HomeLabReminderKind, contact: { id?: string; email: string; firstName: string | null }) {
+  const withLink = { ...contact, unsubscribeUrl: contact.id ? homeLabUnsubscribeUrl(contact.id) : null };
+  return kind === "dayBefore" ? buildDayBeforeReminder(withLink) : buildHourBeforeReminder(withLink);
 }
 
 let running = false;

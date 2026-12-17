@@ -143,6 +143,15 @@ async function main() {
       console.log("Unsubscribed " + contact.email + " from webinar emails and field notes.");
       return;
     }
+    case "resubscribe": {
+      const contact = await ledger.getContactByEmail(normalizeEmail(need(opts, "email")));
+      if (!contact) throw new Error("No registrant with that email");
+      contact.tags = contact.tags.filter((tag) => tag !== HOME_LAB_UNSUBSCRIBED_TAG);
+      contact.updatedAt = new Date().toISOString();
+      await ledger.saveContact(contact);
+      console.log("Put " + contact.email + " back on the webinar reminder list.");
+      return;
+    }
     case "reminder:test": {
       const kind = need(opts, "kind") as HomeLabReminderKind;
       if (kind !== "dayBefore" && kind !== "hourBefore") throw new Error("--kind must be dayBefore or hourBefore");
@@ -157,7 +166,7 @@ async function main() {
       return;
     }
     default:
-      console.log("Commands: partner:add, partner:status, partner:list, partner:link, commissions, registrants, unsubscribe, reminder:test");
+      console.log("Commands: partner:add, partner:status, partner:list, partner:link, commissions, registrants, unsubscribe, resubscribe, reminder:test");
       process.exitCode = command ? 1 : 0;
   }
 }

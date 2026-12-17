@@ -29,7 +29,7 @@ export default function HomeLabThanksPage() {
           <a href="/downloads/home-lab-webinar-2027-01-14.ics" download style={{ minHeight: "44px", display: "inline-flex", alignItems: "center", border: `1px solid ${LAB.amber}`, color: LAB.amber, textDecoration: "none", padding: "0.7rem 1rem" }}>Download .ics</a>
         </p>
         <p style={{ color: LAB.mist, fontSize: "0.9rem", lineHeight: 1.6 }}>
-          You'll get a confirmation, a reminder the day before, a reminder an hour before, and the replay link. Field notes only if you checked the box. One click unsubscribes.
+          You'll get a confirmation, a reminder the day before, a reminder an hour before, and the replay link. Field notes only if you checked the box. Every email has a one-click unsubscribe link at the bottom.
         </p>
       </section>
     </HomeLabLayout>
