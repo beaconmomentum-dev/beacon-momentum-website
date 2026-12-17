@@ -13,6 +13,7 @@ import {
 } from "../payment/watchWebhook";
 import { deliverPendingPaymentNotifications } from "../payment/paymentNotificationOutbox";
 import { registerReadinessMapRoutes } from "../readinessMap";
+import { applyCaptureCors } from "../routers/capture";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise((resolve) => {
@@ -77,6 +78,24 @@ async function startServer() {
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerReadinessMapRoutes(app);
+  app.use("/api/trpc/capture.submit", (req, res, next) => {
+    const decision = applyCaptureCors(
+      req.get("origin"),
+      req.method,
+      (name, value) => {
+        res.setHeader(name, value);
+      },
+    );
+    if (decision === "preflight") {
+      res.status(204).end();
+      return;
+    }
+    if (decision === "preflight-denied") {
+      res.status(403).end();
+      return;
+    }
+    next();
+  });
   app.use(
     "/api/trpc",
     createExpressMiddleware({
