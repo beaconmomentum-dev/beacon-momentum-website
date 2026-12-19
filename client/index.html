@@ -45,184 +45,163 @@
     <link rel="manifest" href="/brand/site.webmanifest" />
 
     <!-- Schema.org Structured Data — Organization -->
+
+    <!-- Schema.org Structured Data — WebSite with SearchAction -->
+
+    <!-- Schema.org Structured Data — EducationalOrganization -->
+
+    <!-- Schema.org Structured Data — FAQPage -->
+  
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://beaconmomentum.com/#organization",
       "name": "Beacon Momentum",
-      "url": "https://beaconmomentum.com",
+      "legalName": "Beacon Momentum LLC",
+      "url": "https://beaconmomentum.com/",
       "logo": "https://beaconmomentum.com/brand/beacon-mark-512.png",
-      "description": "Beacon Momentum offers practical AI systems, education, and public editorial guidance for people and organizations who want clearer work, useful capacity, and human judgment kept visible.",
-      "foundingDate": "2024",
+      "founder": {
+        "@id": "https://beaconmomentum.com/#bob-burr"
+      },
+      "description": "Beacon Momentum is Bob Burr's practice for people and organizations in transition: practical AI systems, education, and public guidance that keep human judgment visible. Bob Burr runs a home lab with a single human and lots of automation, to teach people that this is the future of liberating, not oppressing or depriving humans.",
       "sameAs": [
-        "https://beaconlabs.ai",
-        "https://beacontrading.ai",
-        "https://app.beaconmomentum.com"
+        "https://beaconlabs.ai/",
+        "https://digitalgrandpa.org/",
+        "https://beacontrading.ai/",
+        "https://www.youtube.com/@BeaconMomentum"
       ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
-        "url": "https://beaconmomentum.com/contact",
+        "email": "support@beaconmomentum.com",
         "availableLanguage": "English"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://beaconmomentum.com/#bob-burr",
+      "name": "Bob Burr",
+      "url": "https://beaconmomentum.com/about",
+      "worksFor": {
+        "@id": "https://beaconmomentum.com/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://beaconmomentum.com/#website",
+      "name": "Beacon Momentum",
+      "url": "https://beaconmomentum.com/",
+      "publisher": {
+        "@id": "https://beaconmomentum.com/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://beaconmomentum.com/the-watch#membership",
+      "name": "The Watch",
+      "serviceType": "Annual membership",
+      "url": "https://beaconmomentum.com/the-watch",
+      "provider": {
+        "@id": "https://beaconmomentum.com/#organization"
       },
+      "description": "Beacon's one annual membership: video classes with starter kits, field guides for five pathways, the Pathfinder questions, the Dock member forum, the monthly Keeper's Log, and Harbor Hour. Founding-year rate $497 per year through December 31, 2026; new enrollment $997 per year from January 1, 2027. Founding Year members who stay continuously active and paid keep the $497 renewal rate.",
       "offers": {
         "@type": "Offer",
-        "name": "Beacon Momentum Membership",
+        "name": "The Watch, founding-year rate",
         "price": "497",
         "priceCurrency": "USD",
         "priceValidUntil": "2026-12-31",
-        "description": "Full access to Beacon Momentum education, AI tools, community, and resources for entrepreneurs and small business owners.",
-        "url": "https://beaconmomentum.com/pricing"
+        "availability": "https://schema.org/InStock",
+        "url": "https://beaconmomentum.com/the-watch/checkout",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "497",
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "billingDuration": "P1Y"
+        }
       }
-    }
-    </script>
-
-    <!-- Schema.org Structured Data — WebSite with SearchAction -->
-    <script type="application/ld+json">
+    },
     {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Beacon Momentum",
-      "url": "https://beaconmomentum.com",
-      "description": "A public front door for practical AI systems, durable work, and human judgment in an AI-shaped world.",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://beaconmomentum.com/signal?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
+      "@type": "Event",
+      "@id": "https://beaconmomentum.com/home-lab-webinar#event",
+      "name": "Build a one-person business from a home lab",
+      "url": "https://beaconmomentum.com/home-lab-webinar",
+      "description": "A free one-hour Beacon Momentum webinar. Bob shows how he runs Beacon from a private AI lab in his home in Cheshire, Massachusetts: what runs locally, what he rents on purpose, how he checks the work, and a first week you can start at any budget. Replay open through January 28, 2027.",
+      "startDate": "2027-01-14T19:00:00-05:00",
+      "endDate": "2027-01-14T20:00:00-05:00",
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "VirtualLocation",
+        "url": "https://beaconmomentum.com/home-lab-webinar"
+      },
+      "organizer": {
+        "@id": "https://beaconmomentum.com/#organization"
+      },
+      "performer": {
+        "@id": "https://beaconmomentum.com/#bob-burr"
+      },
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "name": "Free webinar seat",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://beaconmomentum.com/home-lab-webinar"
       }
-    }
-    </script>
-
-    <!-- Schema.org Structured Data — EducationalOrganization -->
-    <script type="application/ld+json">
+    },
     {
-      "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "Beacon Momentum",
-      "url": "https://beaconmomentum.com",
-      "description": "Beacon Momentum provides practical AI systems education, tools, and community practice for people and organizations who want useful capacity with human judgment kept visible.",
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Beacon Momentum Programs",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Course",
-              "name": "Beacon Momentum Membership",
-              "description": "Complete AI marketing education and tools for entrepreneurs and small business owners",
-              "provider": {
-                "@type": "Organization",
-                "name": "Beacon Momentum"
-              }
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Beacon Signal Check",
-              "description": "Free AI-powered digital audit that scores your business across five dimensions: AEO, website, social, paid advertising, and conversion optimization",
-              "url": "https://beaconlabs.ai/signal-check"
-            }
-          }
-        ]
+      "@type": "Product",
+      "@id": "https://beaconmomentum.com/home-lab-pack#lab-starter",
+      "name": "Home-Lab Pack: Lab Starter",
+      "url": "https://beaconmomentum.com/home-lab-pack",
+      "brand": {
+        "@id": "https://beaconmomentum.com/#organization"
+      },
+      "description": "A year of The Watch, the Home-Lab Starter Guide, the Lab Readiness Worksheet, and the webinar replay. Charged once. 14-day full refund on the pack.",
+      "offers": {
+        "@type": "Offer",
+        "price": "1197",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/PreOrder",
+        "availabilityStarts": "2027-01-14T19:00:00-05:00",
+        "validThrough": "2027-01-28T23:59:00-05:00",
+        "url": "https://beaconmomentum.com/home-lab-pack",
+        "seller": {
+          "@id": "https://beaconmomentum.com/#organization"
+        }
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://beaconmomentum.com/home-lab-pack#lab-and-plan",
+      "name": "Home-Lab Pack: Lab and Plan",
+      "url": "https://beaconmomentum.com/home-lab-pack",
+      "brand": {
+        "@id": "https://beaconmomentum.com/#organization"
+      },
+      "description": "Everything in Lab Starter, plus a written 30/60/90 plan for your one-person business, reviewed by Bob. Charged once. 14-day full refund on the pack.",
+      "offers": {
+        "@type": "Offer",
+        "price": "1597",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/PreOrder",
+        "availabilityStarts": "2027-01-14T19:00:00-05:00",
+        "validThrough": "2027-01-28T23:59:00-05:00",
+        "url": "https://beaconmomentum.com/home-lab-pack",
+        "seller": {
+          "@id": "https://beaconmomentum.com/#organization"
+        }
       }
     }
-    </script>
-
-    <!-- Schema.org Structured Data — FAQPage -->
-    <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What exactly is Beacon Momentum?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Beacon Momentum is an execution engine and private community for founders, operators, and independent creators. We focus on building sovereign systems using AI and modern tools to reclaim your time and build income streams without relying on paid ads or platforms you don't control."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much does Beacon Momentum cost?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Watch is one annual Beacon Momentum membership: $497 a year at the founding-year rate through December 31, 2026, and $997 a year from January 1, 2027. Founding members keep their $497 renewal while continuously active and paid. Sentinel, Navigator, and Quartermaster are earned progression stages within that membership, not separately purchasable tiers."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Beacon Momentum another mastermind or online course?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Beacon is an execution engine. We test methods in Beacon Labs, prove they work, and then hand you the exact workflows and systems to deploy in your own life or business. Masterminds are often just networking events and courses are often just videos you never finish."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Beacon Momentum offer personal coaching or 1-on-1 time?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Beacon Momentum is built on a team approach and peer learning. You get access to the systems, the community, monthly live Q&A with faculty, and the frameworks. We do not sell personal coaching or 1-on-1 time."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Beacon Momentum offer a free trial?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We do not offer free trials. We focus on transformation over transactions. You can read the public Watch Brief or use the free Signal Check tool at Beacon Labs to evaluate our approach before joining."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the Beacon Pathfinder Assessment?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Pathfinder Assessment is a diagnostic tool that identifies which of Beacon's five pathways — Life, Work, Venture, Systems, or Trading — is the highest-leverage starting point for where you are right now. It takes about 8 minutes and gives you a specific, prioritized action plan."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is Beacon Labs different from Beacon Momentum?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Beacon Labs is the research and proof engine. It runs experiments, tests tools, and publishes what works including what failed and why. Beacon Momentum is the community and curriculum that delivers those findings as executable systems. Labs is the evidence; Momentum is the execution."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I cancel my Beacon Community membership?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. You can cancel before your next renewal date. Cancellation stops the next renewal, and your Beacon Community access remains active through the end of the current paid term. Earned progression stages do not change the cancellation process."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the Watch Brief?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Watch Brief is Beacon Momentum's weekly intelligence report covering AI tools, digital marketing shifts, business systems, and market signals. The premium edition is included with every membership tier. A free public edition is available at beaconmomentum.com."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does Beacon Momentum help with AI and business automation?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Beacon Momentum teaches members to build private AI systems they own and control. Through the Beacon Systems pathway and Beacon Labs research, members learn to automate client workflows, build AI-powered content pipelines, and deploy sovereign systems that reduce dependence on expensive SaaS subscriptions."
-        }
-      }
-    ]
-  }
-  </script>
+  ]
+}
+    <\/script>
   </head>
   <body>
     <div id="root"></div>
