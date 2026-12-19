@@ -7,6 +7,29 @@ import { createServer as createViteServer } from "vite";
 import { renderRouteMetadata } from "@shared/routeMetadata";
 import viteConfig from "../../vite.config";
 
+const prerenderCache = new Map<string, string | null>();
+
+function routeToPrerenderFilename(pathname: string): string {
+  const clean = (pathname || "/").split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
+  if (clean === "/") return "index.html";
+  if (clean.includes("..")) return "";
+  return clean.slice(1).replace(/\//g, "__") + ".html";
+}
+
+function loadPrerenderedRoot(distPath: string, pathname: string): string | null {
+  const filename = routeToPrerenderFilename(pathname);
+  if (!filename) return null;
+  if (prerenderCache.has(filename)) return prerenderCache.get(filename) ?? null;
+  const filePath = path.join(distPath, "prerendered", filename);
+  if (!fs.existsSync(filePath)) {
+    prerenderCache.set(filename, null);
+    return null;
+  }
+  const content = fs.readFileSync(filePath, "utf-8");
+  prerenderCache.set(filename, content);
+  return content;
+}
+
 function isDocumentRequest(requestPath: string): boolean {
   return !path.extname(requestPath);
 }
@@ -74,7 +97,12 @@ export function serveStatic(app: Express) {
 
     try {
       const template = fs.readFileSync(indexPath, "utf-8");
-      res.status(200).type("html").send(renderRouteMetadata(template, req.path));
+      let html = renderRouteMetadata(template, req.path);
+      const prerenderedRoot = loadPrerenderedRoot(distPath, req.path);
+      if (prerenderedRoot) {
+        html = html.replace('<div id="root"></div>', () => '<div id="root">' + prerenderedRoot + '</div>');
+      }
+      res.status(200).type("html").send(html);
     } catch (error) {
       console.error("Could not render route metadata:", error);
       res.status(500).send("Internal Server Error");
