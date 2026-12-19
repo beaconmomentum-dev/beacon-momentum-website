@@ -12,6 +12,7 @@ type NavigationLink = { label: string; href: string; external?: boolean; };
 
 const PRIMARY_LINKS: NavigationLink[] = [
   { label: "The Watch", href: "/the-watch" },
+  { label: "Free Webinar", href: "/home-lab-webinar" },
   { label: "Beacon Labs", href: "https://beaconlabs.ai", external: true },
   { label: "Readiness Map", href: "/ReadinessMap" },
   { label: "Signal", href: "/signal" },

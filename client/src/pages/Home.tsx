@@ -136,6 +136,86 @@ export default function Home() {
           </div>
         </section>
 
+        <section
+          aria-label="Free Home Lab Webinar"
+          style={{
+            background: "#162433",
+            borderTop: "1px solid rgba(245, 243, 236, 0.14)",
+            borderBottom: "1px solid rgba(245, 243, 236, 0.14)",
+            color: "#F5F3EC",
+            padding: "1.5rem 0",
+          }}
+        >
+          <div
+            className="container"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "1rem 1.5rem",
+            }}
+          >
+            <div style={{ maxWidth: "46rem" }}>
+              <p
+                style={{
+                  margin: 0,
+                  color: "#C49F53",
+                  fontFamily: "var(--beacon-ui)",
+                  fontSize: "0.7rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                }}
+              >
+                Free Live Webinar · Thursday, January 14, 2027 · 7:00 PM ET
+              </p>
+              <p
+                style={{
+                  margin: "0.35rem 0 0",
+                  fontFamily: "var(--beacon-display)",
+                  fontSize: "clamp(1.15rem, 2.2vw, 1.45rem)",
+                  fontWeight: 600,
+                  lineHeight: 1.25,
+                  color: "#F5F3EC",
+                }}
+              >
+                Build a one-person business from a home lab.
+              </p>
+              <p
+                style={{
+                  margin: "0.3rem 0 0",
+                  fontFamily: "var(--beacon-body, 'Lora', Georgia, serif)",
+                  fontSize: "0.92rem",
+                  lineHeight: 1.5,
+                  color: "#C7CFD2",
+                }}
+              >
+                One hour with Bob Burr from Cheshire, MA — what runs locally, what we rent on purpose, and a first week you can start at any budget.
+              </p>
+            </div>
+            <Link
+              href="/home-lab-webinar"
+              style={{
+                background: "#C49F53",
+                color: "#162433",
+                fontFamily: "var(--beacon-ui)",
+                fontSize: "0.76rem",
+                fontWeight: 800,
+                letterSpacing: "0.05em",
+                padding: "0.85rem 1.25rem",
+                textDecoration: "none",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.45rem",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Free Webinar — Save your seat <ArrowRight size={15} />
+            </Link>
+          </div>
+        </section>
+
         <section className="home-introduction">
           <div className="container home-introduction-grid">
             <div>
