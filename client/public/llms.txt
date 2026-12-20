@@ -2,7 +2,7 @@
 
 > Beacon Momentum is Bob Burr's practice for people and organizations in transition. Bob runs a home lab with a single human and lots of automation, to teach people that this is the future of liberating, not oppressing or depriving humans. Beacon helps people use AI where it helps and keep their own judgment in charge. Beacon Momentum, LLC is the legal entity; it is founded by Bob Burr and run from his private AI lab in his home in Cheshire, Massachusetts.
 
-Beacon Momentum is the front door, Beacon Community (https://beaconcommunity.net) is the members' home, and Beacon Labs (https://beaconlabs.ai) serves organizations. Each Beacon site has its own account and checkout.
+Beacon Momentum is the front door, Beacon Community (https://beaconcommunity.net) is the members' home, and Beacon Labs (https://beaconlabs.ai) serves organizations.
 
 ## Membership and offers
 

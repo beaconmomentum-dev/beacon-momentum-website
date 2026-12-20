@@ -208,9 +208,6 @@ export default function SharedFooter() {
           </div>
           <div style={colStyle}>
             <div style={colHeadStyle}>Continue intentionally</div>
-            <p style={{ color: "rgba(250,248,244,0.55)", fontFamily: "'Lora', Georgia, serif", fontSize: "0.78rem", lineHeight: 1.55, margin: "0 0 0.9rem" }}>
-              Each Beacon site has its own account and checkout. Signing up on one does not sign you up anywhere else.
-            </p>
             {CONTINUE_INTENTIONALLY.map((l) => (
               <NavLink key={l.label} href={l.href} label={l.label} sublabel={l.sublabel} external={l.external} />
             ))}

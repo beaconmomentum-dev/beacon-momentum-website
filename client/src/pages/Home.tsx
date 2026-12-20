@@ -1,16 +1,16 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Compass, FileText, Landmark, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, FileText } from "lucide-react";
 import { Link } from "wouter";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
 import LightSongs from "@/components/LightSongs";
 import HomeEmailCapture from "@/components/HomeEmailCapture";
+import FrontDoorLadder from "@/components/FrontDoorLadder";
 import { watchRateAt } from "@shared/watchRate";
 
 /** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
 const WATCH_RATE = watchRateAt();
 
 
-const LABS_URL = "https://beaconlabs.ai";
 
 const watchBenefits = [
   {
@@ -30,34 +30,6 @@ const watchBenefits = [
   },
 ];
 
-const startingPoints = [
-  {
-    icon: Landmark,
-    label: "The member path",
-    title: "The Watch",
-    body: "For people who want a year-long place to learn, practice, and build a steadier way of working. Enroll here; members sign in at Beacon Community.",
-    cta: "Review The Watch",
-    href: "/the-watch",
-    primary: true,
-  },
-  {
-    icon: Compass,
-    label: "The free starting point",
-    title: "The Readiness Map",
-    body: "For anyone who needs to make one real job visible before choosing a tool, a program, or a bigger commitment.",
-    cta: "Get the free map",
-    href: "/ReadinessMap",
-  },
-  {
-    icon: Sparkles,
-    label: "For organizations",
-    title: "Beacon Labs",
-    body: "A free Signal Check, a written Working Session, or a 90-day engagement with me. All in writing, no sales calls.",
-    cta: "Visit Beacon Labs",
-    href: LABS_URL,
-    external: true,
-  },
-];
 
 const signalCards = [
   {
@@ -122,98 +94,18 @@ export default function Home() {
                   Built for veterans, people coming home, neurodivergent families, and anyone who wants a steadier way through work, technology, and change.
                 </p>
                 <div className="home-hero-actions">
-                  <PrimaryLink href="/the-watch">Review The Watch</PrimaryLink>
-                  <Link className="home-text-link" href="/ReadinessMap">Start free with the Readiness Map <ArrowRight size={15} /></Link>
+                  <PrimaryLink href="/home-lab-webinar">Save your seat for the free Jan 14 webinar</PrimaryLink>
+                  <a className="home-text-link" href="#free-brief">Get the free weekly Beacon Brief <ArrowRight size={15} /></a>
                 </div>
               </div>
               <aside className="home-hero-aside">
-                <p>THE WATCH · FOUNDING RATE</p>
-                <h2>One year to build a steadier way of working.</h2>
-                <div><span>{WATCH_RATE.price}</span><small>per year</small></div>
-                <p>{WATCH_RATE.rateLine} Every term is on the page before you pay.</p>
-                <Link href="/the-watch">See what The Watch holds <ArrowRight size={15} /></Link>
+                <p>FREE LIVE WEBINAR · THURSDAY, JANUARY 14, 2027 · 7:00 PM ET</p>
+                <h2>Build a one-person business from a home lab.</h2>
+                <div><span>Free</span><small>live webinar</small></div>
+                <p>One hour with Bob Burr from Cheshire, MA — what runs locally, what we rent on purpose, and a first week you can start at any budget.</p>
+                <Link href="/home-lab-webinar">Save your seat for the free Jan 14 webinar <ArrowRight size={15} /></Link>
               </aside>
             </div>
-          </div>
-        </section>
-
-        <section
-          aria-label="Free Home Lab Webinar"
-          style={{
-            background: "#162433",
-            borderTop: "1px solid rgba(245, 243, 236, 0.14)",
-            borderBottom: "1px solid rgba(245, 243, 236, 0.14)",
-            color: "#F5F3EC",
-            padding: "1.5rem 0",
-          }}
-        >
-          <div
-            className="container"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "1rem 1.5rem",
-            }}
-          >
-            <div style={{ maxWidth: "46rem" }}>
-              <p
-                style={{
-                  margin: 0,
-                  color: "#C49F53",
-                  fontFamily: "var(--beacon-ui)",
-                  fontSize: "0.7rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                }}
-              >
-                Free Live Webinar · Thursday, January 14, 2027 · 7:00 PM ET
-              </p>
-              <p
-                style={{
-                  margin: "0.35rem 0 0",
-                  fontFamily: "var(--beacon-display)",
-                  fontSize: "clamp(1.15rem, 2.2vw, 1.45rem)",
-                  fontWeight: 600,
-                  lineHeight: 1.25,
-                  color: "#F5F3EC",
-                }}
-              >
-                Build a one-person business from a home lab.
-              </p>
-              <p
-                style={{
-                  margin: "0.3rem 0 0",
-                  fontFamily: "var(--beacon-body, 'Lora', Georgia, serif)",
-                  fontSize: "0.92rem",
-                  lineHeight: 1.5,
-                  color: "#C7CFD2",
-                }}
-              >
-                One hour with Bob Burr from Cheshire, MA — what runs locally, what we rent on purpose, and a first week you can start at any budget.
-              </p>
-            </div>
-            <Link
-              href="/home-lab-webinar"
-              style={{
-                background: "#C49F53",
-                color: "#162433",
-                fontFamily: "var(--beacon-ui)",
-                fontSize: "0.76rem",
-                fontWeight: 800,
-                letterSpacing: "0.05em",
-                padding: "0.85rem 1.25rem",
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.45rem",
-                whiteSpace: "nowrap",
-              }}
-            >
-              Free Webinar — Save your seat <ArrowRight size={15} />
-            </Link>
           </div>
         </section>
 
@@ -281,30 +173,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="home-routes" id="start-here">
-          <div className="container">
-            <SignalLine label="START WITH THE WORK IN FRONT OF YOU" />
-            <div className="home-section-heading">
-              <div><p className="home-eyebrow">Three clear places to begin</p><h2>Choose the smallest useful next step.</h2></div>
-              <p>No one needs to become an expert overnight. Start with the route that matches your real question today. You can return for more depth when it serves the work. Beacon Momentum is the front door, Beacon Community is the members’ home, and Beacon Labs serves organizations.</p>
-            </div>
-            <div className="home-route-grid">
-              {startingPoints.map((route) => {
-                const Icon = route.icon;
-                const action = route.external
-                  ? <a href={route.href} rel="noopener noreferrer" target="_blank">{route.cta} <ArrowUpRight size={15} /></a>
-                  : <Link href={route.href}>{route.cta} <ArrowRight size={15} /></Link>;
-                return <article className={route.primary ? "home-route-card home-route-card-primary" : "home-route-card"} key={route.title}>
-                  <Icon aria-hidden="true" size={21} />
-                  <p>{route.label}</p>
-                  <h3>{route.title}</h3>
-                  <span>{route.body}</span>
-                  {action}
-                </article>;
-              })}
-            </div>
-          </div>
-        </section>
+        <FrontDoorLadder />
 
         <section className="home-signal">
           <div className="container">
@@ -324,8 +193,8 @@ export default function Home() {
           <div className="container">
             <p className="home-eyebrow">No pressure, no funnel</p>
             <h2>Start where you are. Build from there.</h2>
-            <p>Every path here tells you what it is for, what it costs, and what happens next. Start with the free Readiness Map, or join The Watch when you are ready. If you have a question first, write to me at support@beaconmomentum.com.</p>
-            <div className="home-closing-actions"><PrimaryLink href="/the-watch">Review The Watch</PrimaryLink><Link className="home-text-link" href="/resources">Explore public resources <ArrowRight size={15} /></Link></div>
+            <p>Every path here tells you what it is for, what it costs, and what happens next. Start free with the January 14 home-lab webinar or the weekly Beacon Brief. If you have a question first, write to me at support@beaconmomentum.com.</p>
+            <div className="home-closing-actions"><PrimaryLink href="/home-lab-webinar">Save your seat for the free Jan 14 webinar</PrimaryLink><Link className="home-text-link" href="/resources">Explore public resources <ArrowRight size={15} /></Link></div>
           </div>
         </section>
       </main>

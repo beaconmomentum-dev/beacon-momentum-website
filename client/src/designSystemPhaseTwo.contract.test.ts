@@ -31,9 +31,9 @@ describe("Phase 2 one-design-system contract", () => {
     expect(watch).toContain("WATCH_RATE.rateLine");
     expect(source("shared/watchRate.ts")).toContain("Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997.");
     expect(watch).toContain("not an investment");
-    expect(pricing).toContain("Two routes, held apart on purpose");
-    expect(pricing).toContain("Accounts, submitted details, payment information, and access do not transfer automatically");
-    expect(pricing).toContain("Visit Beacon Labs for a Signal Check");
+    expect(pricing).toContain("Start here.");
+    expect(pricing).toContain("FrontDoorLadder");
+    expect(pricing).not.toContain("Beacon is not one funnel");
   });
 
   it("keeps Digital Grandpa visually related but substantively separate and free of Beacon capture calls", () => {
@@ -57,7 +57,7 @@ describe("Phase 2 one-design-system contract", () => {
     const metadata = source("shared/routeMetadata.ts");
 
     expect(metadata).toContain('"/pricing"');
-    expect(metadata).toContain('title: "Beacon Pricing: The Watch, Free Tools, and Labs Options"');
+    expect(metadata).toContain('title: "Start Here: Free Webinar, Beacon Brief, and Next Steps"');
     expect(metadata).toContain('"/digital-grandpa"');
     expect(metadata).toContain('title: "Digital Grandpa"');
     expect(metadata).toContain('"/digital-grandpa/library"');

@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
+import FrontDoorLadder from "@/components/FrontDoorLadder";
+import HomeEmailCapture from "@/components/HomeEmailCapture";
 import { watchRateAt } from "@shared/watchRate";
 
 /** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
@@ -20,56 +22,18 @@ const C = {
   muted: "#586B7D",
 };
 
-const routes = [
-  {
-    marker: "01",
-    label: "Membership & learning",
-    name: "The Watch",
-    price: WATCH_RATE.pricePerYear,
-    priceNote: WATCH_RATE.rateLine,
-    body: "A year-long learning and community environment for people who want practical systems, clear context, and a steadier operating rhythm.",
-    details: [
-      "Five capability pathways and field guides",
-      "Member resources and community structure",
-      "Members receive the Keeper's Log each month, with a note just for members.",
-      "Sentinel, Navigator, and Quartermaster progression earned through participation",
-    ],
-    action: "Review Watch enrollment",
-    href: "/the-watch",
-    featured: true,
-  },
-  {
-    marker: "02",
-    label: "Organization systems",
-    name: "Beacon Labs",
-    price: "Free Signal Check",
-    priceNote: "",
-    body: "For organizations. Bob reads how your business shows up today and tells you, in writing, what he would do first.",
-    details: [
-      "Signal Check: free, a short written read within five business days",
-      "Signal Check Working Session: $297",
-      "90-Day Operator Engagement for ongoing, hands-on help",
-      "All in writing, no sales calls",
-    ],
-    action: "Visit Beacon Labs",
-    href: "https://beaconlabs.ai/signal-check",
-    featured: false,
-    external: true,
-  },
-];
-
 const faqs = [
   {
-    question: "Why does Beacon offer different routes?",
-    answer: "People arrive with different work in front of them. The Watch is an annual membership and learning environment. Beacon Labs serves organizations. Each route has its own terms.",
+    question: "Where should I start?",
+    answer: "Start free. Save your seat for the free January 14 home-lab webinar, or get the free weekly Beacon Brief. There is nothing to pay to begin.",
   },
   {
     question: "Is The Watch a subscription with multiple paid tiers?",
     answer: `No. The Watch is one annual membership. ${WATCH_RATE.rateLine} Sentinel, Navigator, and Quartermaster are earned stages of participation—not paid plans to compare or purchase.`,
   },
   {
-    question: "What happens if I am not ready to enroll?",
-    answer: "Start with public Signal articles or the free Readiness Map. They stand on their own. When you are ready for a more structured path, you can return to choose the route that fits your work.",
+    question: "What happens if I am not ready to buy anything?",
+    answer: "Stay on the free step as long as you like. The January 14 webinar, the weekly Beacon Brief, public Signal articles, and the free Readiness Map all stand on their own.",
   },
   {
     question: "Do my details move between Beacon properties?",
@@ -81,29 +45,6 @@ function FieldLabel({ children, color = C.brass }: { children: string; color?: s
   return <p style={{ color, fontFamily: "var(--beacon-mono)", fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.14em", margin: 0, textTransform: "uppercase" }}>{children}</p>;
 }
 
-function RouteAction({ href, children, external }: { href: string; children: string; external?: boolean }) {
-  const style: React.CSSProperties = {
-    alignItems: "center",
-    background: "transparent",
-    border: `1px solid ${C.teal}`,
-    color: C.deep,
-    display: "inline-flex",
-    fontFamily: "var(--beacon-ui)",
-    fontSize: "0.75rem",
-    fontWeight: 800,
-    gap: "0.5rem",
-    letterSpacing: "0.06em",
-    padding: "0.86rem 1rem",
-    textDecoration: "none",
-    textTransform: "uppercase",
-  };
-
-  if (external) {
-    return <a href={href} rel="noopener noreferrer" style={style} target="_blank">{children}<ArrowRight size={15} /></a>;
-  }
-  return <Link href={href} style={style}>{children}<ArrowRight size={15} /></Link>;
-}
-
 export default function PricingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -113,17 +54,17 @@ export default function PricingPage() {
       <main id="main-content">
         <section style={{ background: "linear-gradient(125deg, #162433 0%, #223345 66%, #162433 100%)", color: C.parchment, overflow: "hidden", padding: "clamp(5rem, 10vw, 8.5rem) 0 clamp(4rem, 8vw, 7rem)" }}>
           <div className="container">
-            <div className="pricing-signal-strip" aria-hidden="true"><span /><span /><span>BEACON MOMENTUM · ROUTE BOARD 03</span><span>CHOOSE WITH CLARITY</span></div>
+            <div className="pricing-signal-strip" aria-hidden="true"><span /><span /><span>BEACON MOMENTUM · START HERE</span><span>CHOOSE WITH CLARITY</span></div>
             <div className="pricing-hero-grid">
               <div>
-                <FieldLabel>Clear next steps</FieldLabel>
+                <FieldLabel>Start here</FieldLabel>
                 <h1 style={{ fontSize: "clamp(3rem, 7vw, 6.4rem)", letterSpacing: "-0.06em", lineHeight: 0.95, margin: "1.1rem 0 0", maxWidth: "760px" }}>
-                  Start with the
+                  Start here.
                   <br />
-                  <em style={{ color: "rgba(245,243,236,0.76)", fontWeight: 500 }}>right level of depth.</em>
+                  <em style={{ color: "rgba(245,243,236,0.76)", fontWeight: 500 }}>Three simple steps.</em>
                 </h1>
                 <p style={{ color: "rgba(245,243,236,0.78)", fontSize: "clamp(1.02rem, 1.7vw, 1.2rem)", lineHeight: 1.75, margin: "1.7rem 0 0", maxWidth: "650px" }}>
-                  Beacon is not one funnel. It is a set of distinct places to begin: public guidance for self-directed learning, a member environment for deeper practice, and a separate organization path for systems work.
+                  Start free with the January 14 home-lab webinar or the weekly Beacon Brief. If you want a written look at your business, the $49 Full Signal Check is the next step. When you are ready to go deeper, The Watch, the Home-Lab Pack, and the $297 Working Session are here.
                 </p>
               </div>
               <aside className="pricing-hero-note">
@@ -134,54 +75,8 @@ export default function PricingPage() {
           </div>
         </section>
 
-        <section style={{ padding: "clamp(4.5rem, 9vw, 7.5rem) 0" }}>
-          <div className="container">
-            <div className="pricing-section-heading">
-              <div>
-                <FieldLabel>Two routes, held apart on purpose</FieldLabel>
-                <h2 style={{ fontSize: "clamp(2.2rem, 4.5vw, 4.45rem)", lineHeight: 1.02, margin: "1rem 0 0", maxWidth: "720px" }}>
-                  Choose the route that names the work in front of you.
-                </h2>
-              </div>
-              <p>Membership, B2B, and public resources serve different needs. Accounts, submitted details, payment information, and access do not transfer automatically between them.</p>
-            </div>
-
-            <div className="pricing-route-grid">
-              {routes.map((route) => (
-                <article key={route.name} className={route.featured ? "pricing-route-card pricing-route-card-featured" : "pricing-route-card"}>
-                  <p className="pricing-route-marker">{route.marker}</p>
-                  <FieldLabel color={route.featured ? C.brass : C.teal}>{route.label}</FieldLabel>
-                  <h3>{route.name}</h3>
-                  <p className="pricing-route-price">{route.price}</p>
-                  {route.priceNote ? <p className="pricing-route-body">{route.priceNote}</p> : null}
-                  <p className="pricing-route-body">{route.body}</p>
-                  <ul>
-                    {route.details.map((detail) => <li key={detail}><CheckCircle2 size={16} aria-hidden="true" />{detail}</li>)}
-                  </ul>
-                  <RouteAction external={route.external} href={route.href}>{route.action}</RouteAction>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section style={{ background: "var(--beacon-teal-pale)", borderTop: `1px solid ${C.line}`, borderBottom: `1px solid ${C.line}`, padding: "clamp(4rem, 8vw, 6.5rem) 0" }}>
-          <div className="container pricing-signal-check-grid">
-            <div>
-              <FieldLabel color={C.teal}>Beacon Labs · a separate organization path</FieldLabel>
-              <h2 style={{ fontSize: "clamp(2rem, 4vw, 3.85rem)", lineHeight: 1.05, margin: "1rem 0 0" }}>
-                Start with clarity. Continue only when it serves the work.
-              </h2>
-            </div>
-            <div>
-              <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1.05rem", lineHeight: 1.78, margin: 0 }}>
-                The Signal Check is free. If you want the full picture, the Working Session adds up to seven prioritized findings, a 30/60/90-day brief and a recorded walkthrough. Ongoing help is the 90-Day Operator Engagement.
-              </p>
-              <a href="https://beaconlabs.ai/signal-check" rel="noopener noreferrer" target="_blank" className="pricing-primary-action">Visit Beacon Labs for a Signal Check <ArrowRight size={16} /></a>
-            </div>
-          </div>
-        </section>
-
+        <FrontDoorLadder />
+        <HomeEmailCapture />
         <section style={{ background: C.deep, color: C.parchment, padding: "clamp(4.5rem, 9vw, 7.5rem) 0" }}>
           <div className="container pricing-faq-grid">
             <div>
@@ -210,10 +105,10 @@ export default function PricingPage() {
           <div className="container" style={{ maxWidth: "1100px" }}>
             <BeaconRouteLockup compact descriptor="Founded by Bob Burr" mutedColor="rgba(245,243,236,0.7)" textColor={C.parchment} />
             <h2 style={{ fontSize: "clamp(2.5rem, 5.2vw, 5.4rem)", lineHeight: 1.01, margin: "1.5rem 0 0", maxWidth: "860px" }}>
-              Not ready for a purchase? Start with one visible job.
+              Not ready for a purchase? Start free.
             </h2>
-            <p style={{ color: "rgba(245,243,236,0.76)", fontSize: "1.05rem", lineHeight: 1.75, margin: "1.35rem 0 0", maxWidth: "650px" }}>The Readiness Map is free, useful alone, and designed to help you name the next practical step without joining a list or a program.</p>
-            <Link href="/ReadinessMap" className="pricing-primary-action" style={{ marginTop: "2rem" }}>Get the free Readiness Map <ArrowRight size={16} /></Link>
+            <p style={{ color: "rgba(245,243,236,0.76)", fontSize: "1.05rem", lineHeight: 1.75, margin: "1.35rem 0 0", maxWidth: "650px" }}>Save your seat for the free January 14 home-lab webinar, or get the free weekly Beacon Brief. Both are free, and the Readiness Map is there too if you want one visible job on paper.</p>
+            <Link href="/home-lab-webinar" className="pricing-primary-action" style={{ marginTop: "2rem" }}>Save your seat for the free Jan 14 webinar <ArrowRight size={16} /></Link>
           </div>
         </section>
       </main>

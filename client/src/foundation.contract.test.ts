@@ -25,7 +25,7 @@ describe("Foundation phase public-presence contract", () => {
   it("keeps primary navigation to five visitor choices", () => {
     const navigation = source("client/src/components/SharedNav.tsx");
 
-    for (const label of ["The Watch", "Beacon Labs", "Readiness Map", "Signal", "Explore"]) {
+    for (const label of ["The Watch", "Free Webinar", "Start here", "Readiness Map", "Signal", "Explore"]) {
       expect(navigation).toContain(label);
     }
     expect(navigation).not.toContain('{ label: "Assessment"');
@@ -38,9 +38,9 @@ describe("Foundation phase public-presence contract", () => {
 
     expect(home).toContain("Build work that");
     expect(home).toContain("still feels like yours.");
-    expect(home).toContain("Review The Watch");
-    expect(home).toContain("The Readiness Map");
-    expect(home).toContain("Beacon Labs");
+    expect(home).toContain("Save your seat for the free Jan 14 webinar");
+    expect(home).toContain("Get the free weekly Beacon Brief");
+    expect(home).toContain("FrontDoorLadder");
     expect(home).not.toContain("The Exit Ramp is Leverage");
   });
 

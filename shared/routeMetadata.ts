@@ -154,9 +154,9 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     robots: "noindex, follow",
   },
   "/pricing": {
-    title: "Beacon Pricing: The Watch, Free Tools, and Labs Options",
+    title: "Start Here: Free Webinar, Beacon Brief, and Next Steps",
     description:
-      "Compare Beacon Momentum prices: free tools like the Readiness Map, The Watch membership, and Beacon Labs work for organizations, with every term stated.",
+      "Start here with Beacon Momentum: the free January 14 home-lab webinar and weekly Beacon Brief, the $49 Full Signal Check, then The Watch, the Home-Lab Pack, or a Working Session.",
   },
   "/ReadinessMap": {
     title: "The Readiness Map",
