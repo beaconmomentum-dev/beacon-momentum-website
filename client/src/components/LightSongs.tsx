@@ -1,12 +1,15 @@
 /**
- * LightSongs: Bob Burr's three original songs, hosted on the Digital Grandpa Vimeo account.
- * Lazy-loaded iframes with dnt=1 (Vimeo's do-not-track mode). Titles and lengths come from
- * Vimeo's public oEmbed data, checked Nov 26, 2026.
+ * LightSongs: Bob Burr's three original songs, self-hosted on beaconmomentum.com
+ * (DigitalOcean, /media/songs/) and played with the native HTML5 <video> player.
+ * Dec 20, 2026: replaced the Vimeo iframes, whose player began returning HTTP 401
+ * (Vimeo bot check) and tripped the site's report-only CSP frame-src.
+ * preload="metadata" loads only the header, so each player is ready without
+ * downloading the full film; byte-range streaming serves the rest on play.
  */
 const SONGS = [
-  { part: "Part 1", id: "1239809877", title: "Where the Light Finds You", length: "6:05", href: "https://vimeo.com/digitalgrandpa/wherethelightfindsyou" },
-  { part: "Part 2", id: "1239933960", title: "Porch Light", length: "5:29", href: "https://vimeo.com/digitalgrandpa/porchlight" },
-  { part: "Part 3", id: "1239674792", title: "The Light Kept Traveling", length: "5:17", href: "https://vimeo.com/digitalgrandpa/thelightkepttraveling" },
+  { part: "Part 1", file: "where-the-light-finds-you", title: "Where the Light Finds You", length: "6:05", href: "https://vimeo.com/digitalgrandpa/wherethelightfindsyou" },
+  { part: "Part 2", file: "porch-light", title: "Porch Light", length: "5:29", href: "https://vimeo.com/digitalgrandpa/porchlight" },
+  { part: "Part 3", file: "the-light-kept-traveling", title: "The Light Kept Traveling", length: "5:17", href: "https://vimeo.com/digitalgrandpa/thelightkepttraveling" },
 ];
 
 export default function LightSongs({ heading = "Where the light comes from", dark = false }: { heading?: string; dark?: boolean }) {
@@ -22,16 +25,23 @@ export default function LightSongs({ heading = "Where the light comes from", dar
         </p>
         <div className="light-songs-grid">
           {SONGS.map((s) => (
-            <figure key={s.id} style={{ margin: 0 }}>
+            <figure key={s.file} style={{ margin: 0 }}>
               <div style={{ aspectRatio: "16 / 9", background: "#0d1a26", border: "1px solid rgba(127,127,127,.25)", overflow: "hidden" }}>
-                <iframe
-                  allow="fullscreen; picture-in-picture"
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  src={`https://player.vimeo.com/video/${s.id}?dnt=1&title=0&byline=0&portrait=0`}
-                  style={{ border: 0, display: "block", height: "100%", width: "100%" }}
-                  title={`${s.part}: ${s.title}, an original song by Bob Burr`}
-                />
+                <video
+                  className="light-song-video"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster={`/media/songs/${s.file}.jpg`}
+                  width={1280}
+                  height={720}
+                  style={{ border: 0, display: "block", height: "100%", width: "100%", objectFit: "contain", background: "#0d1a26" }}
+                  aria-label={`${s.part}: ${s.title}, an original song by Bob Burr`}
+                >
+                  <source src={`/media/songs/${s.file}.mp4`} type="video/mp4" />
+                  Your browser does not support embedded video.{" "}
+                  <a href={`/media/songs/${s.file}.mp4`}>Watch {s.title}</a>
+                </video>
               </div>
               <figcaption style={{ fontFamily: "var(--beacon-ui)", fontSize: ".85rem", marginTop: ".7rem" }}>
                 <span style={{ color: muted, display: "block", fontSize: ".72rem", letterSpacing: ".12em", textTransform: "uppercase" }}>{s.part}</span>

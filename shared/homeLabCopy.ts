@@ -49,7 +49,7 @@ export const HOME_LAB_HOUR = [
 ] as const;
 
 export const HOME_LAB_HOST =
-  "I'm Bob Burr. I'm a Navy veteran, medically retired, and I run Beacon Momentum from a private AI lab in my home in Cheshire, Massachusetts. Member and client work stays on my own equipment, with local AI models. I work in writing, on your schedule. No hype, no promised results.";
+  "I'm Bob Burr, a Navy veteran and founder of Beacon Momentum LLC in Cheshire, Massachusetts, where I build and run practical local-AI systems every day from a private AI lab in my home. Member and client work stays on my own equipment, with local AI models. I work in writing, on your schedule. No hype, no promised results.";
 
 export const HOME_LAB_CHAPTERS = [
   { time: "0:00", label: "A morning in the lab" },
