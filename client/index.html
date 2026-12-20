@@ -161,7 +161,8 @@
       "name": "Home-Lab Pack: Lab Starter",
       "url": "https://beaconmomentum.com/home-lab-pack",
       "brand": {
-        "@id": "https://beaconmomentum.com/#organization"
+        "@type": "Brand",
+        "name": "Beacon Momentum"
       },
       "description": "A year of The Watch, the Home-Lab Starter Guide, the Lab Readiness Worksheet, and the webinar replay. Charged once. 14-day full refund on the pack.",
       "offers": {
@@ -174,8 +175,42 @@
         "url": "https://beaconmomentum.com/home-lab-pack",
         "seller": {
           "@id": "https://beaconmomentum.com/#organization"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "US"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 14
         }
-      }
+      },
+      "image": "https://beaconmomentum.com/images/home/beacon-routeboard-hero.webp"
     },
     {
       "@type": "Product",
@@ -183,7 +218,8 @@
       "name": "Home-Lab Pack: Lab and Plan",
       "url": "https://beaconmomentum.com/home-lab-pack",
       "brand": {
-        "@id": "https://beaconmomentum.com/#organization"
+        "@type": "Brand",
+        "name": "Beacon Momentum"
       },
       "description": "Everything in Lab Starter, plus a written 30/60/90 plan for your one-person business, reviewed by Bob. Charged once. 14-day full refund on the pack.",
       "offers": {
@@ -196,8 +232,42 @@
         "url": "https://beaconmomentum.com/home-lab-pack",
         "seller": {
           "@id": "https://beaconmomentum.com/#organization"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "US"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 14
         }
-      }
+      },
+      "image": "https://beaconmomentum.com/images/home/beacon-routeboard-hero.webp"
     }
   ]
 }
