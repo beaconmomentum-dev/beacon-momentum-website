@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { lazy, Suspense, useEffect } from "react";
+import { installPartnerRefTracking } from "@/lib/partnerRef";
 import { Route, Switch, useLocation, useParams } from "wouter";
 import { useRouteMetadata } from "@/hooks/usePageMeta";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -255,6 +256,10 @@ function Router() {
 }
 
 function App() {
+  useEffect(() => {
+    installPartnerRefTracking();
+  }, []);
+
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">

@@ -13,6 +13,13 @@ import { publicProcedure, router } from "../_core/trpc";
 import { type WatchRateTier, WATCH_STANDARD_RATE_STARTS_AT, watchRateAt } from "../../shared/watchRate";
 
 const OFFERING_KEY = "the_watch_founding_year_2026";
+
+/** Same rule as the Home-Lab partner codes: short lowercase public token. */
+export function normalizeWatchRefCode(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const code = raw.trim().toLowerCase();
+  return /^[a-z0-9][a-z0-9_-]{1,31}$/.test(code) ? code : null;
+}
 type BillingMode = "live" | "test";
 
 interface WatchCheckoutConfig {
@@ -128,9 +135,11 @@ export function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
         name: z.string().trim().min(1).max(128),
         termsAccepted: z.literal(true),
         checkoutAttemptId: z.string().uuid(),
+        refCode: z.string().trim().max(64).optional(),
       })
     )
     .mutation(async ({ input }) => {
+      const partnerRef = normalizeWatchRefCode(input.refCode);
       const stripe = getStripeClient(config);
       // The date is the only switch: decided once, server-side, per enrollment attempt.
       const tier = currentTier(config);
@@ -148,6 +157,7 @@ export function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
                 beacon_offering: OFFERING_KEY,
                 billing_mode: config.mode,
                 enrollment_source: config.enrollmentSource,
+                ...(partnerRef ? { ref: partnerRef, ref_code: partnerRef } : {}),
               },
             });
 
@@ -165,6 +175,7 @@ export function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
               ...(tier === "FOUNDING_497" ? { founding_year: "2026" } : {}),
               billing_mode: config.mode,
               enrollment_source: config.enrollmentSource,
+              ...(partnerRef ? { ref: partnerRef, ref_code: partnerRef } : {}),
             },
             expand: ["latest_invoice.confirmation_secret"],
           },

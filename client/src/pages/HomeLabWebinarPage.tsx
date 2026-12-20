@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { trpc } from "@/lib/trpc";
+import { getPartnerRef } from "@/lib/partnerRef";
 import HomeLabLayout, { LAB } from "@/components/HomeLabLayout";
 import {
   FIELD_NOTES_CHECKBOX,
@@ -48,7 +49,7 @@ export default function HomeLabWebinarPage() {
     if (!registrationOpen || register.isPending) return;
     setError("");
     try {
-      const requestedCode = new URLSearchParams(window.location.search).get("ref") ?? undefined;
+      const requestedCode = new URLSearchParams(window.location.search).get("ref") ?? getPartnerRef() ?? undefined;
       await register.mutateAsync({
         email,
         firstName: firstName.trim() || undefined,

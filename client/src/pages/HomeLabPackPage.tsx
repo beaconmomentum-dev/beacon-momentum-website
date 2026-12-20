@@ -6,6 +6,7 @@ import { formatUsd, HOME_LAB_PACKAGES, initialHomeLabPackage, type PackageTier }
 import { HOME_LAB_TERMS, HOME_LAB_WATCH_TERMS, ORDERS_CLOSED_MESSAGE } from "@shared/homeLabCopy";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { trpc } from "@/lib/trpc";
+import { capturePartnerRefFromLocation, getPartnerRef } from "@/lib/partnerRef";
 import HomeLabLayout, { LAB } from "@/components/HomeLabLayout";
 
 const appearance: StripeElementsOptions["appearance"] = {
@@ -122,6 +123,7 @@ export default function HomeLabPackPage() {
         packageTier,
         termsAccepted: true,
         attemptId: crypto.randomUUID(),
+        refCode: capturePartnerRefFromLocation() ?? getPartnerRef() ?? undefined,
       });
       setCheckout({ clientSecret: response.clientSecret, packageName: HOME_LAB_PACKAGES[packageTier].name });
     } catch (cause) {

@@ -189,6 +189,7 @@ export const homeLabRouter = router({
         packageTier: z.enum(["starter", "plan"]),
         termsAccepted: z.literal(true),
         attemptId: z.string().uuid(),
+        refCode: z.string().trim().max(64).optional(),
       }),
     )
     .mutation(async ({ input, ctx }) => {
@@ -213,6 +214,7 @@ export const homeLabRouter = router({
             name: input.name,
             packageTier: input.packageTier,
             attemptId: input.attemptId,
+            refCode: input.refCode,
             cookieHeader: ctx.req.header("cookie"),
             env: gateEnv(),
           },

@@ -235,6 +235,8 @@ export async function prepareHomeLabPayment(
     name: string;
     packageTier: PackageTier;
     attemptId: string;
+    /** Partner code carried by the browser (?ref= stored client-side, 30 days). */
+    refCode?: string;
     cookieHeader?: string;
     now?: Date;
     env?: HomeLabGateEnv;
@@ -303,6 +305,13 @@ export async function prepareHomeLabPayment(
     partnerCode: attribution.partner?.code ?? null,
     firstTouchTs: attribution.firstTouchTs,
   });
+  // Record the partner code the visitor carried (?ref=) even when it is not a
+  // registered commission partner, so partner traffic can be credited end to end.
+  const carriedRef = normalizeRefCode(input.refCode) ?? cookies.code;
+  if (carriedRef) {
+    metadata.ref = carriedRef;
+    if (!metadata.ref_code) metadata.ref_code = carriedRef;
+  }
 
   const listed = await stripe.customers.list({ email, limit: 1 });
   const existingCustomer = listed.data.find((customer) => !customer.deleted);

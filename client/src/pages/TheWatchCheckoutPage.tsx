@@ -10,6 +10,7 @@ import { Link, useLocation } from "wouter";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { trpc } from "@/lib/trpc";
+import { capturePartnerRefFromLocation, getPartnerRef } from "@/lib/partnerRef";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { watchRateAt } from "@shared/watchRate";
 
@@ -155,6 +156,7 @@ export default function TheWatchCheckoutPage() {
         email,
         termsAccepted: true,
         checkoutAttemptId: crypto.randomUUID(),
+        refCode: capturePartnerRefFromLocation() ?? getPartnerRef() ?? undefined,
       });
       setCheckout({ clientSecret: response.clientSecret, subscriptionId: response.subscriptionId });
     } catch (error) {
