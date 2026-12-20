@@ -13,6 +13,7 @@ import { trackBeaconEvent } from "@/lib/beaconAnalytics";
 import { getArticleAudioSource } from "@/lib/blogMediaPolicy";
 import { getEditorialPathway } from "@/lib/editorialPathways";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getRouteMetadata } from "@shared/routeMetadata";
 import { AUGUST_ARTICLE_CONTENT } from "@/data/augustEditorial";
 import { SEPTEMBER_ARTICLE_CONTENT } from "@/data/septemberEditorial";
 import { OCTOBER_ARTICLE_CONTENT } from "@/data/octoberEditorial";
@@ -2813,6 +2814,11 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
 ]);
 
 // ─── Helper: find article by slug ─────────────────────────────────────────────
+const SEARCH_METADATA_ROUTES = new Set([
+  "/signal/the-collective-illusion",
+  "/signal/what-anthropic-ai-safety-incidents-actually-show",
+]);
+
 function findArticle(slug: string): ArticleContent | undefined {
   return ARTICLE_CONTENT.find((a) => a.id === slug);
 }
@@ -2856,9 +2862,17 @@ export default function BlogArticlePage() {
         .slice(0, 155))
     : "Source-bound operating insight from Beacon Momentum.";
 
+  // Search titles/descriptions written for specific Signal pages live in the
+  // route registry; keep the rendered <head> the same as the server HTML.
+  const registryPath = article ? `/signal/${article.id}` : "";
+  const registryMeta =
+    article && SEARCH_METADATA_ROUTES.has(registryPath)
+      ? getRouteMetadata(registryPath)
+      : null;
+
   usePageMeta({
-    title: article?.title ?? "Article Not Found",
-    description: articleDescription,
+    title: registryMeta?.title ?? article?.title ?? "Article Not Found",
+    description: registryMeta?.description ?? articleDescription,
     image: article?.heroImage
       ? `https://beaconmomentum.com${article.heroImage}`
       : undefined,

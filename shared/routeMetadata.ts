@@ -122,9 +122,9 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     robots: "noindex, follow",
   },
   "/how-beacon-works": {
-    title: "How Beacon Works",
+    title: "How Beacon Works: Name the Work, Try One Step, Check It",
     description:
-      "See Beacon Momentum's practical rhythm: name the work, try a small improvement, check the result, and keep what helps.",
+      "See how Beacon works in four plain steps: name the work, try one small improvement, check the result, and keep what helps. Start free.",
   },
   "/home-lab-webinar": {
     title: "Build a one-person business from a home lab",
@@ -154,9 +154,9 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     robots: "noindex, follow",
   },
   "/pricing": {
-    title: "Choose Your Beacon Route",
+    title: "Beacon Pricing: The Watch, Free Tools, and Labs Options",
     description:
-      "Compare distinct Beacon membership and organization-system routes with clear scope, boundaries, and no assumed cross-property transfer.",
+      "Compare Beacon Momentum prices: free tools like the Readiness Map, The Watch membership, and Beacon Labs work for organizations, with every term stated.",
   },
   "/ReadinessMap": {
     title: "The Readiness Map",
@@ -197,9 +197,9 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "Beacon Momentum's public editorial library of practical field intelligence on AI, human capability, work, and durable operating systems.",
   },
   "/signal/what-anthropic-ai-safety-incidents-actually-show": {
-    title: "What Anthropic’s AI-Safety Incidents Actually Show",
+    title: "What Anthropic's AI-Safety Incidents Actually Show Us",
     description:
-      "A careful Beacon Signal account of evaluation failures, model behavior, governance, and the difference between capability and authority.",
+      "A careful look at Anthropic's reported AI-safety incidents: what failed in evaluations, what the model did, and why capability is not the same as authority.",
     type: "article",
     image: `${BEACON_SITE_URL}/images/editorial/what-anthropic-ai-safety-incidents-actually-show.svg`,
   },
@@ -368,9 +368,9 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     type: "article",
   },
   "/signal/the-collective-illusion": {
-    title: "The Collective Illusion — You Are Not the Outlier",
+    title: "The Collective Illusion: Why Everyone Seems More Certain",
     description:
-      "A Beacon Signal reflection on social proof, shared uncertainty, and how to make a clearer decision when everyone appears more certain than they are.",
+      "When everyone seems more certain than you are, it may be social proof, not truth. A plain reflection on shared uncertainty and making a clearer decision.",
     type: "article",
   },
   "/signal/300000-empty-seats": {

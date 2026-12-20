@@ -57,7 +57,7 @@ describe("Phase 2 one-design-system contract", () => {
     const metadata = source("shared/routeMetadata.ts");
 
     expect(metadata).toContain('"/pricing"');
-    expect(metadata).toContain('title: "Choose Your Beacon Route"');
+    expect(metadata).toContain('title: "Beacon Pricing: The Watch, Free Tools, and Labs Options"');
     expect(metadata).toContain('"/digital-grandpa"');
     expect(metadata).toContain('title: "Digital Grandpa"');
     expect(metadata).toContain('"/digital-grandpa/library"');

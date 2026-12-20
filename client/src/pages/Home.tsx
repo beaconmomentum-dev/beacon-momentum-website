@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
 import LightSongs from "@/components/LightSongs";
+import HomeEmailCapture from "@/components/HomeEmailCapture";
 import { watchRateAt } from "@shared/watchRate";
 
 /** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
@@ -216,6 +217,8 @@ export default function Home() {
           </div>
         </section>
 
+        <HomeEmailCapture />
+
         <section className="home-introduction">
           <div className="container home-introduction-grid">
             <div>
@@ -244,6 +247,18 @@ export default function Home() {
         </section>
 
         <div style={{ background: "var(--beacon-parchment)" }}><LightSongs /></div>
+
+        <section aria-label="Digital Grandpa books" className="home-dg-books" style={{ background: "var(--beacon-parchment)", color: "var(--beacon-charcoal)", padding: "0 0 clamp(3rem,6vw,4.5rem)" }}>
+          <div className="container" style={{ maxWidth: 1100 }}>
+            <p style={{ borderTop: "1px solid rgba(22,36,51,.14)", fontSize: "1rem", lineHeight: 1.75, margin: 0, maxWidth: 760, paddingTop: "1.6rem" }}>
+              The same road runs through my books. The Porch Light Library by Digital Grandpa is seven books for people between one chapter of life and the next. The{" "}
+              <a href="https://digitalgrandpa.org/founding-year.html" rel="noopener noreferrer" style={{ color: "var(--beacon-charcoal)", fontWeight: 700, textUnderlineOffset: "0.2rem" }} target="_blank">
+                $99 founding-year digital package
+              </a>{" "}
+              includes all seven, through December 31, 2026. The terms are on the Digital Grandpa page before you pay.
+            </p>
+          </div>
+        </section>
 
         <section className="home-watch" id="watch">
           <div className="container">
