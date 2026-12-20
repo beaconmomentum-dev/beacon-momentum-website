@@ -203,12 +203,12 @@ async function renderRoute(browserCdp, debugOrigin, baseUrl, route) {
       mobile: false,
     });
     await page.send("Page.navigate", { url: baseUrl + route });
-    const deadline = Date.now() + 12000;
+    const deadline = Date.now() + Number(process.env.PRERENDER_ROUTE_TIMEOUT_MS || 45000);
     let snapshot = null;
     while (Date.now() < deadline) {
       const { result } = await page.send("Runtime.evaluate", { returnByValue: true, expression: CHECK_EXPR });
       const val = result && result.value;
-      if (val && val.htmlLen > 200 && val.textLen > 80 && (val.hasH1 || Date.now() > deadline - 7000)) {
+      if (val && val.htmlLen > 200 && val.textLen > 80 && (val.hasH1 || Date.now() > deadline - 38000)) {
         await new Promise((r) => setTimeout(r, 200));
         const finalEval = await page.send("Runtime.evaluate", { returnByValue: true, expression: FINAL_EXPR });
         snapshot = finalEval.result && finalEval.result.value;
