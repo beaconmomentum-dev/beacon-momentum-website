@@ -391,6 +391,12 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "A source-led Beacon Signal brief separating the Microsoft Exchange Online incident from the FAA ground stop and extracting a resilience lesson without claiming a shared cause.",
     type: "article",
   },
+  "/signal/purpose-and-judgment-in-the-ai-era": {
+    title: "Purpose Is Bigger Than a Job Title—and What Matters Stays Human",
+    description:
+      "A Beacon Signal brief on AI headlines, purpose beyond a job title, and where human judgment, taste, and conversation stay ours as everyday tools change.",
+    type: "article",
+  },
   "/signal/who-signs-off-when-agents-do-the-work": {
     title: "Who Signs Off When the Agent Does the Work?",
     description:

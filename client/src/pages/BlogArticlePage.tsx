@@ -27,6 +27,7 @@ import { TEST_IS_WATCHING_CONTENT } from "@/data/theTestIsWatchingYouBack";
 import { NOVEMBER_EDITORIAL_RELEASE_CONTENT } from "@/data/novemberEditorialRelease";
 import { SYSTEM_SHOULD_LEAVE_YOU_STRONGER_CONTENT } from "@/data/systemShouldLeaveYouStronger";
 import { SIGNAL_DRAFTS_2026_11_26_CONTENT } from "@/data/signalDrafts20261126";
+import { SIGNAL_BRIEF_2026_12_20_CONTENT } from "@/data/signalBrief20261220";
 import { applySignalArchiveDates } from "@/data/signalArchiveSchedule";
 
 // ─── Article Content Type ─────────────────────────────────────────────────────
@@ -56,6 +57,7 @@ function publicationDateTime(date: string): string | undefined {
 
 // ─── Full Article Content ─────────────────────────────────────────────────────
 const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
+  ...SIGNAL_BRIEF_2026_12_20_CONTENT,
   ...SIGNAL_DRAFTS_2026_11_26_CONTENT,
   ...SYSTEM_SHOULD_LEAVE_YOU_STRONGER_CONTENT,
   ...NOVEMBER_EDITORIAL_RELEASE_CONTENT,
