@@ -28,6 +28,7 @@ import { NOVEMBER_EDITORIAL_RELEASE_CONTENT } from "@/data/novemberEditorialRele
 import { SYSTEM_SHOULD_LEAVE_YOU_STRONGER_CONTENT } from "@/data/systemShouldLeaveYouStronger";
 import { SIGNAL_DRAFTS_2026_11_26_CONTENT } from "@/data/signalDrafts20261126";
 import { SIGNAL_BRIEF_2026_12_20_CONTENT } from "@/data/signalBrief20261220";
+import { SIGNAL_BRIEF_2026_12_21_CONTENT } from "@/data/signalBrief20261221";
 import { applySignalArchiveDates } from "@/data/signalArchiveSchedule";
 
 // ─── Article Content Type ─────────────────────────────────────────────────────
@@ -57,6 +58,7 @@ function publicationDateTime(date: string): string | undefined {
 
 // ─── Full Article Content ─────────────────────────────────────────────────────
 const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
+  ...SIGNAL_BRIEF_2026_12_21_CONTENT,
   ...SIGNAL_BRIEF_2026_12_20_CONTENT,
   ...SIGNAL_DRAFTS_2026_11_26_CONTENT,
   ...SYSTEM_SHOULD_LEAVE_YOU_STRONGER_CONTENT,
