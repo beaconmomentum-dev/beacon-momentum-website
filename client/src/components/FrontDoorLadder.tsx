@@ -26,7 +26,7 @@ const STEPS: { step: string; label: string; title: string; body: string; links: 
     label: "Low-friction paid",
     title: "$49 Full Signal Check",
     body: "A written look at how your business shows up, with what to do first. From Beacon Labs, in writing, no sales calls.",
-    links: [{ label: "See the $49 Full Signal Check", href: "https://beaconlabs.ai/signal-check", external: true }],
+    links: [{ label: "See the $49 Full Signal Check", href: "https://beaconlabs.ai/signal-check/full", external: true }],
   },
   {
     step: "Step 3",
