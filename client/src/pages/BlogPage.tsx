@@ -27,6 +27,7 @@ import { NOVEMBER_EDITORIAL_RELEASE_SUMMARIES } from "@/data/novemberEditorialRe
 import { SYSTEM_SHOULD_LEAVE_YOU_STRONGER_SUMMARIES } from "@/data/systemShouldLeaveYouStronger";
 import { SIGNAL_DRAFTS_2026_11_26_SUMMARIES } from "@/data/signalDrafts20261126";
 import { SIGNAL_BRIEF_2026_12_20_SUMMARIES } from "@/data/signalBrief20261220";
+import { SIGNAL_BRIEF_2026_12_21_SUMMARIES } from "@/data/signalBrief20261221";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { applySignalArchiveDates } from "@/data/signalArchiveSchedule";
 import { watchRateAt } from "@shared/watchRate";
@@ -56,6 +57,7 @@ interface Article {
 }
 
 const ARTICLES = applySignalArchiveDates([
+  ...SIGNAL_BRIEF_2026_12_21_SUMMARIES,
   ...SIGNAL_BRIEF_2026_12_20_SUMMARIES,
   ...SIGNAL_DRAFTS_2026_11_26_SUMMARIES,
   ...SYSTEM_SHOULD_LEAVE_YOU_STRONGER_SUMMARIES,
