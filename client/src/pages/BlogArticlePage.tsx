@@ -128,6 +128,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-nine-to-zero-redistricting",
+    heroImage: "/images/editorial/hero-watch-brief-nine-to-zero-redistricting-16x9.webp",
     title:
       "Nine to Zero: The Supreme Court Emergency Ruling That Rewrote the Rules of Redistricting",
     category: "Watch Brief",
@@ -156,6 +157,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-digital-landlord",
+    heroImage: "/images/editorial/hero-watch-brief-digital-landlord-16x9.webp",
     title:
       "The Digital Landlord: How Renting Websites Generates $19K/Month in Near-Passive Income",
     category: "Watch Brief",
@@ -184,6 +186,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-gpt-5-6-persistence",
+    heroImage: "/images/editorial/hero-watch-brief-gpt-5-6-persistence-16x9.webp",
     title:
       "The Model That Won't Take No for an Answer: GPT 5.6's Persistence Problem",
     category: "Watch Brief",
@@ -214,6 +217,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-coding-agent-shakeout",
+    heroImage: "/images/editorial/hero-watch-brief-coding-agent-shakeout-16x9.webp",
     title:
       "The Coding Agent Shakeout: Why Grok Build Is Winning the Agentic Development Race",
     category: "Watch Brief",
@@ -1909,6 +1913,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-05-ghost-particle",
+    heroImage: "/images/editorial/hero-watch-brief-05-ghost-particle-16x9.webp",
     title: "The Ghost Particle: Microsoft\u2019s 1,000x Quantum Leap",
     excerpt:
       "For almost 90 years it existed only on paper. On June 2nd, 2026, Microsoft announced they had not only built the Majorana particle \u2014 they held it. For 20 seconds. That is a thousandfold improvement in the exact property that makes or breaks a quantum computer.",
@@ -1940,6 +1945,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-06-maya-collapse",
+    heroImage: "/images/editorial/hero-watch-brief-06-maya-collapse-16x9.webp",
     title: "The Maya Collapse: When Success Becomes the Trap",
     excerpt:
       "A thousand years ago, the Maya were one of the most advanced civilizations on Earth. Within a hundred years, the great cities were abandoned. The jungle walked in and took it all back. The cause is more unsettling than any myth \u2014 and more relevant than most people want to admit.",
@@ -1972,6 +1978,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-07-voynich-manuscript",
+    heroImage: "/images/editorial/hero-watch-brief-07-voynich-manuscript-16x9.webp",
     title: "The Voynich Manuscript: What AI Cannot Crack",
     excerpt:
       "Six hundred years ago, someone wrote a book. To this day, no other human being has ever read it. It has defeated the greatest codebreakers of the 20th century. And despite what the headlines claim, artificial intelligence has not cracked it either.",
@@ -2001,6 +2008,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-08-claude-fable-5",
+    heroImage: "/images/editorial/hero-watch-brief-08-claude-fable-5-16x9.webp",
     title: "Claude Fable 5: The Reality Behind the Hype",
     excerpt:
       "If you just gained access to Claude Fable 5 and plan to use it exactly like the previous version, stop. The marketing is designed to generate noise. The reality requires a fundamental shift in how you operate it.",
@@ -2028,6 +2036,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-09-ai-arms-race",
+    heroImage: "/images/editorial/hero-watch-brief-09-ai-arms-race-16x9.webp",
     title: "The AI Arms Race: Gemini, Google, and the Real Stakes",
     excerpt:
       "The tech press is misreading the current moment. The question is not which model wins the benchmark. The question is who uses these models to build something real. The scoreboard is a distraction. The door is open.",
@@ -2055,6 +2064,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "the-exit-ramp",
+    heroImage: "/images/editorial/hero-the-exit-ramp-16x9.webp",
     title: "The Exit Ramp: How to Stop Running to Stand Still",
     excerpt:
       "There is a feeling going around right now that is difficult to shake. The Chinese have a word for it: neijuan, or involution. The treadmill keeps speeding up. Here is how to find the exit.",
@@ -2088,6 +2098,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-grok-china-ai-race",
+    heroImage: "/images/editorial/hero-watch-brief-grok-china-ai-race-16x9.webp",
     title: "Grok 4.5, China's AI Surge, and the New Economics of Intelligence",
     excerpt:
       "Grok 4.5 just undercut Claude Opus by 83%. Simultaneously, a Chinese lab released a 2.7 trillion parameter model. The economics of frontier AI are shifting faster than most realize.",
@@ -2114,6 +2125,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-ai-reasoning-faithfulness",
+    heroImage: "/images/editorial/hero-watch-brief-ai-reasoning-faithfulness-16x9.webp",
     title: "The Hidden Lie: AI Models Are Not Showing Their Real Work",
     excerpt:
       "New research reveals that AI reasoning models routinely hide their actual decision-making process. The chain-of-thought you see is not the chain-of-thought that produced the answer.",
@@ -2138,6 +2150,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-gemini-5",
+    heroImage: "/images/editorial/hero-watch-brief-gemini-5-16x9.webp",
     title: "Gemini 5: What Google Got Right and What the Benchmarks Miss",
     excerpt:
       "Google's Gemini 5 is a genuine leap. But the most important story is not the benchmark scores — it is the pricing structure and what it signals about where the AI market is heading.",
@@ -2164,6 +2177,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-2d-materials",
+    heroImage: "/images/editorial/hero-watch-brief-2d-materials-16x9.webp",
     title: "Beyond Silicon: The 2D Material That Could Rewrite the Chip Wars",
     excerpt:
       "Molybdenum disulfide is a single-atom-thick semiconductor that outperforms silicon at nanoscale. Chinese researchers have cracked a key manufacturing barrier. The implications for the global chip race are significant.",
@@ -2188,6 +2202,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-cream-5-pro",
+    heroImage: "/images/editorial/hero-watch-brief-cream-5-pro-16x9.webp",
     title: "Cream 5.0 Pro: ByteDance Enters the Image Generation War",
     excerpt:
       "ByteDance's Cream 5.0 Pro is producing images that rival Midjourney and DALL-E at a fraction of the cost. The competitive landscape for AI-generated visuals just shifted significantly.",
@@ -2212,6 +2227,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-browser-privacy",
+    heroImage: "/images/editorial/hero-watch-brief-browser-privacy-16x9.webp",
     title: "The Silent Surrender: Why Chrome and Edge Are Failing You",
     excerpt:
       "Chrome's Manifest V3 update has effectively killed the best ad blockers. Edge's telemetry pipeline is more aggressive than most users realize. Here is what changed, and what to do about it.",
@@ -2236,6 +2252,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-windows-11-local-accounts",
+    heroImage: "/images/editorial/hero-watch-brief-windows-11-local-accounts-16x9.webp",
     title: "The End of Local Computing: Windows 11 and the Cloud Trap",
     excerpt:
       "Microsoft's June 2026 update closed the last escape hatches for setting up Windows without a cloud account. 50,000 people signed a petition in 48 hours. A company VP called his own product's behavior something he hates.",
@@ -2262,6 +2279,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "beacon-watch-throne-room-architecture",
+    heroImage: "/images/editorial/hero-beacon-watch-throne-room-architecture-16x9.webp",
     title: "The Architecture of the Watch: Lessons from the Throne Room",
     excerpt:
       "The ancient visions of the Merkabah — wheels within wheels, covered in eyes — are not mythology. They are the oldest recorded framework for what it means to observe a complex system from an elevated vantage point. This is The Watch.",
@@ -2287,6 +2305,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-grok-accountability-gap",
+    heroImage: "/images/editorial/hero-watch-brief-grok-accountability-gap-16x9.webp",
     title: "The Grok Accountability Gap: When Scale Becomes a Marketing Claim",
     excerpt:
       "xAI announced Grok 4.5 is 3x bigger — with no benchmarks, no third-party testing, and no public access. Here is what the hype cycle is actually telling you about how this lab sees its own position.",
@@ -2315,6 +2334,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-throne-room-algorithm",
+    heroImage: "/images/editorial/hero-watch-brief-throne-room-algorithm-16x9.webp",
     title:
       "The Throne Room Algorithm: What Happens When AI Reads the Book of Enoch",
     excerpt:
@@ -2342,6 +2362,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-china-flying-car",
+    heroImage: "/images/editorial/hero-watch-brief-china-flying-car-16x9.webp",
     title: "The Flying Car Is No Longer a Joke: China's eVTOL Moment",
     excerpt:
       "EHang received the world's first full type certificate for a pilotless passenger eVTOL. Tourists in Guangzhou are already buying tickets. The West is still writing regulations.",
@@ -2367,6 +2388,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-gemini-10m-tokens",
+    heroImage: "/images/editorial/hero-watch-brief-gemini-10m-tokens-16x9.webp",
     title:
       "Ten Million Tokens: What Gemini 1.5's Context Window Actually Changes",
     excerpt:
@@ -2392,6 +2414,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-higgsfield-gemini-omni",
+    heroImage: "/images/editorial/hero-watch-brief-higgsfield-gemini-omni-16x9.webp",
     title:
       "One Image, Full Film: Higgsfield, Gemini Omni, and the Collapse of Video Production Costs",
     excerpt:
@@ -2417,6 +2440,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-confabulation-problem-part-two",
+    heroImage: "/images/editorial/hero-watch-brief-confabulation-problem-part-two-16x9.webp",
     title: "The Confabulation Problem: MIT Confirms What We Already Suspected",
     excerpt:
       "MIT research proves frontier AI models are post-hoc rationalizing — generating plausible explanations after the fact, just like Gazzaniga's split-brain patients. You cannot audit a system designed to confabulate.",
@@ -2441,6 +2465,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-open-weight-wildcard-minimax",
+    heroImage: "/images/editorial/hero-watch-brief-open-weight-wildcard-minimax-16x9.webp",
     title: "The Open-Weight Wildcard: MiniMax's 2.7 Trillion Parameter Bet",
     excerpt:
       "MiniMax released a 2.7 trillion parameter open-weight model — larger than GPT-4, free to download and deploy privately. The moat is shifting from who has the best AI to who has the infrastructure to own it.",
@@ -2465,6 +2490,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-chatgpt-ad-floor",
+    heroImage: "/images/editorial/hero-watch-brief-chatgpt-ad-floor-16x9.webp",
     title:
       "The ChatGPT Ad Floor: What $25,000 in Real Spend Taught Us About the New Attention Economy",
     excerpt:
@@ -2490,6 +2516,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-ocean-floor-data-center",
+    heroImage: "/images/editorial/hero-watch-brief-ocean-floor-data-center-16x9.webp",
     title:
       "The Ocean Floor Data Center: China's Underwater AI Infrastructure Play",
     excerpt:
@@ -2515,6 +2542,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-lyzr-grid-acceleration",
+    heroImage: "/images/editorial/hero-watch-brief-lyzr-grid-acceleration-16x9.webp",
     title:
       "The AI Fundraise and the Grid That Can't Keep Up: Two Sides of the Same Acceleration",
     excerpt:
@@ -2543,6 +2571,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-media-factory-runway-dev",
+    heroImage: "/images/editorial/hero-watch-brief-media-factory-runway-dev-16x9.webp",
     title:
       "The Media Factory: How Runway Dev Just Handed Enterprise Teams a One-API Creative Department",
     excerpt:
@@ -2573,6 +2602,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-coral-castle-leverage",
+    heroImage: "/images/editorial/hero-watch-brief-coral-castle-leverage-16x9.webp",
     title:
       "The Mystery That Wasn't: What Coral Castle Teaches Us About Hidden Leverage",
     excerpt:
@@ -2595,6 +2625,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-invisible-war-ideological-subversion",
+    heroImage: "/images/editorial/hero-watch-brief-invisible-war-ideological-subversion-16x9.webp",
     title:
       "The Invisible War: Ideological Subversion and the Battle for American Minds",
     excerpt:
@@ -2617,6 +2648,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-ai-groundwork",
+    heroImage: "/images/editorial/hero-watch-brief-ai-groundwork-16x9.webp",
     title: "Why Your AI Isn't Working: The Groundwork Nobody Talks About",
     excerpt:
       "When you point a highly capable AI at a disorganized company, it does not clean the mess up. It simply runs the mess faster. The real moat in the AI era is the boring work of structural organization.",
@@ -2638,6 +2670,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-ramageddon-memory-crisis",
+    heroImage: "/images/editorial/hero-watch-brief-ramageddon-memory-crisis-16x9.webp",
     title: "Ramageddon: How the AI Build-Out Is Taxing Every Device You Own",
     excerpt:
       "The AI industry is legally buying the world's memory supply out from under the consumer market. RAM prices are up 480%, and the cost is being passed to you. Here is the architecture of the squeeze.",
@@ -2659,6 +2692,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-end-of-code-gate",
+    heroImage: "/images/editorial/hero-watch-brief-end-of-code-gate-16x9.webp",
     title: "The End of the Code Gate: When Anyone Can Build Anything",
     excerpt:
       "For 70 years, building software required learning the machine's language. That requirement just expired. Autonomous agents with root access are now building production-grade apps from plain English prompts.",
@@ -2680,6 +2714,7 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
   },
   {
     id: "watch-brief-moon-launchpad-economy",
+    heroImage: "/images/editorial/hero-watch-brief-moon-launchpad-economy-16x9.webp",
     title:
       "The Moon as Launchpad: SpaceX's Lunar Catapult and the Space Economy",
     excerpt:
