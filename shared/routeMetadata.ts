@@ -51,7 +51,7 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/digital-grandpa/library": {
     title: "The Porch Light Library",
     description:
-      "A private-development preview of the Digital Grandpa library of books and companion works for reflection, purpose, and a meaningful next chapter.",
+      "The Porch Light Library by Digital Grandpa: seven books for reflection, purpose, and a meaningful next chapter. All seven are available now as digital editions, and the Volume 1–4 paperbacks are available on Amazon.",
   },
   "/field-notes": {
     title: "Digital Ramp-Up Field Notes",

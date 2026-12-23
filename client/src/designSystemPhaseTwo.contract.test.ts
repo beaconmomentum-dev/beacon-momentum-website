@@ -48,7 +48,8 @@ describe("Phase 2 one-design-system contract", () => {
       expect(content).not.toContain("/assessment");
     }
     expect(digitalGrandpa).toContain("legacy and wisdom project");
-    expect(library).toContain("not a storefront or a pre-order page");
+    expect(library).toContain("All seven Porch Light Library books are available now");
+    expect(library).not.toContain("editorial development");
     expect(footer).toContain("Digital Grandpa — Legacy, wisdom, and compassionate direction");
     expect(footer).toContain("https://digitalgrandpa.org");
   });
