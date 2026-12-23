@@ -391,6 +391,30 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "A source-led Beacon Signal brief separating the Microsoft Exchange Online incident from the FAA ground stop and extracting a resilience lesson without claiming a shared cause.",
     type: "article",
   },
+  "/signal/what-still-holds-year-end": {
+    title: "What Still Holds: A Year of Signals for People Starting Over",
+    description:
+      "As a year comes to a close, many of us look back and ask a quiet question: where do I go from here?",
+    type: "article",
+  },
+  "/signal/starting-over-without-losing-yourself": {
+    title: "Starting Over Without Losing Yourself",
+    description:
+      "If a job has ended, a business has closed, or a long season of your life has come to a finish, you may find yourself asking a question that is hard to say out loud: who am I now?",
+    type: "article",
+  },
+  "/signal/a-small-honest-start": {
+    title: "A Small, Honest Start",
+    description:
+      "If you are thinking about beginning something of your own, you may have seen videos that promise a business can be launched in a weekend, or that a new tool is all it takes.",
+    type: "article",
+  },
+  "/signal/staying-in-charge-reading-set": {
+    title: "Staying in Charge: A Reading Set for Using AI Without Handing Over the Decisions",
+    description:
+      "This reading set gathers five earlier Signal briefs about staying in charge of the decisions that matter.",
+    type: "article",
+  },
   "/signal/start-with-what-you-already-know": {
     title: "Start With What You Already Know",
     description:

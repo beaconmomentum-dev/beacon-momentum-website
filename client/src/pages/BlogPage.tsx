@@ -28,6 +28,10 @@ import { SYSTEM_SHOULD_LEAVE_YOU_STRONGER_SUMMARIES } from "@/data/systemShouldL
 import { SIGNAL_DRAFTS_2026_11_26_SUMMARIES } from "@/data/signalDrafts20261126";
 import { SIGNAL_BRIEF_2026_12_20_SUMMARIES } from "@/data/signalBrief20261220";
 import { SIGNAL_BRIEF_2026_12_21_SUMMARIES } from "@/data/signalBrief20261221";
+import { SIGNAL_YEAR_END_2026_12_22_SUMMARIES } from "@/data/signalYearEnd20261222";
+import { SIGNAL_STARTING_OVER_2026_12_22_SUMMARIES } from "@/data/signalStartingOver20261222";
+import { SIGNAL_SMALL_START_2026_12_22_SUMMARIES } from "@/data/signalSmallStart20261222";
+import { SIGNAL_STAYING_IN_CHARGE_2026_12_22_SUMMARIES } from "@/data/signalStayingInCharge20261222";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { applySignalArchiveDates } from "@/data/signalArchiveSchedule";
 import { watchRateAt } from "@shared/watchRate";
@@ -57,6 +61,10 @@ interface Article {
 }
 
 const ARTICLES = applySignalArchiveDates([
+  ...SIGNAL_YEAR_END_2026_12_22_SUMMARIES,
+  ...SIGNAL_STARTING_OVER_2026_12_22_SUMMARIES,
+  ...SIGNAL_SMALL_START_2026_12_22_SUMMARIES,
+  ...SIGNAL_STAYING_IN_CHARGE_2026_12_22_SUMMARIES,
   ...SIGNAL_BRIEF_2026_12_21_SUMMARIES,
   ...SIGNAL_BRIEF_2026_12_20_SUMMARIES,
   ...SIGNAL_DRAFTS_2026_11_26_SUMMARIES,
