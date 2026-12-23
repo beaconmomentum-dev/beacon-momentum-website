@@ -148,7 +148,7 @@ This is what we're here for: to support the communities that need it to reach th
 
 I cannot promise what 2027 will be. I can say why I intend for Beacon to still be here, and to keep growing in support of the people we serve.
 
-Unnecessary expenses have been cleaned out, and Beacon now runs a lean home lab — a lean lab that lets one person do work that once took a small team. In 2026, that work includes 127 published editorial pieces (117 Signal letters, 9 Field Notes, and 1 Labs page) as of December 6; 26 inbox video reviews from December 5–6 alone (4 on December 5 and 22 in the December 6 batch); seven books in the current Porch Light Library set — Storm, Turn the Page, It’s the Little Things, Decisive Action, Digital Focus, Circle of Influence, and Volume 7, The Work You Still Carry; and three songs prepared for the founding-year music, *The Light Kept Traveling* — Where the Light Finds You, The Light Kept Traveling, and Porch Light — which come out on Spotify and Apple Music on December 23.
+Unnecessary expenses have been cleaned out, and Beacon now runs a lean home lab — a lean lab that lets one person do work that once took a small team. In 2026, that work includes 127 published editorial pieces (117 Signal letters, 9 Field Notes, and 1 Labs page) as of December 6; 26 inbox video reviews from December 5–6 alone (4 on December 5 and 22 in the December 6 batch); seven books in the current Porch Light Library set — Storm, Turn the Page, It’s the Little Things, Decisive Action, Digital Focus, Circle of Influence, and Volume 7, The Work You Still Carry; and three songs prepared for the founding-year music, *The Light Kept Traveling* — Where the Light Finds You, The Light Kept Traveling, and Porch Light — with a release date of December 23, 2026.
 
 We work from a home lab we can explain, at a cost we can see. That is a low, honest place to stand when the names on the models change. Portability is not a slogan here. It is the habit of keeping our files, our methods, and our judgment in a form we can move. Cost is the scoreboard, in the lab and in the letters: if a tool is clever and quietly expensive, it is not a bargain, and we will say so.
 
@@ -156,7 +156,7 @@ The work is service. It grew out of years of walking with people in transition, 
 
 The Porch Light Library is written for the hours when someone is starting over. The Watch is a year of steady practice beside others who are doing the same. Both grew out of Durham.
 
-The music belongs to that same porch: songs for people who are between one life and the next. The founding-year songs come out on Spotify and Apple Music on December 23. I intend to keep writing and releasing that work in the year ahead.
+The music belongs to that same porch: songs for people who are between one life and the next. The founding-year songs have a release date of December 23, 2026. I intend to keep writing and releasing that work in the year ahead.
 
 You are not powerless. You may be tired, and you may be starting late. Neither one is the same thing.
 
@@ -191,7 +191,7 @@ The Signal Check Working Session is $297. All of that work is in writing; there 
 
 The Readiness Map is a free printable, and it does not require joining a list or a program. [Readiness Map](https://beaconmomentum.com/readiness-map)
 
-The Porch Light Library founding-year digital package is $99 for seven books, digital only, through December 31, 2026, at 11:59 PM Eastern. Volume 7 is The Work You Still Carry. The songs come out on Spotify and Apple Music on December 23. Print is separate, when print is offered: $27.95 per volume for volumes 2–6, $33.95 for Storm Navigator's Guide, $165 for the Volumes 1–6 print set, and $189 for the seven-book print set. [Porch Light founding-year package](https://digitalgrandpa.org/founding-year)
+The Porch Light Library founding-year digital package is $99 for seven books, digital only, through December 31, 2026, at 11:59 PM Eastern. Volume 7 is The Work You Still Carry. The songs have a release date of December 23, 2026. Print is separate, when print is offered: $27.95 per volume for volumes 2–6, $33.95 for Storm Navigator's Guide, $165 for the Volumes 1–6 print set, and $189 for the seven-book print set. [Porch Light founding-year package](https://digitalgrandpa.org/founding-year)
 
 The 90-Day Operator Engagement is $15,000 per 90 days, or $6,000 a month, on founding terms for a January start. It is by inquiry only. [Beacon Labs](https://beaconlabs.ai/)
 
