@@ -1,0 +1,285 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.098
+There is an old form of fraud called check kiting.
+
+2
+00:00:03.098 --> 00:00:04.276
+It works like this.
+
+3
+00:00:04.276 --> 00:00:11.217
+You write a check from an account with insufficient funds and deposit it in another account at a different bank.
+
+4
+00:00:11.217 --> 00:00:18.777
+Before the first bank discovers the check is worthless, you write another check from the second account back to the first.
+
+5
+00:00:18.777 --> 00:00:20.388
+You keep the paper moving.
+
+6
+00:00:20.388 --> 00:00:24.540
+As long as the checks are in transit, both accounts appear solvent.
+
+7
+00:00:24.540 --> 00:00:32.162
+The moment the music stops, the moment one bank clears a check before the next one arrives, the entire structure collapses.
+
+8
+00:00:32.162 --> 00:00:33.030
+It is illegal.
+
+9
+00:00:33.030 --> 00:00:34.703
+People go to prison for it.
+
+10
+00:00:34.703 --> 00:00:41.954
+And it bears an uncomfortable resemblance to the way three trillion dollars in AI investment is currently structured.
+
+11
+00:00:41.954 --> 00:00:50.072
+On August nineteenth, twenty twenty-six, Forbes published two separate analyses reaching the same conclusion from different angles.
+
+12
+00:00:50.072 --> 00:00:57.260
+Six hundred billion dollars in on-balance-sheet infrastructure commitments by Alphabet, Amazon, Meta, and Microsoft.
+
+13
+00:00:57.260 --> 00:01:03.333
+Plus two point four trillion in off-balance-sheet purchase commitments and not-yet-started leases.
+
+14
+00:01:03.333 --> 00:01:07.052
+The revenue to support those commitments does not exist yet.
+
+15
+00:01:07.052 --> 00:01:14.736
+Anthropic, one of the three frontier AI labs, reported an annualized revenue run rate of sixty-five billion dollars in July.
+
+16
+00:01:14.736 --> 00:01:21.800
+That sounds enormous until you compare it to the trillions being spent to build the infrastructure that serves it.
+
+17
+00:01:21.800 --> 00:01:26.882
+Alphabet reported its first quarter of negative free cash flow since going public.
+
+18
+00:01:26.882 --> 00:01:29.361
+Not its first quarter of slowing growth.
+
+19
+00:01:29.361 --> 00:01:32.955
+Its first quarter of spending more cash than it generated.
+
+20
+00:01:32.955 --> 00:01:33.699
+Ever.
+
+21
+00:01:33.699 --> 00:01:36.239
+And then there is the circular structure.
+
+22
+00:01:36.239 --> 00:01:41.817
+Company A invests in Company B, which uses that investment to buy products from Company A.
+
+23
+00:01:41.817 --> 00:01:45.969
+Nvidia and OpenAI sit at the center of a web of these arrangements.
+
+24
+00:01:45.969 --> 00:01:48.386
+Bloomberg traced the pattern last year.
+
+25
+00:01:48.386 --> 00:01:50.245
+Forbes confirmed it this week.
+
+26
+00:01:50.245 --> 00:01:54.706
+The money is not flowing in a line from investor to company to customer.
+
+27
+00:01:54.706 --> 00:01:56.318
+It is flowing in a circle.
+
+28
+00:01:56.318 --> 00:01:57.557
+This is not illegal.
+
+29
+00:01:57.557 --> 00:01:59.106
+The investments are real.
+
+30
+00:01:59.106 --> 00:02:00.470
+The products are real.
+
+31
+00:02:00.470 --> 00:02:04.498
+The companies involved are among the most sophisticated on earth.
+
+32
+00:02:04.498 --> 00:02:10.075
+But the structure carries the same fundamental risk as check kiting: it depends on timing.
+
+33
+00:02:10.075 --> 00:02:12.740
+It depends on the music continuing to play.
+
+34
+00:02:12.740 --> 00:02:18.937
+And it depends on nobody asking, too loudly, whether the revenue will ever catch up to the spending.
+
+35
+00:02:18.937 --> 00:02:22.407
+Now, what does this mean if you are building a business?
+
+36
+00:02:22.407 --> 00:02:24.700
+The lesson is not that AI is a fraud.
+
+37
+00:02:24.700 --> 00:02:25.444
+It is not.
+
+38
+00:02:25.444 --> 00:02:26.869
+The technology is real.
+
+39
+00:02:26.869 --> 00:02:29.224
+The productivity gains are documented.
+
+40
+00:02:29.224 --> 00:02:33.128
+The adoption curve is steeper than anything since the internet.
+
+41
+00:02:33.128 --> 00:02:42.857
+A new academic paper published this month confirms that generative AI increased productivity for most workers regardless of education level or contract type.
+
+42
+00:02:42.857 --> 00:02:52.215
+The IMF projects AI will affect forty percent of global jobs, but new data shows AI-related hiring is outpacing displacement, not the other way around.
+
+43
+00:02:52.215 --> 00:02:53.516
+The technology works.
+
+44
+00:02:53.516 --> 00:02:57.978
+The question is whether the financial structure supporting it will hold.
+
+45
+00:02:57.978 --> 00:03:07.211
+And that question matters to you, the person building a business on top of these platforms, more than it matters to the investors writing the checks.
+
+46
+00:03:07.211 --> 00:03:07.955
+Here is why.
+
+47
+00:03:07.955 --> 00:03:13.346
+When the dot-com bubble burst in two thousand, the fiber-optic infrastructure survived.
+
+48
+00:03:13.346 --> 00:03:15.577
+The companies that built it did not.
+
+49
+00:03:15.577 --> 00:03:17.003
+WorldCom went bankrupt.
+
+50
+00:03:17.003 --> 00:03:18.862
+Global Crossing went bankrupt.
+
+51
+00:03:18.862 --> 00:03:20.845
+The cables stayed in the ground.
+
+52
+00:03:20.845 --> 00:03:22.456
+The internet kept working.
+
+53
+00:03:22.456 --> 00:03:29.087
+But every business that had built its operations exclusively on those companies' platforms had to scramble.
+
+54
+00:03:29.087 --> 00:03:31.070
+The same pattern is forming now.
+
+55
+00:03:31.070 --> 00:03:33.239
+The AI infrastructure will survive.
+
+56
+00:03:33.239 --> 00:03:42.038
+The question is which companies will be standing when the music stops, and whether your business is wired to one of the ones that will not be.
+
+57
+00:03:42.038 --> 00:03:48.050
+Beacon has been saying this since the Follow the Dollar Watch Brief: the tool was never the moat.
+
+58
+00:03:48.050 --> 00:03:51.086
+The system you build around the tool is the moat.
+
+59
+00:03:51.086 --> 00:03:54.123
+The sovereign infrastructure you own is the moat.
+
+60
+00:03:54.123 --> 00:03:59.576
+The ability to produce what you need without depending on a single provider is the moat.
+
+61
+00:03:59.576 --> 00:04:10.173
+When Google is burning cash faster than it generates it, when the largest company in the world cannot sustain its own spending rate, the lesson for every builder is clear.
+
+62
+00:04:10.173 --> 00:04:13.085
+Do not wire your business to a single platform.
+
+63
+00:04:13.085 --> 00:04:18.167
+Do not assume the provider you depend on today will be the same provider tomorrow.
+
+64
+00:04:18.167 --> 00:04:21.823
+Do not confuse access to a tool with ownership of a system.
+
+65
+00:04:21.823 --> 00:04:27.277
+The companies that survive the next correction will be the ones that built real systems.
+
+66
+00:04:27.277 --> 00:04:29.136
+Diversified, sovereign, owned.
+
+67
+00:04:29.136 --> 00:04:34.465
+Not the ones that rented someone else's infrastructure and called it a business model.
+
+68
+00:04:34.465 --> 00:04:36.138
+The music is still playing.
+
+69
+00:04:36.138 --> 00:04:37.997
+But the checks are in transit.
+
+70
+00:04:37.997 --> 00:04:39.733
+And the math does not close.
+
+71
+00:04:39.733 --> 00:04:40.848
+Build accordingly.

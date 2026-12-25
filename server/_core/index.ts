@@ -21,6 +21,7 @@ import { registerBriefingDownloadRoutes } from "../briefingDownloads";
 import { startBriefingContactRetry } from "../briefingContacts";
 import { registerRetiredAwardRedirects } from "./retiredAwardRedirects";
 import { applyCaptureCors } from "../routers/capture";
+import { getLegacyRule } from "@shared/legacyRedirects";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise((resolve) => {
@@ -122,7 +123,23 @@ async function startServer() {
   });
 
   app.get("/blog/:slug", (req, res) => {
+    if (req.params.slug === "blog.html") {
+      res.redirect(301, `/signal${legacySearch(req)}`);
+      return;
+    }
     res.redirect(308, `/signal/${req.params.slug}${legacySearch(req)}`);
+  });
+
+  app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    const rule = getLegacyRule(req.path);
+    if (!rule) return next();
+    if (rule.status === 301 || rule.status === 308) {
+      res.redirect(rule.status, `${rule.location}${legacySearch(req)}`);
+      return;
+    }
+    res.status(rule.status);
+    next();
   });
 
   // Dec 2, 2026: Watch Brief Premium ($27/month) retired. Archive, do not delete,

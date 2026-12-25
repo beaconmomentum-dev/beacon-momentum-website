@@ -67,7 +67,30 @@ function getRoutesFromSitemap() {
       } catch {}
     }
   }
-  for (const extra of ["/digital-grandpa", "/contact", "/privacy", "/terms", "/disclaimer"]) {
+  for (const extra of [
+    "/digital-grandpa",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/disclaimer",
+    "/refund",
+    "/cookies",
+    "/foundation/founders-note",
+    "/foundation/support",
+    "/the-watch/controlled-ai-workflow-kit",
+    "/the-watch/controlled-workflow-pilots",
+    "/company",
+    "/start",
+    "/field-guides",
+    "/assessment",
+    "/practical-ai-skills",
+    "/manifesto",
+    "/pillar/life",
+    "/pillar/work",
+    "/pillar/venture",
+    "/pillar/systems",
+    "/pillar/labs",
+  ]) {
     routes.add(extra);
   }
   return [...routes];
@@ -268,7 +291,12 @@ async function main() {
     browserCdp.close();
     proc.kill("SIGTERM");
     server.close();
-    fs.rmSync(userDataDir, { recursive: true, force: true });
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    try {
+      fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 });
+    } catch (cleanupError) {
+      console.warn("[prerender] Could not remove Chrome profile dir:", cleanupError);
+    }
   }
   const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1);
   const noH1 = results.filter((r) => !r.h1);

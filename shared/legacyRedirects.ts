@@ -1,0 +1,68 @@
+/**
+ * Retired public paths. Express applies this before static files and the SPA.
+ * Real App.tsx routes stay 200 even when they previously lacked metadata.
+ */
+export type LegacyRule =
+  | { status: 301 | 308; location: string }
+  | { status: 404 | 410 };
+
+const PRECISE: Record<string, LegacyRule> = {
+  "/index.html": { status: 301, location: "/" },
+  "/privacy-policy": { status: 301, location: "/privacy" },
+  "/privacy-policy.html": { status: 301, location: "/privacy" },
+  "/terms-of-service": { status: 301, location: "/terms" },
+  "/terms-of-service.html": { status: 301, location: "/terms" },
+  "/contact.html": { status: 301, location: "/contact" },
+  "/pricing.html": { status: 301, location: "/pricing" },
+  "/founding-keeper": { status: 301, location: "/the-watch" },
+  "/pathways": { status: 301, location: "/how-beacon-works" },
+  "/beacon-academy": { status: 301, location: "/how-beacon-works" },
+  "/beacon-academy.html": { status: 301, location: "/how-beacon-works" },
+  "/beacon-launch": { status: 301, location: "/the-watch" },
+  "/beacon-launch.html": { status: 301, location: "/the-watch" },
+  "/bobs-story": { status: 301, location: "/about" },
+  "/book": { status: 301, location: "/digital-grandpa" },
+  "/digital-grandpa.html": { status: 301, location: "/digital-grandpa" },
+  "/our-compass": { status: 301, location: "/about" },
+  "/our-compass.html": { status: 301, location: "/about" },
+  "/company-information.html": { status: 301, location: "/company" },
+  "/press": { status: 301, location: "/about" },
+  "/press.html": { status: 301, location: "/about" },
+  "/services": { status: 301, location: "/how-beacon-works" },
+  "/landing": { status: 301, location: "/" },
+  "/scholarship": { status: 301, location: "/foundation" },
+  "/partner": { status: 301, location: "/about" },
+  "/blog/blog.html": { status: 301, location: "/signal" },
+  "/beacon-trading": { status: 301, location: "https://beacontrading.ai/" },
+  "/readiness-map": { status: 301, location: "/ReadinessMap" },
+  "/login": { status: 404 },
+  "/studio": { status: 404 },
+  "/mentor-matching": { status: 404 },
+  "/apply-for-mentorship": { status: 404 },
+  "/mobile-outreach": { status: 404 },
+  "/signal-check": { status: 404 },
+  "/assess.html": { status: 404 },
+  "/labs.html": { status: 404 },
+  "/beacon-rise.html": { status: 404 },
+  "/founding-member.html": { status: 404 },
+  "/financial-sovereignty/modern-wealth-navigation": { status: 404 },
+  "/financial-sovereignty/digital-asset-landscape.html": { status: 404 },
+};
+
+export function normalizePublicPath(pathname: string): string {
+  const path = pathname.split("?")[0].split("#")[0] || "/";
+  if (path.length > 1 && path.endsWith("/")) return path.slice(0, -1);
+  return path.startsWith("/") ? path : `/${path}`;
+}
+
+export function getLegacyRule(pathname: string): LegacyRule | null {
+  const normalized = normalizePublicPath(pathname);
+  if (PRECISE[normalized]) return PRECISE[normalized];
+  if (normalized === "/guides" || normalized.startsWith("/guides/")) {
+    return { status: 301, location: "/field-guides" };
+  }
+  if (normalized.startsWith("/pathways/")) {
+    return { status: 301, location: "/how-beacon-works" };
+  }
+  return null;
+}

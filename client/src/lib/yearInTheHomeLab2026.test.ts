@@ -166,7 +166,10 @@ describe("2026 home-lab letter", () => {
       "A Year in Beacon's Home Lab, 2026 — Beacon Momentum",
     );
     expect(getRouteMetadata("/this-path-does-not-exist-xyzzy-2026").title).toBe(
-      "We Keep the Light. You Steer.",
+      "Page not found",
+    );
+    expect(getRouteMetadata("/this-path-does-not-exist-xyzzy-2026").robots).toBe(
+      "noindex, nofollow",
     );
 
     expect(page).toContain("/brand/beacon-mark.svg");

@@ -3,6 +3,7 @@ import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
 import { watchRateAt } from "@shared/watchRate";
+import PlainAnswerFaq from "@/components/PlainAnswerFaq";
 
 /** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
 const WATCH_RATE = watchRateAt();
@@ -173,6 +174,19 @@ export default function TheWatchPage() {
                   navigate work, technology, and change. It begins with a clear commitment: do useful work, keep your
                   judgment visible, and build an operating rhythm that can carry forward.
                 </p>
+                <div style={{ marginTop: "1.75rem", maxWidth: "670px" }}>
+                  <PlainAnswerFaq
+                    answer={`The Watch is Beacon Momentum's annual AI skills membership. ${WATCH_RATE.rateLine} It is for adults who want practical classes, field guides, and a yearly practice that keeps human judgment visible. Enrollment is annual. Cancellation stops a future renewal; Watch payments are not refundable after a successful charge except where the published refund policy or law requires otherwise. Bob Burr runs Beacon Momentum LLC from his home AI lab in Cheshire, Massachusetts.`}
+                    faqs={[
+                      { question: "What is it?", answer: "An annual AI skills membership with classes, field guides, Pathfinder questions, the Dock, the Keeper's Log, and Harbor Hour." },
+                      { question: "What does it cost?", answer: WATCH_RATE.rateLine },
+                      { question: "Who is it for?", answer: "Adults in transition who want a practical AI skills membership, not a free trial or a multi-tier subscription." },
+                      { question: "When does it renew?", answer: "It is an annual membership. Founding Year members who stay continuously active and paid keep the $497 renewal rate." },
+                      { question: "What is the refund?", answer: "See the refund and cancellation policy. Cancellation stops a future renewal and does not shorten the paid annual term." },
+                      { question: "Who runs it?", answer: "Bob Burr of Beacon Momentum LLC." },
+                    ]}
+                  />
+                </div>
                 <div className="watch-actions" style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "2.4rem" }}>
                   <Link
                     href="/the-watch/checkout"

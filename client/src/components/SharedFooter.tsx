@@ -7,8 +7,9 @@
  */
 import { Link } from "wouter";
 import NoAiSlopNotice from "@/components/NoAiSlopNotice";
+import { BEACON_BUSINESS_LINE } from "@shared/businessIdentity";
 
-const COMPANY_LINE = "Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts.";
+const COMPANY_LINE = BEACON_BUSINESS_LINE;
 const COMPANY_NAME = "Beacon Momentum LLC";
 
 export default function SharedFooter() {
@@ -53,6 +54,12 @@ export default function SharedFooter() {
       label: "Digital Grandpa — Legacy, wisdom, and compassionate direction",
       sublabel: "A separate legacy property for hopeful, human-scale stories and resources.",
       href: "https://digitalgrandpa.org",
+      external: true,
+    },
+    {
+      label: "Trusted Internet Marketing — partner program",
+      sublabel: "Home-Lab Pack referral program for creators who teach first.",
+      href: "https://trustedinternetmarketing.com/partners",
       external: true,
     },
   ];
@@ -185,10 +192,9 @@ export default function SharedFooter() {
           </Link>
         </div>
 
-        <div style={{ borderBottom: "1px solid rgba(250,248,244,0.08)", color: "rgba(250,248,244,0.52)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "0.12em", lineHeight: 1.7, paddingBottom: "1rem", textTransform: "uppercase" }}>
+        <div style={{ borderBottom: "1px solid rgba(250,248,244,0.08)", color: "rgba(250,248,244,0.52)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.78rem", fontWeight: 500, letterSpacing: "0.01em", lineHeight: 1.7, paddingBottom: "1rem" }}>
           <a href="https://beaconmomentum.com/" style={{ color: "#FAF8F4", textDecoration: "underline", textUnderlineOffset: "0.2rem" }}>{COMPANY_NAME}</a>
           <span>{COMPANY_LINE.slice(COMPANY_NAME.length)}</span>
-          <span> · Founded by Bob Burr</span>
         </div>
 
         {/* Four-column grid */}
