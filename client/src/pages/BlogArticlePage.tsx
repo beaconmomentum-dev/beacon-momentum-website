@@ -12,6 +12,7 @@ import SharedFooter from "@/components/SharedFooter";
 import { trackBeaconEvent } from "@/lib/beaconAnalytics";
 import { getArticleAudioSource } from "@/lib/blogMediaPolicy";
 import { getEditorialPathway } from "@/lib/editorialPathways";
+import SignalRelatedOffer from "@/components/SignalRelatedOffer";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { getRouteMetadata } from "@shared/routeMetadata";
 import { AUGUST_ARTICLE_CONTENT } from "@/data/augustEditorial";
@@ -3564,6 +3565,8 @@ export default function BlogArticlePage() {
           className="beacon-article-body"
           dangerouslySetInnerHTML={{ __html: article.body }}
         />
+
+        <SignalRelatedOffer articleId={article.id} />
 
         {/* ── Contextual Beacon pathway ── */}
         <div

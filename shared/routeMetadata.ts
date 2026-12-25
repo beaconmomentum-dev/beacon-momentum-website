@@ -1,5 +1,8 @@
 import { BRIEFING_DOWNLOADS } from "./briefingDownloads";
 import { watchRateAt } from "./watchRate";
+import { getFieldNote, getSignalArticle } from "./seoCatalog";
+import { isNotFoundDocumentRoute } from "./publicRoutes";
+import { pageStructuredDataScripts } from "./pageStructuredData";
 
 export const BEACON_SITE_URL = "https://beaconmomentum.com";
 export const BEACON_SITE_NAME = "Beacon Momentum";
@@ -127,9 +130,9 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "See how Beacon works in four plain steps: name the work, try one small improvement, check the result, and keep what helps. Start free.",
   },
   "/home-lab-webinar": {
-    title: "Build a one-person business from a home lab",
+    title: "Free Home-Lab Business Webinar, Jan 14, 2027",
     description:
-      "A free Beacon Momentum webinar on Thursday, January 14, 2027, at 7:00 PM ET. Replay open through January 28.",
+      "Free home lab business webinar on Thursday, January 14, 2027, at 7:00 PM ET. A one-person business with local AI, from Beacon Momentum. Replay open through January 28.",
   },
   "/home-lab-webinar/thanks": {
     title: "You're in",
@@ -145,8 +148,9 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description: "A free one-page first week for the Beacon Momentum home-lab webinar. No sign-up.",
   },
   "/home-lab-pack": {
-    title: "Home-Lab Pack",
-    description: "Lab Starter at $1,197 or Lab and Plan at $1,597. Charged once by Beacon Momentum LLC. 14-day refund.",
+    title: "Home-Lab Pack: One-Person Business Starter ($1,197 / $1,597)",
+    description:
+      "Home lab business starter package: Lab Starter at $1,197 or Lab and Plan at $1,597. One-person business plan options, charged once. 14-day refund.",
   },
   "/home-lab-pack/confirmation": {
     title: "Home-Lab Pack payment",
@@ -483,9 +487,9 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "Beacon Momentum's public website, membership, payment, and use terms.",
   },
   "/the-watch": {
-    title: "The Watch",
+    title: "The Watch: Annual AI Skills Membership",
     description:
-      "The Watch is Beacon Momentum's annual membership for practical systems, public intelligence, and durable operating capability.",
+      "The Watch is Beacon Momentum's annual AI skills membership for adults in transition: practical AI classes, field guides, and a yearly practice. Founding-year rate $497 through December 31, 2026.",
   },
   "/the-watch/checkout": {
     title: "The Watch Secure Enrollment",
@@ -517,6 +521,105 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     type: "article",
     image: `${BEACON_SITE_URL}/images/year-in-the-home-lab-2026/01-desk-at-dusk.jpg`,
   },
+  "/contact": {
+    title: "Contact Beacon Momentum",
+    description:
+      "Write to Bob Burr at Beacon Momentum. Questions about the free webinar, The Watch, public resources, or organization work are read in writing.",
+  },
+  "/company": {
+    title: "Company Information",
+    description:
+      "Beacon Momentum LLC company information, affiliated sites, and how to reach the practice.",
+  },
+  "/start": {
+    title: "The Signal Starter Pack",
+    description:
+      "Request the free Signal Starter Pack from Beacon Momentum: a practical starting packet for clearer work with AI.",
+  },
+  "/field-guides": {
+    title: "Practical AI Field Guides",
+    description:
+      "Beacon Momentum field guides for practical AI work: clear methods, human review, and a next step you can inspect.",
+  },
+  "/assessment": {
+    title: "Beacon Pathfinder Assessment",
+    description:
+      "A career transition self assessment from Beacon Momentum. Find a clearer path and a practical next step.",
+  },
+  "/practical-ai-skills": {
+    title: "Practical AI Skills",
+    description:
+      "Practical AI skills for adults: learn to check AI output, keep human judgment visible, and choose a useful next step.",
+  },
+  "/manifesto": {
+    title: "Manifesto",
+    description: "Beacon Momentum's public manifesto: against the noise, for useful work and visible judgment.",
+  },
+  "/manifesto/questions": {
+    title: "Manifesto Questions",
+    description: "Questions and answers on the Beacon Momentum manifesto.",
+  },
+  "/the-watch/controlled-ai-workflow-kit": {
+    title: "Controlled AI Workflow Kit",
+    description:
+      "A Watch resource for defining a controlled AI workflow: owner, evidence, authority, stop condition, and recovery path.",
+  },
+  "/the-watch/controlled-workflow-pilots": {
+    title: "Controlled AI Workflow Pilots",
+    description:
+      "A Watch resource for piloting a controlled AI workflow and inspecting the work before you automate it.",
+  },
+  "/pillar/life": {
+    title: "Beacon Life",
+    description: "Beacon Life is for people rebuilding capacity, confidence, and direction between chapters.",
+  },
+  "/pillar/work": {
+    title: "Beacon Work",
+    description: "Beacon Work helps people adapt skills and professional value for an AI-shaped workplace.",
+  },
+  "/pillar/venture": {
+    title: "Beacon Venture",
+    description: "Beacon Venture is for people building resilient income through careful, practical solopreneur work.",
+  },
+  "/pillar/systems": {
+    title: "Beacon Systems",
+    description: "Beacon Systems is the operating path for turning a promising tool into dependable, reviewable work.",
+  },
+  "/pillar/labs": {
+    title: "Beacon Labs",
+    description: "Beacon Labs is the organization path: Signal Check, working sessions, and scoped systems work.",
+  },
+  "/path/life": {
+    title: "Beacon Life Path",
+    description: "A shared Pathfinder result for Beacon Life.",
+  },
+  "/path/work": {
+    title: "Beacon Work Path",
+    description: "A shared Pathfinder result for Beacon Work.",
+  },
+  "/path/venture": {
+    title: "Beacon Venture Path",
+    description: "A shared Pathfinder result for Beacon Venture.",
+  },
+  "/path/systems": {
+    title: "Beacon Systems Path",
+    description: "A shared Pathfinder result for Beacon Systems.",
+  },
+  "/path/labs": {
+    title: "Beacon Labs Path",
+    description: "A shared Pathfinder result for Beacon Labs.",
+  },
+  "/404": {
+    title: "Page not found",
+    description: "This Beacon Momentum address is not a public page.",
+    robots: "noindex, nofollow",
+  },
+};
+
+const NOT_FOUND_METADATA: RouteMetadata = {
+  title: "Page not found",
+  description: "This Beacon Momentum address is not a public page.",
+  robots: "noindex, nofollow",
 };
 
 function normalizePath(pathname: string): string {
@@ -527,20 +630,32 @@ function normalizePath(pathname: string): string {
 
 function fallbackMetadata(path: string): RouteMetadata {
   if (path.startsWith("/signal/")) {
-    return {
-      title: "The Signal",
-      description:
-        "A Beacon Momentum field intelligence article on practical AI, human capability, work, and durable operating systems.",
-      type: "article",
-    };
+    const article = getSignalArticle(path.slice("/signal/".length));
+    if (article) {
+      return {
+        title: article.title,
+        description: article.description,
+        type: "article",
+        image: article.image
+          ? article.image.startsWith("http")
+            ? article.image
+            : `${BEACON_SITE_URL}${article.image}`
+          : DEFAULT_SOCIAL_IMAGE,
+      };
+    }
+    return NOT_FOUND_METADATA;
   }
   if (path.startsWith("/field-notes/")) {
-    return {
-      title: "Digital Ramp-Up Field Note",
-      description:
-        "A practical Beacon Momentum field note on durable capability and accountable AI assistance.",
-      type: "article",
-    };
+    const note = getFieldNote(path.slice("/field-notes/".length));
+    if (note) {
+      return {
+        title: note.title,
+        description: note.description,
+        type: "article",
+        image: note.image ? `${BEACON_SITE_URL}${note.image}` : DEFAULT_SOCIAL_IMAGE,
+      };
+    }
+    return NOT_FOUND_METADATA;
   }
   if (path.startsWith("/_ops/")) {
     return {
@@ -549,11 +664,15 @@ function fallbackMetadata(path: string): RouteMetadata {
       robots: "noindex, nofollow",
     };
   }
+  if (isNotFoundDocumentRoute(path)) return NOT_FOUND_METADATA;
   return DEFAULT_METADATA;
 }
 
 export function getRouteMetadata(pathname: string): RouteMetadata {
   const path = normalizePath(pathname);
+  if (isNotFoundDocumentRoute(path) && !path.startsWith("/_ops/")) {
+    return { ...NOT_FOUND_METADATA };
+  }
   return {
     ...DEFAULT_METADATA,
     ...(ROUTE_METADATA[path] ?? fallbackMetadata(path)),
@@ -635,6 +754,7 @@ export function renderRouteMetadata(
     metadata.robots ||
     "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
   const type = metadata.type || "website";
+  const notFound = metadata.robots === "noindex, nofollow" && metadata.title === "Page not found";
 
   let html = template;
   html = replaceTag(
@@ -697,10 +817,18 @@ export function renderRouteMetadata(
     /<meta name="twitter:image" content="[^"]*"\s*\/>/i,
     `<meta name="twitter:image" content="${image}" />`,
   );
-  html = replaceTag(
-    html,
-    /<link rel="canonical" href="[^"]*"\s*\/>/i,
-    `<link rel="canonical" href="${canonical}" />`,
-  );
+  if (notFound) {
+    html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/>/i, "");
+  } else {
+    html = replaceTag(
+      html,
+      /<link rel="canonical" href="[^"]*"\s*\/>/i,
+      `<link rel="canonical" href="${canonical}" />`,
+    );
+  }
+  const extraSchema = pageStructuredDataScripts(path, now);
+  if (extraSchema) {
+    html = html.replace("</head>", `    ${extraSchema}\n  </head>`);
+  }
   return applyWatchOfferStructuredData(html, now);
 }

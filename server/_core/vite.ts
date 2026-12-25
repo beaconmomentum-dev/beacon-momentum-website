@@ -5,6 +5,8 @@ import { nanoid } from "nanoid";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { renderRouteMetadata } from "@shared/routeMetadata";
+import { isNotFoundDocumentRoute } from "@shared/publicRoutes";
+import { crawlerFallbackHtml } from "@shared/pageStructuredData";
 import viteConfig from "../../vite.config";
 
 const prerenderCache = new Map<string, string | null>();
@@ -67,7 +69,11 @@ export async function setupVite(app: Express, server: Server) {
       let template = await fs.promises.readFile(clientTemplate, "utf-8");
       template = template.replace(`src="/src/main.tsx"`, `src="/src/main.tsx?v=${nanoid()}"`);
       const page = await vite.transformIndexHtml(url, template);
-      res.status(200).set({ "Content-Type": "text/html" }).end(renderRouteMetadata(page, req.path));
+      const notFound = isNotFoundDocumentRoute(req.path);
+      res
+        .status(notFound ? 404 : 200)
+        .set({ "Content-Type": "text/html" })
+        .end(renderRouteMetadata(page, req.path));
     } catch (error) {
       vite.ssrFixStacktrace(error as Error);
       next(error);
@@ -97,12 +103,21 @@ export function serveStatic(app: Express) {
 
     try {
       const template = fs.readFileSync(indexPath, "utf-8");
+      const notFound = isNotFoundDocumentRoute(req.path) || res.statusCode === 404;
       let html = renderRouteMetadata(template, req.path);
-      const prerenderedRoot = loadPrerenderedRoot(distPath, req.path);
-      if (prerenderedRoot) {
-        html = html.replace('<div id="root"></div>', () => '<div id="root">' + prerenderedRoot + '</div>');
+      if (!notFound) {
+        const prerenderedRoot = loadPrerenderedRoot(distPath, req.path);
+        const fallbackRoot = prerenderedRoot || crawlerFallbackHtml(req.path);
+        if (fallbackRoot) {
+          html = html.replace('<div id="root"></div>', () => '<div id="root">' + fallbackRoot + '</div>');
+        }
+      } else {
+        html = html.replace(
+          '<div id="root"></div>',
+          '<div id="root"><main id="main-content"><h1>Page not found</h1><p>This Beacon Momentum address is not a public page.</p><p><a href="/">Return to Beacon Momentum</a></p></main></div>',
+        );
       }
-      res.status(200).type("html").send(html);
+      res.status(notFound ? 404 : 200).type("html").send(html);
     } catch (error) {
       console.error("Could not render route metadata:", error);
       res.status(500).send("Internal Server Error");

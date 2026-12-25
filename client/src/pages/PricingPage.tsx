@@ -7,6 +7,7 @@ import SharedNav from "@/components/SharedNav";
 import FrontDoorLadder from "@/components/FrontDoorLadder";
 import HomeEmailCapture from "@/components/HomeEmailCapture";
 import { watchRateAt } from "@shared/watchRate";
+import PlainAnswerFaq from "@/components/PlainAnswerFaq";
 
 /** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
 const WATCH_RATE = watchRateAt();
@@ -75,6 +76,18 @@ export default function PricingPage() {
           </div>
         </section>
 
+        <div className="container" style={{ padding: "2.5rem 1.25rem 0" }}>
+          <PlainAnswerFaq
+            tone="light"
+            answer={`Start here is Beacon Momentum's pricing page. Begin with the free January 14, 2027 home-lab webinar or the weekly Beacon Brief. The Full Signal Check is $49. The Watch is ${WATCH_RATE.price} for the year at the current rate. The Home-Lab Pack is $1,197 or $1,597. The Working Session is $297. Bob Burr runs Beacon Momentum LLC from his home AI lab in Cheshire, Massachusetts.`}
+            faqs={[
+              { question: "What is this page?", answer: "A plain map of the free start, the $49 Full Signal Check, The Watch, the Home-Lab Pack, and the Working Session." },
+              { question: "What does it cost?", answer: `The webinar and Beacon Brief are free. Full Signal Check is $49. The Watch is ${WATCH_RATE.priceLabel}. Home-Lab Pack is $1,197 or $1,597. Working Session is $297.` },
+              { question: "Who is it for?", answer: "People choosing the smallest useful next step with Beacon Momentum or Beacon Labs." },
+              { question: "Who runs it?", answer: "Bob Burr of Beacon Momentum LLC." },
+            ]}
+          />
+        </div>
         <FrontDoorLadder />
         <HomeEmailCapture />
         <section style={{ background: C.deep, color: C.parchment, padding: "clamp(4.5rem, 9vw, 7.5rem) 0" }}>

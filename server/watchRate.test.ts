@@ -37,14 +37,16 @@ describe("The Watch rate switch (date only, no member cap)", () => {
 
   it("keeps the served membership offer at $497 until the switch, then $997", () => {
     const html = readFileSync(path.resolve(import.meta.dirname, "../client/index.html"), "utf8");
-    const before = renderRouteMetadata(html, "/", Date.parse("2026-12-31T23:30:00-05:00"));
-    const after = renderRouteMetadata(html, "/", Date.parse("2027-01-01T00:00:00-05:00"));
-    expect(before).toContain('"price": "497"');
-    expect(before).toContain('"priceValidUntil": "2026-12-31"');
-    expect(after).toContain('"price": "997"');
-    expect(after).not.toContain('"price": "497"');
+    const before = renderRouteMetadata(html, "/the-watch", Date.parse("2026-12-31T23:30:00-05:00"));
+    const after = renderRouteMetadata(html, "/the-watch", Date.parse("2027-01-01T00:00:00-05:00"));
+    const homeAfter = renderRouteMetadata(html, "/", Date.parse("2027-01-01T00:00:00-05:00"));
+    expect(before).toContain('"price":"497"');
+    expect(before).toContain('"priceValidUntil":"2026-12-31"');
+    expect(after).toContain('"price":"997"');
+    expect(after).not.toContain('"priceValidUntil":"2026-12-31"');
     expect(after).not.toContain('"priceValidUntil": "2026-12-31"');
-    expect(after).toContain("$497 a year at the founding-year rate through December 31, 2026, and $997 a year from January 1, 2027");
+    expect(homeAfter).not.toContain('"@type": "Product"');
+    expect(homeAfter).not.toContain('"@type":"Product"');
   });
 
   it("keeps the renewal promise and never mentions a member count", () => {

@@ -37,10 +37,11 @@ describe("Watch truth pass", () => {
 
   it("states the company line in the shared footer", () => {
     const footer = source("client/src/components/SharedFooter.tsx");
-    expect(footer).toContain(
-      "Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts.",
-    );
+    expect(footer).toContain("BEACON_BUSINESS_LINE");
     expect(footer).toContain("COMPANY_LINE.slice(COMPANY_NAME.length)");
+    expect(source("shared/businessIdentity.ts")).toContain(
+      "Beacon Momentum LLC is a Wyoming company run by Bob Burr from his home AI lab in Cheshire, Massachusetts. Its sites are Beacon Momentum, Beacon Labs, Beacon Trading, Beacon Community, Trusted Internet Marketing, Digital Grandpa (Bob Burr's pen name) and Hollow Threads.",
+    );
     expect(footer).toContain('href="https://beaconmomentum.com/"');
     expect(footer).toContain("Beacon Trading — trading education and practice");
     expect(footer).toContain("Education & practice boundary");

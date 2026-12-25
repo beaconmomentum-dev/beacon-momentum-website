@@ -131,7 +131,7 @@ export default function Home() {
             <div>
               <SignalLine label="WHO YOU WILL BE WORKING WITH" />
               <h2>I'm Bob Burr. I run Beacon myself.</h2>
-              <p>I'm a U.S. Navy veteran, medically retired, and I run Beacon from a private AI lab in my home in Cheshire, Massachusetts. Member and client work stays on my own equipment, with local AI models. Nothing gets pasted into public AI services.</p>
+              <p>I'm a U.S. Navy veteran, and I run Beacon from a private AI lab in my home in Cheshire, Massachusetts. Member and client work stays on my own equipment, with local AI models. Nothing gets pasted into public AI services.</p>
               <p>I work in writing, on your schedule. No sales calls, no hype, no promised results. The method is simple: name the work, try one small useful step, check the result, and keep what helps.</p>
               <Link className="home-text-link home-founder-link" href="/about">More about me <ArrowRight size={15} /></Link>
             </div>

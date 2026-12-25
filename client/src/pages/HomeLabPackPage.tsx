@@ -8,6 +8,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { trpc } from "@/lib/trpc";
 import { capturePartnerRefFromLocation, getPartnerRef } from "@/lib/partnerRef";
 import HomeLabLayout, { LAB } from "@/components/HomeLabLayout";
+import PlainAnswerFaq from "@/components/PlainAnswerFaq";
 
 const appearance: StripeElementsOptions["appearance"] = {
   theme: "night",
@@ -86,8 +87,8 @@ function PaymentForm({ email, packageName }: { email: string; packageName: strin
 
 export default function HomeLabPackPage() {
   usePageMeta({
-    title: "Home-Lab Pack",
-    description: "Lab Starter at $1,197 or Lab and Plan at $1,597. Charged once by Beacon Momentum LLC. 14-day refund.",
+    title: "Home-Lab Pack: One-Person Business Starter ($1,197 / $1,597)",
+    description: "Home lab business starter package: Lab Starter at $1,197 or Lab and Plan at $1,597. One-person business plan options, charged once. 14-day refund.",
     url: "/home-lab-pack",
   });
 
@@ -135,9 +136,23 @@ export default function HomeLabPackPage() {
     <HomeLabLayout>
       <section className="container" data-testid="home-lab-pack" data-orders-open={ordersOpen ? "true" : "false"} style={{ padding: "clamp(2.5rem, 6vw, 4.5rem) 1.25rem 3rem", maxWidth: "1100px" }}>
         <p style={{ margin: 0, color: LAB.amber, letterSpacing: "0.12em", textTransform: "uppercase", fontSize: "0.75rem", fontWeight: 700 }}>Beacon Momentum · charged once</p>
-        <h1 style={{ fontSize: "clamp(2rem, 4.5vw, 3.3rem)", lineHeight: 1.1 }}>Home-Lab Pack</h1>
+        <h1 style={{ fontSize: "clamp(2rem, 4.5vw, 3.3rem)", lineHeight: 1.1 }}>Home-Lab Pack: One-Person Business Starter ($1,197 / $1,597)</h1>
         <p style={{ color: LAB.mist, maxWidth: "42rem", lineHeight: 1.65 }}>
           Two packages. The Watch is described with its own terms below. Nothing is added unless you choose a pack, and nothing is pre-checked.
+        </p>
+        <PlainAnswerFaq
+          answer="The Home-Lab Pack is Beacon Momentum's one-person business starter. Lab Starter is $1,197. Lab and Plan is $1,597. It is for people who want a year of The Watch plus the home-lab starter materials after the January 14 webinar. Orders open January 14, 2027 at 7:00 PM ET and close January 28, 2027 at 11:59 PM ET. The pack has a 14-day full refund. Bob Burr runs Beacon Momentum LLC from his home AI lab in Cheshire, Massachusetts."
+          faqs={[
+            { question: "What is it?", answer: "Two one-time packages: Lab Starter, or Lab and Plan with a written 30/60/90 plan reviewed by Bob." },
+            { question: "What does it cost?", answer: "Lab Starter is $1,197. Lab and Plan is $1,597. Charged once." },
+            { question: "Who is it for?", answer: "People building a one-person business from a home lab who want the starter materials in one purchase." },
+            { question: "When can I order?", answer: "From January 14, 2027 at 7:00 PM ET through January 28, 2027 at 11:59 PM ET." },
+            { question: "What is the refund?", answer: "14-day full refund on the pack. A pack refund also ends the Watch access that came with it." },
+            { question: "Who runs it?", answer: "Bob Burr of Beacon Momentum LLC." },
+          ]}
+        />
+        <p style={{ color: LAB.mist, lineHeight: 1.65 }}>
+          Creators can review the <a href="https://trustedinternetmarketing.com/partners" target="_blank" rel="noopener noreferrer" style={{ color: LAB.amber }}>Trusted Internet Marketing partner program</a>.
         </p>
 
         <div className="home-lab-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(280px, 0.9fr)", gap: "1.5rem", alignItems: "start" }}>
