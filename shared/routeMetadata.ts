@@ -489,7 +489,7 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/the-watch": {
     title: "The Watch: Annual AI Skills Membership",
     description:
-      "The Watch is Beacon Momentum's annual AI skills membership for adults in transition: practical AI classes, field guides, and a yearly practice. Founding-year rate $497 through December 31, 2026.",
+      "The Watch is Beacon Momentum's annual AI skills membership for adults in transition: practical AI classes, field guides, and a yearly practice. New enrollment is $997 per year.",
   },
   "/the-watch/checkout": {
     title: "The Watch Secure Enrollment",

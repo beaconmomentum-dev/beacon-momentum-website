@@ -46,7 +46,7 @@ describe("SEO and AI-discovery fixes", () => {
     expect(getRouteMetadata("/the-watch").title).toBe("The Watch: Annual AI Skills Membership");
     expect(getRouteMetadata("/home-lab-pack").title).toContain("$1,197 / $1,597");
     expect(getRouteMetadata("/home-lab-webinar").title).toBe("Free Home-Lab Business Webinar, Jan 14, 2027");
-    expect(source("client/public/llms.txt")).toContain("$497");
+    expect(source("client/public/llms.txt")).toContain("$997");
     expect(source("client/public/llms.txt")).toContain(BEACON_BUSINESS_LINE);
     expect(source("client/src/pages/Home.tsx")).not.toContain("medically retired");
     expect(source("client/src/pages/AboutPage.tsx")).not.toContain("medically retired");

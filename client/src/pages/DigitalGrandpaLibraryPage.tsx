@@ -100,7 +100,7 @@ export default function DigitalGrandpaLibraryPage() {
         <section style={{ background: "#EFE1CE", borderBottom: "1px solid rgba(42,33,24,0.14)", padding: "clamp(2.5rem, 5vw, 4rem) 0" }}>
           <div className="container dgl-status-grid">
             <div style={{ alignItems: "center", display: "flex", gap: "0.8rem" }}><BookOpen aria-hidden="true" color="#B77B42" size={22} /><FieldLabel>Available now</FieldLabel></div>
-            <p>All seven Porch Light Library books are available now as digital editions at Digital Grandpa. The paperbacks for Volumes 1, 2, 3, and 4 are available now on Amazon. Paperbacks for Volumes 5 and 6 are still pending, and Volume 7 has no print edition yet. Through December 31, 2026 (11:59 PM Eastern), all seven books are also available digitally in the $99 founding-year package.</p>
+            <p>All seven Porch Light Library books are available now as digital editions at Digital Grandpa. The paperbacks for Volumes 1, 2, 3, and 4 are available now on Amazon. Paperbacks for Volumes 5 and 6 are still pending, and Volume 7 has no print edition yet. The $99 founding-year digital package ended December 31, 2026.</p>
           </div>
         </section>
 
@@ -141,7 +141,7 @@ export default function DigitalGrandpaLibraryPage() {
             <h2 style={{ fontSize: "clamp(2.45rem, 5.2vw, 5.35rem)", lineHeight: 1.02, margin: "1rem 0 0", maxWidth: "900px" }}>The porch light is on. The books are there for you.</h2>
             <p style={{ color: "rgba(42,33,24,0.76)", fontSize: "1.05rem", lineHeight: 1.75, margin: "1.35rem 0 0", maxWidth: "680px" }}>Digital Grandpa is a separate legacy property. Visit it directly to see all seven books, choose a format, and read under its own terms and privacy choices.</p>
             <a className="dgl-primary-action" href={`${DG_URL}/books`} rel="noopener noreferrer" target="_blank">See all seven books <ArrowUpRight size={16} /></a>
-            <a className="dgl-return-link" href={`${DG_URL}/founding-year`} rel="noopener noreferrer" target="_blank">The $99 founding-year package, all seven books digitally, through December 31, 2026</a>
+            <a className="dgl-return-link" href={`${DG_URL}/books`} rel="noopener noreferrer" target="_blank">See the seven digital editions at Digital Grandpa</a>
             <Link href="/digital-grandpa" className="dgl-return-link">Return to the Digital Grandpa introduction</Link>
           </div>
         </section>
