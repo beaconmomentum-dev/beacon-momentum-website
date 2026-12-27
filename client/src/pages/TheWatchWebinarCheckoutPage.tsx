@@ -111,7 +111,7 @@ function PaymentForm({
       <PaymentElement
         options={{
           layout: "tabs",
-          wallets: { applePay: "auto", googlePay: "auto" },
+          wallets: { applePay: "auto", googlePay: "auto", link: "never" },
         }}
       />
       {error && (

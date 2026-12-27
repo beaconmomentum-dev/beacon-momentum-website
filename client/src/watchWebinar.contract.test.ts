@@ -45,7 +45,9 @@ describe("Watch webinar routes and copy", () => {
     expect(checkout).toContain("total $1,997");
     expect(source("shared/watchWebinarOffer.ts")).toContain("$2,497");
     expect(checkout).toContain("PaymentElement");
+    expect(checkout).toContain('wallets: { applePay: "auto", googlePay: "auto", link: "never" }');
     expect(checkout).not.toContain("checkout.stripe.com");
+    expect(source("client/src/pages/TheWatchCheckoutPage.tsx")).not.toContain('link: "never"');
   });
 
   it("plays a configured packaged video URL and keeps the file out of the repo", () => {
