@@ -36,6 +36,17 @@ const BlogPage = lazy(() => import("@/pages/BlogPage"));
 const BlogArticlePage = lazy(() => import("@/pages/BlogArticlePage"));
 const TheWatchPage = lazy(() => import("@/pages/TheWatchPage"));
 const TheWatchCheckoutPage = lazy(() => import("@/pages/TheWatchCheckoutPage"));
+const TheWatchWebinarPage = lazy(() => import("@/pages/TheWatchWebinarPage"));
+const TheWatchWebinarCheckoutPage = lazy(() => import("@/pages/TheWatchWebinarCheckoutPage"));
+const TheWatchWebinarConfirmationPage = lazy(
+  () => import("@/pages/TheWatchWebinarConfirmationPage"),
+);
+const TheWatchWebinarTestCheckoutPage = lazy(
+  () => import("@/pages/TheWatchWebinarTestCheckoutPage"),
+);
+const TheWatchWebinarTestConfirmationPage = lazy(
+  () => import("@/pages/TheWatchWebinarTestConfirmationPage"),
+);
 const TheWatchConfirmationPage = lazy(
   () => import("@/pages/TheWatchConfirmationPage"),
 );
@@ -201,6 +212,17 @@ function Router() {
         component={ControlledWorkflowPilotsPage}
       />
       <Route path="/the-watch/checkout" component={TheWatchCheckoutPage} />
+      <Route path="/the-watch/webinar" component={TheWatchWebinarPage} />
+      <Route path="/the-watch/webinar-checkout" component={TheWatchWebinarCheckoutPage} />
+      <Route path="/the-watch/webinar-confirmation" component={TheWatchWebinarConfirmationPage} />
+      <Route
+        path="/_ops/the-watch/webinar-test-checkout"
+        component={TheWatchWebinarTestCheckoutPage}
+      />
+      <Route
+        path="/_ops/the-watch/webinar-test-confirmation"
+        component={TheWatchWebinarTestConfirmationPage}
+      />
       <Route
         path="/the-watch/confirmation"
         component={TheWatchConfirmationPage}

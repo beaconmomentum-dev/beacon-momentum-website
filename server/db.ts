@@ -110,6 +110,7 @@ export interface WatchEnrollmentInput {
   enrollmentStatus: WatchEnrollmentStatus;
   paidAt: Date | null;
   renewsAt: Date | null;
+  purchaseTier?: string | null;
 }
 
 /**
@@ -132,6 +133,7 @@ export async function upsertWatchEnrollment(enrollment: WatchEnrollmentInput): P
         enrollmentStatus: enrollment.enrollmentStatus,
         paidAt: enrollment.paidAt,
         renewsAt: enrollment.renewsAt,
+        ...(enrollment.purchaseTier ? { purchaseTier: enrollment.purchaseTier } : {}),
       },
     });
 }

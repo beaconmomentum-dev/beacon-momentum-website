@@ -497,6 +497,25 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "Complete secure annual enrollment for The Watch, Beacon Momentum's annual membership.",
     robots: "noindex, follow",
   },
+  // Unlinked from SharedNav until the approved webinar is published.
+  "/the-watch/webinar": {
+    title: "The Watch Webinar",
+    description:
+      "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year.",
+    robots: "noindex, follow",
+  },
+  "/the-watch/webinar-checkout": {
+    title: "The Watch Webinar Enrollment",
+    description:
+      "Complete annual Watch enrollment at $997 for the year, with optional DIY Home Lab builds.",
+    robots: "noindex, follow",
+  },
+  "/the-watch/webinar-confirmation": {
+    title: "The Watch Webinar Enrollment Confirmation",
+    description:
+      "Confirmation and next-step information for Watch webinar enrollment.",
+    robots: "noindex, follow",
+  },
   "/the-watch/confirmation": {
     title: "The Watch Enrollment Confirmation",
     description:
