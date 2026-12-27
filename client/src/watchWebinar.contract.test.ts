@@ -47,4 +47,14 @@ describe("Watch webinar routes and copy", () => {
     expect(checkout).toContain("PaymentElement");
     expect(checkout).not.toContain("checkout.stripe.com");
   });
+
+  it("plays a configured packaged video URL and keeps the file out of the repo", () => {
+    const webinar = source("client/src/pages/TheWatchWebinarPage.tsx");
+    expect(webinar).toContain("videoUrl");
+    expect(webinar).toContain("<video");
+    expect(source(".env.example")).toContain("WATCH_WEBINAR_VIDEO_URL");
+    expect(source("server/payment/watchWebhook.ts")).toContain("purchaseTier");
+    expect(source("server/payment/paymentNotificationOutbox.ts")).toContain("purchaseTier");
+    expect(source("drizzle/schema.ts")).toContain('purchaseTier: varchar("purchaseTier"');
+  });
 });

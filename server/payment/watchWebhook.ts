@@ -11,6 +11,7 @@ import Stripe from "stripe";
 import { ENV } from "../_core/env";
 import { type WatchBillingMode, updateWatchEnrollmentStatus, upsertWatchEnrollment } from "../db";
 import { enqueuePaymentNotification } from "./paymentNotificationOutbox";
+import { resolveWatchPurchaseTier } from "./watchPurchaseTier";
 
 const OFFERING_KEY = "the_watch_founding_year_2026";
 const FOUNDATION_SUPPORT_OFFERING_KEY = "foundation_year_voluntary_support_2026";
@@ -90,6 +91,8 @@ interface WatchWebhookConfig {
   priceId: string;
   standardPriceId: string;
   webhookSecret: string;
+  diyLabAddonPriceId?: string;
+  diyLabAgentsAddonPriceId?: string;
 }
 
 function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
@@ -131,6 +134,15 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
             throw new Error(`Watch subscription ${subscription.id} has no usable customer email.`);
           }
 
+          const invoiceLines =
+            invoice.lines?.data?.length
+              ? invoice.lines.data
+              : (await stripe.invoices.retrieve(invoice.id, { expand: ["lines.data.price"] })).lines?.data ?? [];
+          const purchaseTier = resolveWatchPurchaseTier(subscription, invoiceLines, {
+            diyLab: config.diyLabAddonPriceId,
+            diyLabAgents: config.diyLabAgentsAddonPriceId,
+          });
+
           await upsertWatchEnrollment({
             email: customer.email,
             firstName: customer.name?.trim().split(/\s+/)[0] ?? null,
@@ -140,6 +152,7 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
             enrollmentStatus: "active",
             paidAt: new Date(event.created * 1000),
             renewsAt: getRenewsAt(subscription),
+            purchaseTier,
           });
           await enqueuePaymentNotification({
             stripeEventId: event.id,
@@ -149,6 +162,7 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
             firstName: customer.name?.trim().split(/\s+/)[0] ?? null,
             stripeCustomerId: customer.id,
             stripeSubscriptionId: subscription.id,
+            purchaseTier,
             notificationStatus: "active",
           });
           logWatchBillingEvent(event, config.billingMode);
@@ -172,6 +186,10 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
             firstName: customer.name?.trim().split(/\s+/)[0] ?? null,
             stripeCustomerId: customer.id,
             stripeSubscriptionId: subscription.id,
+            purchaseTier: resolveWatchPurchaseTier(subscription, invoice.lines?.data ?? [], {
+              diyLab: config.diyLabAddonPriceId,
+              diyLabAgents: config.diyLabAgentsAddonPriceId,
+            }),
             notificationStatus: "past_due",
           });
           logWatchBillingEvent(event, config.billingMode);
@@ -193,6 +211,10 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
             firstName: customer.name?.trim().split(/\s+/)[0] ?? null,
             stripeCustomerId: customer.id,
             stripeSubscriptionId: subscription.id,
+            purchaseTier: resolveWatchPurchaseTier(subscription, [], {
+              diyLab: config.diyLabAddonPriceId,
+              diyLabAgents: config.diyLabAgentsAddonPriceId,
+            }),
             notificationStatus,
           });
           logWatchBillingEvent(event, config.billingMode);
@@ -232,6 +254,8 @@ export function registerWatchStripeWebhook(app: Express) {
     priceId: ENV.stripeWatchAnnualPriceId,
     standardPriceId: ENV.stripeWatchStandardPriceId,
     webhookSecret: ENV.stripeWatchWebhookSecret,
+    diyLabAddonPriceId: ENV.stripeWatchDiyLabAddonPriceId,
+    diyLabAgentsAddonPriceId: ENV.stripeWatchDiyLabAgentsAddonPriceId,
   });
 }
 
@@ -244,5 +268,7 @@ export function registerWatchStripeTestWebhook(app: Express) {
     priceId: ENV.stripeTestWatchAnnualPriceId,
     standardPriceId: ENV.stripeTestWatchStandardPriceId,
     webhookSecret: ENV.stripeTestWatchWebhookSecret,
+    diyLabAddonPriceId: ENV.stripeTestWatchDiyLabAddonPriceId,
+    diyLabAgentsAddonPriceId: ENV.stripeTestWatchDiyLabAgentsAddonPriceId,
   });
 }

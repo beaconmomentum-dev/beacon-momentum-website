@@ -13,6 +13,7 @@ export interface PaymentNotificationInput {
   firstName: string | null;
   stripeCustomerId: string | null;
   stripeSubscriptionId: string | null;
+  purchaseTier?: string | null;
   notificationStatus: PaymentNotificationStatus;
 }
 
@@ -42,6 +43,7 @@ export async function enqueuePaymentNotification(input: PaymentNotificationInput
     firstName: input.firstName,
     stripeCustomerId: input.stripeCustomerId,
     stripeSubscriptionId: input.stripeSubscriptionId,
+    purchaseTier: input.purchaseTier ?? null,
     notificationStatus: input.notificationStatus,
     payload,
     deliveryStatus: "pending",

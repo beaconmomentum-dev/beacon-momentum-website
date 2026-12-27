@@ -37,6 +37,11 @@ export const watchMembers = mysqlTable("watch_members", {
   firstName: varchar("firstName", { length: 128 }),
   /** Membership tier: sentinel | navigator | quartermaster */
   tier: varchar("tier", { length: 32 }),
+  /**
+   * Purchased Watch webinar offer: watch_only | watch_diy_lab | watch_diy_lab_agents.
+   * Separate from the earned membership rank in `tier`.
+   */
+  purchaseTier: varchar("purchaseTier", { length: 32 }),
   /** Assigned cohort track: transition | builder | systems | legacy */
   track: varchar("track", { length: 32 }),
   /**
@@ -83,6 +88,8 @@ export const watchPaymentNotifications = mysqlTable("watch_payment_notifications
   firstName: varchar("firstName", { length: 128 }),
   stripeCustomerId: varchar("stripeCustomerId", { length: 64 }),
   stripeSubscriptionId: varchar("stripeSubscriptionId", { length: 64 }),
+  /** Purchased webinar offer copied into the durable payment notice. */
+  purchaseTier: varchar("purchaseTier", { length: 32 }),
   notificationStatus: varchar("notificationStatus", { length: 32 }).notNull(),
   payload: json("payload").notNull(),
   deliveryStatus: varchar("deliveryStatus", { length: 32 }).notNull().default("pending"),

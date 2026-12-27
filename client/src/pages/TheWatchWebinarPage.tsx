@@ -65,12 +65,17 @@ export default function TheWatchWebinarPage() {
             <video
               controls
               playsInline
+              preload="metadata"
               poster={thumbnailUrl}
               style={{ width: "100%", background: "#000" }}
-              crossOrigin="anonymous"
+              {...(captionsUrl ? { crossOrigin: "anonymous" as const } : {})}
             >
-              <source src={videoUrl} />
+              <source src={videoUrl} type={videoUrl.toLowerCase().includes(".mp4") ? "video/mp4" : undefined} />
               {captionsUrl && <track kind="captions" srcLang="en" label="English" src={captionsUrl} default />}
+              Your browser does not support embedded video.{" "}
+              <a href={videoUrl} style={{ color: C.amber }}>
+                Open the webinar recording
+              </a>
             </video>
           ) : (
             <div>
