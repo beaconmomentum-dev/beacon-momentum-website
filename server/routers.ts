@@ -4,6 +4,7 @@ import { cohortRouter } from "./routers/cohort";
 import { foundationSupportRouter } from "./routers/foundationSupport";
 import { homeLabRouter } from "./homeLab/router";
 import { watchCheckoutRouter, watchTestCheckoutRouter } from "./routers/watchCheckout";
+import { watchWebinarCheckoutRouter, watchWebinarTestCheckoutRouter } from "./routers/watchWebinarCheckout";
 
 export const appRouter = router({
   /** Cohort lead dashboard — password-protected with Beacon-controlled credentials. */
@@ -18,6 +19,9 @@ export const appRouter = router({
   homeLab: homeLabRouter,
   /** Isolated Stripe test-mode namespace; not linked from the public enrollment flow. */
   watchTestCheckout: watchTestCheckoutRouter,
+  /** Watch webinar enrollment at $997/year, with optional non-stacking DIY add-ons. */
+  watchWebinarCheckout: watchWebinarCheckoutRouter,
+  watchWebinarTestCheckout: watchWebinarTestCheckoutRouter,
 });
 
 export type AppRouter = typeof appRouter;

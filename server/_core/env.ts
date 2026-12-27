@@ -19,6 +19,16 @@ export const ENV = {
   /** $997/yr standard price, sold from 2027-01-01 00:00 America/New_York. */
   stripeWatchStandardPriceId: process.env.STRIPE_WATCH_STANDARD_PRICE_ID ?? "",
   stripeWatchWebhookSecret: process.env.STRIPE_WATCH_WEBHOOK_SECRET ?? "",
+  /** $500 one-time DIY Home Lab add-on for the Watch webinar checkout. Empty until created in Stripe. */
+  stripeWatchDiyLabAddonPriceId: process.env.STRIPE_WATCH_DIY_LAB_ADDON_PRICE_ID ?? "",
+  /** $1,000 one-time DIY Home Lab + building agents securely add-on. Empty until created in Stripe. */
+  stripeWatchDiyLabAgentsAddonPriceId: process.env.STRIPE_WATCH_DIY_LAB_AGENTS_ADDON_PRICE_ID ?? "",
+  stripeTestWatchDiyLabAddonPriceId: process.env.STRIPE_TEST_WATCH_DIY_LAB_ADDON_PRICE_ID ?? "",
+  stripeTestWatchDiyLabAgentsAddonPriceId: process.env.STRIPE_TEST_WATCH_DIY_LAB_AGENTS_ADDON_PRICE_ID ?? "",
+  /** Optional https URL or same-origin path for the approved Watch webinar recording. */
+  watchWebinarVideoUrl: process.env.WATCH_WEBINAR_VIDEO_URL ?? "",
+  watchWebinarThumbnailUrl: process.env.WATCH_WEBINAR_THUMBNAIL_URL ?? "",
+  watchWebinarCaptionsUrl: process.env.WATCH_WEBINAR_CAPTIONS_URL ?? "",
   /** Server-only Stripe test-mode credentials used exclusively by the internal Watch lifecycle verification path. */
   stripeTestSecretKey: process.env.STRIPE_TEST_SECRET_KEY ?? "",
   stripeTestPublishableKey: process.env.STRIPE_TEST_PUBLISHABLE_KEY ?? "",
