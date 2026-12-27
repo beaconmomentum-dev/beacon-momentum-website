@@ -23,7 +23,7 @@ const C = {
   line: "rgba(212,169,77,0.28)",
 };
 
-const FALLBACK_THUMBNAIL = "/images/home/beacon-routeboard-watch.webp";
+const APPROVED_THUMBNAIL = "/images/the-watch-webinar/what-do-you-do-now-1280x720.jpg";
 
 export default function TheWatchWebinarPage() {
   usePageMeta({
@@ -38,7 +38,9 @@ export default function TheWatchWebinarPage() {
     refetchOnWindowFocus: false,
   });
   const videoUrl = config.data?.videoUrl;
-  const thumbnailUrl = config.data?.thumbnailUrl || FALLBACK_THUMBNAIL;
+  const thumbnailUrl = config.data?.thumbnailUrl || APPROVED_THUMBNAIL;
+  // Leave captions off unless a packaged-cut caption file is configured.
+  // Draft 5 captions match the unpackaged cut and would need a +5s shift.
   const captionsUrl = config.data?.captionsUrl;
 
   return (
@@ -57,7 +59,7 @@ export default function TheWatchWebinarPage() {
           The Watch webinar
         </h1>
         <p style={{ margin: "1rem 0 0", color: C.mist, fontSize: "1.08rem", lineHeight: 1.7 }}>
-          Watch the approved session, then join The Watch if the work is useful to you. Membership is $997 for the year.
+          Become a Watch member at $997 for the year.
         </p>
 
         <div style={{ background: "#041019", border: `1px solid ${C.line}`, padding: "1rem", marginTop: "1.75rem" }}>
@@ -81,12 +83,9 @@ export default function TheWatchWebinarPage() {
             <div>
               <img
                 src={thumbnailUrl}
-                alt="The Watch webinar thumbnail"
+                alt="What do you do now? Build a home lab and an operating business with AI"
                 style={{ width: "100%", display: "block", background: "#000" }}
               />
-              <p style={{ margin: "1rem 0 0", color: C.mist, lineHeight: 1.6 }}>
-                The approved recording will play here once its video URL is configured. This page does not include a placeholder video file.
-              </p>
             </div>
           )}
         </div>

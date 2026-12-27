@@ -52,6 +52,11 @@ describe("Watch webinar routes and copy", () => {
     const webinar = source("client/src/pages/TheWatchWebinarPage.tsx");
     expect(webinar).toContain("videoUrl");
     expect(webinar).toContain("<video");
+    expect(webinar).toContain("/images/the-watch-webinar/what-do-you-do-now-1280x720.jpg");
+    expect(webinar).not.toContain("beacon-routeboard-watch.webp");
+    expect(webinar).not.toContain("once its video URL is configured");
+    expect(webinar).toContain("Become a Watch member at $997 for the year.");
+    expect(webinar).not.toContain("if the work is useful to you");
     expect(source(".env.example")).toContain("WATCH_WEBINAR_VIDEO_URL");
     expect(source("server/payment/watchWebhook.ts")).toContain("purchaseTier");
     expect(source("server/payment/paymentNotificationOutbox.ts")).toContain("purchaseTier");
