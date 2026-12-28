@@ -109,7 +109,7 @@ export default function CookiePage() {
 
             <h2 style={h2Style}>3. What optional analytics measures</h2>
             <p style={pStyle}>
-              If you allow analytics, Beacon may measure the page path, page title, referring domain, broad browser/device information, language, country, permitted campaign parameters, and technical page-performance signals. For Signal articles, it may also measure a user-initiated narration start, bounded narration-progress thresholds, and reading-depth thresholds.
+              If you allow analytics, Beacon may measure the page path, page title, referring domain, broad browser/device information, language, country, permitted campaign parameters, and technical page-performance signals. For Signal articles, it may also measure a user-initiated narration start, bounded narration-progress thresholds, and reading-depth thresholds. For the Watch webinar, it may also measure a page load, a recording start, a recording completion, and an enrollment start.
             </p>
             <p style={pStyle}>
               Beacon does not send the contents of your messages, your contact details, payment information, free-form reading notes, or a cross-property profile through these article analytics events. We do not use these measurements to make automated decisions about you.

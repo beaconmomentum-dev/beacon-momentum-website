@@ -216,6 +216,18 @@ export default function TheWatchPage() {
                   >
                     See what membership holds ↓
                   </a>
+                  <Link
+                    href="/the-watch/webinar"
+                    style={{
+                      borderBottom: "1px solid rgba(245,243,236,0.42)",
+                      color: COLORS.parchment,
+                      fontSize: "0.86rem",
+                      padding: "1rem 0.25rem",
+                      textDecoration: "none",
+                    }}
+                  >
+                    Watch the webinar recording
+                  </Link>
                 </div>
               </div>
             </div>
