@@ -182,7 +182,7 @@ describe("Watch webinar commission recording", () => {
     expect((await affiliate.listCommissions())[0]?.status).toBe("void");
   });
 
-  it("records 15% of a first done-for-you purchase and skips it after a Watch sale", async () => {
+  it("pays 15% when done-for-you is the buyer's first purchase", async () => {
     const { partners, affiliate } = await seeded();
     await affiliate.saveReferral({
       email: "dfy@example.com",
@@ -198,9 +198,13 @@ describe("Watch webinar commission recording", () => {
       partners,
       paidAt: NOW,
     });
+    expect(first.action).toBe("commission_pending");
     expect(first.commissionCents).toBe(37_455);
+  });
 
-    await recordWatchWebinarPaidSale({
+  it("pays 15% on a later done-for-you payment after a credited Watch purchase", async () => {
+    const { partners, affiliate } = await seeded();
+    const watch = await recordWatchWebinarPaidSale({
       eventId: "evt_watch_then_dfy",
       eventType: "invoice.paid",
       paidAt: NOW,
@@ -217,6 +221,8 @@ describe("Watch webinar commission recording", () => {
       affiliate,
       partners,
     });
+    expect(watch.commissionCents).toBe(15_000);
+
     const later = await attachDoneForYouSale({
       email: "later@example.com",
       amountCents: 249_700,
@@ -226,8 +232,81 @@ describe("Watch webinar commission recording", () => {
       partners,
       paidAt: NOW,
     });
-    expect(later.action).toBe("purchase_recorded");
-    expect(later.commissionCents).toBeNull();
+    expect(later.action).toBe("commission_pending");
+    expect(later.commissionCents).toBe(37_455);
+    const commissions = await affiliate.listCommissions();
+    expect(commissions.map((row) => row.commissionCents).sort((a, b) => a - b)).toEqual([15_000, 37_455]);
+  });
+
+  it("does not pay 15% again on a second done-for-you payment", async () => {
+    const { partners, affiliate } = await seeded();
+    await affiliate.saveReferral({
+      email: "repeat-dfy@example.com",
+      partnerCode: "tim",
+      firstRefAt: NOW.toISOString(),
+      sourceUrl: null,
+    });
+    const first = await attachDoneForYouSale({
+      email: "repeat-dfy@example.com",
+      amountCents: 249_700,
+      paymentRef: "pi_dfy_one",
+      affiliate,
+      partners,
+      paidAt: NOW,
+    });
+    const second = await attachDoneForYouSale({
+      email: "repeat-dfy@example.com",
+      amountCents: 349_700,
+      paymentRef: "pi_dfy_two",
+      affiliate,
+      partners,
+      paidAt: NOW,
+    });
+    expect(first.commissionCents).toBe(37_455);
+    expect(second.action).toBe("purchase_recorded");
+    expect(second.commissionCents).toBeNull();
+    expect(await affiliate.listCommissions()).toHaveLength(1);
+  });
+
+  it("does not earn a commission on a Watch renewal", async () => {
+    const { partners, affiliate } = await seeded();
+    await recordWatchWebinarPaidSale({
+      eventId: "evt_watch_first",
+      eventType: "invoice.paid",
+      paidAt: NOW,
+      email: "renew@example.com",
+      amountCents: 99_700,
+      tier: "watch_only",
+      partnerCode: "tim",
+      firstTouchTs: NOW.toISOString(),
+      paymentIntentId: "pi_renew_first",
+      invoiceId: "in_renew_first",
+      subscriptionId: "sub_renew",
+      billingMode: "live",
+      billingReason: "subscription_create",
+      affiliate,
+      partners,
+    });
+    const renewal = await recordWatchWebinarPaidSale({
+      eventId: "evt_watch_renewal",
+      eventType: "invoice.paid",
+      paidAt: new Date(NOW.getTime() + 365 * 24 * 60 * 60 * 1000),
+      email: "renew@example.com",
+      amountCents: 99_700,
+      tier: "watch_only",
+      partnerCode: "tim",
+      firstTouchTs: NOW.toISOString(),
+      paymentIntentId: "pi_renew_cycle",
+      invoiceId: "in_renew_cycle",
+      subscriptionId: "sub_renew",
+      billingMode: "live",
+      billingReason: "subscription_cycle",
+      affiliate,
+      partners,
+    });
+    expect(renewal.action).toBe("renewal_ignored");
+    expect(renewal.commissionCents).toBeNull();
+    expect(await affiliate.listCommissions()).toHaveLength(1);
   });
 });
 

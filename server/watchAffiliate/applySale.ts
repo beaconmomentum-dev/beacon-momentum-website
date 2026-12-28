@@ -58,6 +58,12 @@ async function priorFirstPurchases(
   return watch.length + packs.length;
 }
 
+async function priorDoneForYouPurchases(email: string, affiliate: WatchAffiliateLedger): Promise<number> {
+  return (await affiliate.listPurchasesByEmail(email)).filter(
+    (row) => row.offer === "done_for_you" && (row.status === "active" || row.status === "revoked"),
+  ).length;
+}
+
 export async function recordWatchWebinarPaidSale(input: {
   eventId: string;
   eventType: string;
@@ -230,11 +236,13 @@ export async function attachDoneForYouSale(input: {
     return { action: "unattributed", email, offer: "done_for_you", commissionCents: null };
   }
 
-  const prior = await priorFirstPurchases(email, input.affiliate, input.partners);
+  // A prior Watch or Home-Lab purchase does not cancel the first done-for-you commission.
+  // Pay 15% only on this buyer's first done-for-you payment.
+  const priorDfy = await priorDoneForYouPurchases(email, input.affiliate);
   const accrue = shouldAccrueWatchAffiliateCommission({
     partner: attribution.partner,
     buyerEmail: email,
-    priorFirstPurchases: prior,
+    priorFirstPurchases: priorDfy,
   });
 
   const purchase: WatchAffiliatePurchase = {
