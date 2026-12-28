@@ -1,5 +1,10 @@
 # Beacon Operations Scripts
 
+## Watch webinar funnel counts
+
+Operators read Watch webinar page-load, video-start, completion, and enrollment-start counts in the private Umami dashboard. The steps are in `ops/watch-webinar-funnel.md`. Those counts are not published on a public page.
+
+
 ## Public-site monitor
 
 `beacon-public-site-monitor.sh` is a deterministic, independent public health check for `beaconmomentum.com`. It is intended to run every five minutes from an existing Beacon host separate from the public web host.

@@ -1,12 +1,17 @@
 /**
- * Public Watch webinar page. Unlinked from navigation until published.
- * The recording is loaded from a configured URL; the video file is not in the repo.
+ * Public Watch webinar page. The recording is loaded from a configured URL;
+ * the video file is not in the repo.
  */
+import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { trpc } from "@/lib/trpc";
+import {
+  trackWatchWebinarFunnelEvent,
+  WATCH_WEBINAR_FUNNEL_EVENTS,
+} from "@/lib/watchWebinarFunnel";
 import {
   WATCH_WEBINAR_ANNUAL_LINE,
   WATCH_WEBINAR_DFY_LINE,
@@ -30,7 +35,6 @@ export default function TheWatchWebinarPage() {
     title: "The Watch Webinar",
     description: "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year.",
     url: "/the-watch/webinar",
-    robots: "noindex, follow",
   });
 
   const config = trpc.watchWebinarCheckout.publicConfig.useQuery(undefined, {
@@ -42,6 +46,48 @@ export default function TheWatchWebinarPage() {
   // Leave captions off unless a packaged-cut caption file is configured.
   // Draft 5 captions match the unpackaged cut and would need a +5s shift.
   const captionsUrl = config.data?.captionsUrl;
+  const offerRef = useRef<HTMLElement | null>(null);
+  const pageLoadSent = useRef(false);
+  const videoStarted = useRef(false);
+  const videoCompleted = useRef(false);
+  const offerReached = useRef(false);
+
+  useEffect(() => {
+    if (pageLoadSent.current) return;
+    pageLoadSent.current = true;
+    trackWatchWebinarFunnelEvent(WATCH_WEBINAR_FUNNEL_EVENTS.pageLoad);
+  }, []);
+
+  useEffect(() => {
+    // Native video reports completion. Record offer reach only when the
+    // recording URL is missing and the player cannot report an ended event.
+    if (config.isLoading || videoUrl || offerReached.current) return;
+    const offer = offerRef.current;
+    if (!offer) return;
+
+    const markOfferReached = () => {
+      if (offerReached.current) return;
+      offerReached.current = true;
+      trackWatchWebinarFunnelEvent(WATCH_WEBINAR_FUNNEL_EVENTS.offerReach);
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      markOfferReached();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          markOfferReached();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(offer);
+    return () => observer.disconnect();
+  }, [config.isLoading, videoUrl]);
 
   return (
     <main id="main-content" style={{ minHeight: "100vh", background: C.deep, color: C.cream, fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
@@ -71,6 +117,16 @@ export default function TheWatchWebinarPage() {
               poster={thumbnailUrl}
               style={{ width: "100%", background: "#000" }}
               {...(captionsUrl ? { crossOrigin: "anonymous" as const } : {})}
+              onPlay={() => {
+                if (videoStarted.current) return;
+                videoStarted.current = true;
+                trackWatchWebinarFunnelEvent(WATCH_WEBINAR_FUNNEL_EVENTS.videoStart);
+              }}
+              onEnded={() => {
+                if (videoCompleted.current) return;
+                videoCompleted.current = true;
+                trackWatchWebinarFunnelEvent(WATCH_WEBINAR_FUNNEL_EVENTS.videoComplete);
+              }}
             >
               <source src={videoUrl} type={videoUrl.toLowerCase().includes(".mp4") ? "video/mp4" : undefined} />
               {captionsUrl && <track kind="captions" srcLang="en" label="English" src={captionsUrl} default />}
@@ -90,7 +146,7 @@ export default function TheWatchWebinarPage() {
           )}
         </div>
 
-        <section style={{ marginTop: "2rem", padding: "1.25rem", background: C.water, border: `1px solid ${C.line}` }}>
+        <section ref={offerRef} style={{ marginTop: "2rem", padding: "1.25rem", background: C.water, border: `1px solid ${C.line}` }}>
           <h2 style={{ margin: 0, fontSize: "1.25rem" }}>Join The Watch</h2>
           <p style={{ color: C.mist, lineHeight: 1.65 }}>
             Watch membership is $997 for the year. Optional DIY Home Lab is a total of $1,497. Optional DIY Home Lab and building agents securely is a total of $1,997. Choose one upgrade, or none. The two upgrades do not stack.
