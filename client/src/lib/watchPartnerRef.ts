@@ -1,6 +1,7 @@
 /**
  * First-partner attribution for the Watch webinar.
  * A later ?ref= does not replace the first approved code while it is inside 90 days.
+ * An unapproved code is not kept, so a later approved partner can still win.
  */
 import { normalizePartnerRef } from "@/lib/partnerRef";
 
@@ -34,21 +35,40 @@ export function getWatchPartnerRef(now = Date.now()): { code: string; firstTouch
   }
 }
 
+export function rememberWatchPartnerRef(code: string, now = Date.now()): void {
+  const normalized = normalizePartnerRef(code);
+  if (!normalized) return;
+  const existing = getWatchPartnerRef(now);
+  if (existing) return;
+  const s = storage();
+  if (!s) return;
+  try {
+    s.setItem(WATCH_PARTNER_REF_STORAGE_KEY, JSON.stringify({ code: normalized, firstTouchAt: now }));
+  } catch {
+    /* URL carry still works for this page view */
+  }
+}
+
+export function forgetWatchPartnerRef(): void {
+  const s = storage();
+  if (!s) return;
+  try {
+    s.removeItem(WATCH_PARTNER_REF_STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+export function readWatchPartnerRefFromLocation(
+  search = typeof window !== "undefined" ? window.location.search : "",
+): string | null {
+  return normalizePartnerRef(new URLSearchParams(search).get("ref"));
+}
+
+/** Returns the stored approved code, or the current URL code without locking an unapproved value. */
 export function captureWatchPartnerRefFromLocation(
   search = typeof window !== "undefined" ? window.location.search : "",
   now = Date.now(),
 ): string | null {
-  const existing = getWatchPartnerRef(now);
-  if (existing) return existing.code;
-  const requested = normalizePartnerRef(new URLSearchParams(search).get("ref"));
-  if (!requested) return null;
-  const s = storage();
-  if (s) {
-    try {
-      s.setItem(WATCH_PARTNER_REF_STORAGE_KEY, JSON.stringify({ code: requested, firstTouchAt: now }));
-    } catch {
-      /* URL carry still works for this page view */
-    }
-  }
-  return requested;
+  return getWatchPartnerRef(now)?.code ?? readWatchPartnerRefFromLocation(search);
 }

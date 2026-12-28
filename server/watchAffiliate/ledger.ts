@@ -237,8 +237,18 @@ export class MemoryWatchAffiliateLedger implements WatchAffiliateLedger {
 
 let singleton: WatchAffiliateLedger | null = null;
 
-export function watchAffiliateLedgerPath(): string {
-  return process.env.WATCH_AFFILIATE_LEDGER_PATH || path.join(process.cwd(), ".data", "watch-affiliate-ledger.json");
+export const WATCH_AFFILIATE_PRODUCTION_LEDGER_PATH = "/var/lib/beacon-momentum/watch-affiliate-ledger.json";
+
+export function watchAffiliateLedgerPath(
+  env: { ledgerPath?: string; nodeEnv?: string } = {
+    ledgerPath: process.env.WATCH_AFFILIATE_LEDGER_PATH,
+    nodeEnv: process.env.NODE_ENV,
+  },
+): string {
+  const configured = env.ledgerPath?.trim();
+  if (configured) return configured;
+  if ((env.nodeEnv ?? "development") === "production") return WATCH_AFFILIATE_PRODUCTION_LEDGER_PATH;
+  return path.join(process.cwd(), ".data", "watch-affiliate-ledger.json");
 }
 
 export function getWatchAffiliateLedger(): WatchAffiliateLedger {

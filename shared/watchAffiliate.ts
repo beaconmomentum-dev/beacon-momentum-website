@@ -188,11 +188,13 @@ export function chooseWatchAffiliatePartner(input: {
   const storedCode = normalizeRefCode(input.stored?.partnerCode);
   if (storedCode && referralStillValid(input.stored?.firstRefAt, input.now)) {
     const partner = input.lookup(storedCode);
-    return {
-      partner: isActivePartner(partner) ? partner : null,
-      firstTouchTs: input.stored?.firstRefAt ?? null,
-      source: "stored",
-    };
+    if (isActivePartner(partner)) {
+      return {
+        partner,
+        firstTouchTs: input.stored?.firstRefAt ?? null,
+        source: "stored",
+      };
+    }
   }
 
   const cookieCode = normalizeRefCode(input.cookieCode);
@@ -225,10 +227,10 @@ export function decideWatchAffiliateCookie(input: {
   if (existing) {
     const partner = input.lookup(existing);
     const fresh = !input.existingFirstTouchTs || referralStillValid(input.existingFirstTouchTs, input.now);
-    if (partner && fresh) {
+    if (isActivePartner(partner) && fresh) {
       return {
         code: existing,
-        partnerName: isActivePartner(partner) ? partner.name : null,
+        partnerName: partner.name,
         firstTouchTs: input.existingFirstTouchTs,
         setCookie: false,
       };

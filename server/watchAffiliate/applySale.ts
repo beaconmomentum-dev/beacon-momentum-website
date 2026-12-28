@@ -19,6 +19,7 @@ import {
   type WatchAffiliatePurchase,
 } from "../../shared/watchAffiliate";
 import type { ReferralLedger } from "../homeLab/ledger";
+import { watchChargeInvoiceId } from "./invoicePayment";
 import type { WatchAffiliateLedger } from "./ledger";
 
 export interface WatchAffiliateSaleResult {
@@ -290,6 +291,23 @@ export async function attachDoneForYouSale(input: {
   };
 }
 
+async function findWatchAffiliatePurchase(
+  affiliate: WatchAffiliateLedger,
+  input: { paymentIntentId?: string | null; invoiceId?: string | null },
+): Promise<WatchAffiliatePurchase | null> {
+  if (input.paymentIntentId) {
+    const byIntent = await affiliate.getPurchaseByPaymentIntent(input.paymentIntentId);
+    if (byIntent) return byIntent;
+  }
+  if (input.invoiceId) {
+    const byInvoice = await affiliate.getPurchaseByInvoice(input.invoiceId);
+    if (byInvoice) return byInvoice;
+    const byId = await affiliate.getPurchase(input.invoiceId);
+    if (byId) return byId;
+  }
+  return null;
+}
+
 async function voidPurchaseCommissions(
   purchase: WatchAffiliatePurchase,
   affiliate: WatchAffiliateLedger,
@@ -318,7 +336,10 @@ export async function applyWatchAffiliateStripeEvent(input: {
   if (input.event.type === "charge.refunded") {
     const charge = input.event.data.object as Stripe.Charge;
     const paymentIntentId = stripeId(charge.payment_intent);
-    const purchase = paymentIntentId ? await input.affiliate.getPurchaseByPaymentIntent(paymentIntentId) : null;
+    const purchase = await findWatchAffiliatePurchase(input.affiliate, {
+      paymentIntentId,
+      invoiceId: watchChargeInvoiceId(charge),
+    });
     if (!purchase) {
       await input.affiliate.recordProcessedEvent({
         stripeEventId: input.event.id,
@@ -351,7 +372,14 @@ export async function applyWatchAffiliateStripeEvent(input: {
   if (input.event.type === "charge.dispute.created" || input.event.type === "charge.dispute.closed") {
     const dispute = input.event.data.object as Stripe.Dispute;
     const paymentIntentId = stripeId(dispute.payment_intent);
-    const purchase = paymentIntentId ? await input.affiliate.getPurchaseByPaymentIntent(paymentIntentId) : null;
+    const disputeInvoice =
+      typeof (dispute as Stripe.Dispute & { invoice?: string | { id: string } | null }).invoice === "string"
+        ? ((dispute as Stripe.Dispute & { invoice?: string | null }).invoice ?? null)
+        : stripeId((dispute as Stripe.Dispute & { invoice?: { id: string } | null }).invoice);
+    const purchase = await findWatchAffiliatePurchase(input.affiliate, {
+      paymentIntentId,
+      invoiceId: disputeInvoice,
+    });
     if (!purchase) {
       await input.affiliate.recordProcessedEvent({
         stripeEventId: input.event.id,

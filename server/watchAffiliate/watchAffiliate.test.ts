@@ -12,8 +12,11 @@ import {
 import { MemoryReferralLedger } from "../homeLab/ledger";
 import { consumeWatchAffiliateLogin, issueWatchAffiliateLogin, readWatchAffiliateSession } from "./auth";
 import { applyWatchAffiliateStripeEvent, attachDoneForYouSale, recordWatchWebinarPaidSale } from "./applySale";
-import { MemoryWatchAffiliateLedger } from "./ledger";
+import { MemoryWatchAffiliateLedger, WATCH_AFFILIATE_PRODUCTION_LEDGER_PATH, watchAffiliateLedgerPath } from "./ledger";
+import { watchInvoicePaymentIntentId } from "./invoicePayment";
+import { buildWatchAffiliateLoginMail, deliverWatchAffiliateMail } from "./mail";
 import { appRouter } from "../routers";
+import type { HomeLabMailClient, HomeLabOutboundMail } from "../homeLab/mail";
 
 const NOW = new Date("2026-12-28T12:00:00.000Z");
 
@@ -84,6 +87,28 @@ describe("Watch webinar attribution", () => {
       lookup: () => partner({ code: "pending", status: "pending" }),
     });
     expect(decision.code).toBeNull();
+  });
+
+  it("falls through from an inactive first code to a later approved partner", () => {
+    const lookup = (code: string) =>
+      code === "pending" ? partner({ code: "pending", status: "pending" }) : code === "tim" ? partner() : null;
+    const cookie = decideWatchAffiliateCookie({
+      now: NOW,
+      requestedCode: "tim",
+      existingCode: "pending",
+      existingFirstTouchTs: NOW.toISOString(),
+      lookup,
+    });
+    expect(cookie).toMatchObject({ code: "tim", setCookie: true });
+    const chosen = chooseWatchAffiliatePartner({
+      now: NOW,
+      stored: { email: "buyer@example.com", partnerCode: "pending", firstRefAt: NOW.toISOString(), sourceUrl: null },
+      cookieCode: "tim",
+      cookieFirstTouchTs: NOW.toISOString(),
+      requestedCode: "tim",
+      lookup,
+    });
+    expect(chosen.partner?.code).toBe("tim");
   });
 
   it("locks checkout to the stored first partner", () => {
@@ -174,6 +199,38 @@ describe("Watch webinar commission recording", () => {
         id: "evt_refund",
         type: "charge.refunded",
         data: { object: { payment_intent: "pi_refund" } },
+      } as never,
+      affiliate,
+      now: NOW,
+    });
+    expect(refunded.action).toBe("refunded");
+    expect((await affiliate.listCommissions())[0]?.status).toBe("void");
+  });
+
+  it("voids a commission from the invoice id when the payment intent was not stored", async () => {
+    const { partners, affiliate } = await seeded();
+    await recordWatchWebinarPaidSale({
+      eventId: "evt_no_pi",
+      eventType: "invoice.paid",
+      paidAt: NOW,
+      email: "invoice-only@example.com",
+      amountCents: 99_700,
+      tier: "watch_only",
+      partnerCode: "tim",
+      firstTouchTs: NOW.toISOString(),
+      paymentIntentId: null,
+      invoiceId: "in_only",
+      subscriptionId: "sub_only",
+      billingMode: "live",
+      billingReason: "subscription_create",
+      affiliate,
+      partners,
+    });
+    const refunded = await applyWatchAffiliateStripeEvent({
+      event: {
+        id: "evt_refund_invoice",
+        type: "charge.refunded",
+        data: { object: { payment_intent: "pi_missing", invoice: "in_only" } },
       } as never,
       affiliate,
       now: NOW,
@@ -373,5 +430,43 @@ describe("Watch affiliate sign-in isolation", () => {
     await expect(caller.watchAffiliate.dashboard()).rejects.toThrow(/Sign in/);
     const board = caller.watchAffiliate.leaderboard();
     await expect(board).rejects.toThrow(/Sign in/);
+  });
+});
+
+describe("Watch affiliate production safety and mail wiring", () => {
+  it("uses the durable production ledger path unless an env override is set", () => {
+    expect(watchAffiliateLedgerPath({ nodeEnv: "production" })).toBe(WATCH_AFFILIATE_PRODUCTION_LEDGER_PATH);
+    expect(watchAffiliateLedgerPath({ nodeEnv: "production", ledgerPath: "/tmp/custom-watch-affiliate.json" })).toBe(
+      "/tmp/custom-watch-affiliate.json",
+    );
+    expect(watchAffiliateLedgerPath({ nodeEnv: "development" })).toContain(".data/watch-affiliate-ledger.json");
+  });
+
+  it("reads a payment intent from invoice.payments when invoice.payment_intent is absent", () => {
+    expect(
+      watchInvoicePaymentIntentId({
+        id: "in_new",
+        payments: { data: [{ payment: { payment_intent: "pi_from_payments" } }] },
+      } as never),
+    ).toBe("pi_from_payments");
+  });
+
+  it("sends the partner sign-in mail through the existing mail client without a live delivery", async () => {
+    const sent: HomeLabOutboundMail[] = [];
+    const client: HomeLabMailClient = {
+      setApiKey: () => undefined,
+      send: async (message) => {
+        sent.push(message);
+      },
+    };
+    const mail = buildWatchAffiliateLoginMail({
+      email: "tim@example.com",
+      loginUrl: "https://beaconmomentum.com/partners/watch?token=abc",
+    });
+    const delivered = await deliverWatchAffiliateMail(mail, { apiKey: "test-key", client });
+    expect(delivered).toBe(true);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]?.to).toBe("tim@example.com");
+    expect(sent[0]?.text).toContain("https://beaconmomentum.com/partners/watch?token=abc");
   });
 });

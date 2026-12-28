@@ -88,7 +88,11 @@ export const watchAffiliateRouter = router({
           ctx.res.append("Set-Cookie", cookie);
         }
       }
-      return { partnerName: decision.partnerName, captured: Boolean(decision.code && decision.partnerName) };
+      return {
+        partnerName: decision.partnerName,
+        captured: Boolean(decision.code && decision.partnerName),
+        code: decision.code && decision.partnerName ? decision.code : null,
+      };
     }),
 
   requestLogin: publicProcedure

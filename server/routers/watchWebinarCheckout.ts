@@ -20,7 +20,6 @@ import {
   type WatchWebinarTier,
 } from "../../shared/watchWebinarOffer";
 import { resolveWatchWebinarCheckoutRef } from "../watchAffiliate/checkoutRef";
-import { getWatchAffiliateLedger } from "../watchAffiliate/ledger";
 
 /** Same offering key the existing Watch webhook uses to grant membership. */
 const OFFERING_KEY = "the_watch_founding_year_2026";
@@ -183,14 +182,6 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
           cookieHeader,
         });
         const partnerRef = attributed.code;
-        if (partnerRef && attributed.firstTouchTs) {
-          await getWatchAffiliateLedger().saveReferral({
-            email: input.email.trim().toLowerCase(),
-            partnerCode: partnerRef,
-            firstRefAt: attributed.firstTouchTs,
-            sourceUrl: "https://beaconmomentum.com/the-watch/webinar",
-          });
-        }
         const stripe = getStripeClient(config);
 
         try {

@@ -168,6 +168,38 @@ describe("Watch webinar checkout", () => {
     expect(created).toHaveLength(0);
   });
 
+  it("does not lock an email referral before the buyer pays", async () => {
+    const { mkdtemp } = await import("node:fs/promises");
+    const { tmpdir } = await import("node:os");
+    const path = await import("node:path");
+    const dir = await mkdtemp(path.join(tmpdir(), "watch-affiliate-checkout-"));
+    process.env.HOME_LAB_LEDGER_PATH = path.join(dir, "home-lab-ledger.json");
+    process.env.WATCH_AFFILIATE_LEDGER_PATH = path.join(dir, "watch-affiliate-ledger.json");
+    const { resetHomeLabLedgerForTests, getHomeLabLedger } = await import("./homeLab/ledger");
+    const { resetWatchAffiliateLedgerForTests, getWatchAffiliateLedger } = await import("./watchAffiliate/ledger");
+    resetHomeLabLedgerForTests();
+    resetWatchAffiliateLedgerForTests();
+    await getHomeLabLedger().upsertPartner({
+      code: "tim",
+      name: "Tim Partner",
+      email: "tim@example.com",
+      payoutMethod: null,
+      taxFormOnFile: true,
+      status: "active",
+      approvedBy: "Bob Burr",
+      approvedAt: "2026-12-27T00:00:00.000Z",
+      agreementVersion: "tim-watch-v1",
+    });
+    try {
+      await caller().createEnrollment({ ...input, tier: "watch_only", refCode: "tim" });
+      expect(created[0]?.metadata).toMatchObject({ ref_code: "tim" });
+      expect(await getWatchAffiliateLedger().getReferral("member@example.com")).toBeNull();
+    } finally {
+      resetHomeLabLedgerForTests();
+      resetWatchAffiliateLedgerForTests();
+    }
+  });
+
   it("lets the existing Watch webhook grant membership for webinar subscriptions", () => {
     const webinarSub = {
       metadata: { beacon_offering: "the_watch_founding_year_2026", watch_webinar_tier: "watch_diy_lab" },

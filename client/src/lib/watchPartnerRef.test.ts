@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   WATCH_PARTNER_REF_STORAGE_KEY,
   captureWatchPartnerRefFromLocation,
+  forgetWatchPartnerRef,
   getWatchPartnerRef,
+  rememberWatchPartnerRef,
 } from "./watchPartnerRef";
 
 const memory = new Map<string, string>();
@@ -28,16 +30,24 @@ Object.defineProperty(globalThis, "window", {
 });
 
 describe("Watch webinar first-touch attribution", () => {
-  it("keeps the first partner and ignores a later code inside 90 days", () => {
-    const first = captureWatchPartnerRefFromLocation("?ref=tim", 1_000);
+  it("keeps the first approved partner and ignores a later code inside 90 days", () => {
+    rememberWatchPartnerRef("tim", 1_000);
     const later = captureWatchPartnerRefFromLocation("?ref=other", 2_000);
-    expect(first).toBe("tim");
     expect(later).toBe("tim");
     expect(getWatchPartnerRef(2_000)?.code).toBe("tim");
   });
 
+  it("does not lock an unapproved URL code into storage", () => {
+    const seen = captureWatchPartnerRefFromLocation("?ref=pending", 1_000);
+    expect(seen).toBe("pending");
+    expect(getWatchPartnerRef(1_000)).toBeNull();
+    forgetWatchPartnerRef();
+    rememberWatchPartnerRef("tim", 2_000);
+    expect(getWatchPartnerRef(2_000)?.code).toBe("tim");
+  });
+
   it("drops a first touch older than 90 days", () => {
-    captureWatchPartnerRefFromLocation("?ref=tim", 1_000);
+    rememberWatchPartnerRef("tim", 1_000);
     const expired = getWatchPartnerRef(1_000 + 91 * 24 * 60 * 60 * 1000);
     expect(expired).toBeNull();
     expect(memory.has(WATCH_PARTNER_REF_STORAGE_KEY)).toBe(false);

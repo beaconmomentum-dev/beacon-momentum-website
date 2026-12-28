@@ -8,7 +8,12 @@ import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { trpc } from "@/lib/trpc";
-import { captureWatchPartnerRefFromLocation } from "@/lib/watchPartnerRef";
+import {
+  captureWatchPartnerRefFromLocation,
+  forgetWatchPartnerRef,
+  readWatchPartnerRefFromLocation,
+  rememberWatchPartnerRef,
+} from "@/lib/watchPartnerRef";
 import { partnerIntroductionLine } from "@shared/homeLab";
 import {
   WATCH_WEBINAR_ANNUAL_LINE,
@@ -50,9 +55,43 @@ export default function TheWatchWebinarPage() {
   const [partnerCode, setPartnerCode] = useState<string | null>(null);
 
   useEffect(() => {
-    const code = captureWatchPartnerRefFromLocation() ?? undefined;
-    setPartnerCode(code ?? null);
-    noteReferral.mutate({ code }, { onSuccess: (result) => setPartnerName(result.partnerName) });
+    const stored = captureWatchPartnerRefFromLocation() ?? undefined;
+    const urlCode = readWatchPartnerRefFromLocation() ?? undefined;
+    const requested = stored ?? urlCode;
+    setPartnerCode(requested ?? null);
+    const applyCapture = (result: { captured: boolean; code: string | null; partnerName: string | null }) => {
+      if (result.captured && result.code) {
+        rememberWatchPartnerRef(result.code);
+        setPartnerCode(result.code);
+        setPartnerName(result.partnerName);
+        return true;
+      }
+      return false;
+    };
+    noteReferral.mutate(
+      { code: requested },
+      {
+        onSuccess: (result) => {
+          if (applyCapture(result)) return;
+          forgetWatchPartnerRef();
+          if (urlCode && urlCode !== requested) {
+            noteReferral.mutate(
+              { code: urlCode },
+              {
+                onSuccess: (next) => {
+                  if (applyCapture(next)) return;
+                  setPartnerCode(null);
+                  setPartnerName(null);
+                },
+              },
+            );
+            return;
+          }
+          setPartnerCode(null);
+          setPartnerName(null);
+        },
+      },
+    );
     // First partner wins. A later render must not replace that click.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

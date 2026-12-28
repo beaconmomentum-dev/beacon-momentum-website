@@ -13,6 +13,7 @@ import { type WatchBillingMode, updateWatchEnrollmentStatus, upsertWatchEnrollme
 import { enqueuePaymentNotification } from "./paymentNotificationOutbox";
 import { resolveWatchPurchaseTier } from "./watchPurchaseTier";
 import { applyWatchAffiliateStripeEvent, recordWatchWebinarPaidSale } from "../watchAffiliate/applySale";
+import { watchInvoicePaymentIntentId } from "../watchAffiliate/invoicePayment";
 import { getWatchAffiliateLedger } from "../watchAffiliate/ledger";
 import { getHomeLabLedger } from "../homeLab/ledger";
 
@@ -169,10 +170,13 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
             notificationStatus: "active",
           });
           if (purchaseTier) {
-            const invoicePaymentIntent =
-              typeof (invoice as Stripe.Invoice & { payment_intent?: string | { id: string } | null }).payment_intent === "string"
-                ? ((invoice as Stripe.Invoice & { payment_intent?: string | null }).payment_intent ?? null)
-                : stripeObjectId((invoice as Stripe.Invoice & { payment_intent?: { id: string } | null }).payment_intent);
+            let invoicePaymentIntent = watchInvoicePaymentIntentId(invoice);
+            if (!invoicePaymentIntent) {
+              const expanded = await stripe.invoices.retrieve(invoice.id, {
+                expand: ["payments.data.payment.payment_intent"],
+              });
+              invoicePaymentIntent = watchInvoicePaymentIntentId(expanded);
+            }
             await recordWatchWebinarPaidSale({
               eventId: event.id,
               eventType: event.type,

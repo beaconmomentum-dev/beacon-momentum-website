@@ -85,8 +85,11 @@ function watchFirstTouchCode(): string | null {
   try {
     const raw = window.localStorage.getItem("bm_watch_partner_ref");
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as { code?: unknown };
-    return normalizePartnerRef(typeof parsed.code === "string" ? parsed.code : null);
+    const parsed = JSON.parse(raw) as { code?: unknown; firstTouchAt?: unknown };
+    const code = normalizePartnerRef(typeof parsed.code === "string" ? parsed.code : null);
+    const firstTouchAt = typeof parsed.firstTouchAt === "number" ? parsed.firstTouchAt : NaN;
+    if (!code || Number.isNaN(firstTouchAt) || Date.now() - firstTouchAt > 90 * 24 * 60 * 60 * 1000) return null;
+    return code;
   } catch {
     return null;
   }
