@@ -2,7 +2,7 @@
 
 These counts use Beacon's existing first-party analytics only: the self-hosted Umami instance already used by beaconmomentum.com. They do not use Google Analytics, advertising pixels, Meta, or any other third-party tracker.
 
-Events fire only after a visitor selects **Allow analytics**. Visitors who decline are not counted.
+Events are sent only after a visitor selects **Allow analytics**. Visitors who decline are not counted. If a first-time visitor loads the webinar or checkout page, starts the recording, or reaches enrollment before choosing, those funnel events are held for that visit and sent once if the visitor then allows analytics. A decline drops the held events.
 
 ## Event names
 

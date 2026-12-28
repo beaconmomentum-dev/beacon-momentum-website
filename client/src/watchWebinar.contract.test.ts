@@ -68,6 +68,8 @@ describe("Watch webinar routes and copy", () => {
     expect(checkout).not.toContain("facebook.net");
     expect(docs).toContain("https://beaconmomentum.com/umami/login");
     expect(docs).toContain("watch_webinar_page_load");
+    expect(funnel).toContain("pendingEvents");
+    expect(funnel).toContain("BEACON_ANALYTICS_CONSENT_EVENT");
   });
 
   it("keeps the required payment wording and never shows the founding $497 rate", () => {
