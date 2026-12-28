@@ -7,6 +7,7 @@
  * The wrapper is ops/home-lab-admin.sh. Partner links:
  *   https://beaconmomentum.com/home-lab-webinar?ref=<code>
  *   https://beaconmomentum.com/home-lab-pack?ref=<code>
+ *   https://beaconmomentum.com/the-watch/webinar?ref=<code>
  */
 import { getHomeLabLedger, homeLabLedgerPath } from "../server/homeLab/ledger";
 import { deliverHomeLabMail } from "../server/homeLab/mail";
@@ -49,6 +50,7 @@ function links(code: string): string[] {
   return [
     "https://beaconmomentum.com/home-lab-webinar?ref=" + code,
     "https://beaconmomentum.com/home-lab-pack?ref=" + code,
+    "https://beaconmomentum.com/the-watch/webinar?ref=" + code,
   ];
 }
 

@@ -66,6 +66,7 @@ vi.mock("stripe", () => {
     customers = {
       list: async () => ({ data: [] }),
       create: async () => ({ id: "cus_test", deleted: false }),
+      update: async () => ({ id: "cus_test", deleted: false }),
     };
     subscriptions = {
       create: async (params: Record<string, unknown>) => {

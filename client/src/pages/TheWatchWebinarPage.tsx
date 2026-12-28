@@ -2,11 +2,14 @@
  * Public Watch webinar page. Unlinked from navigation until published.
  * The recording is loaded from a configured URL; the video file is not in the repo.
  */
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { trpc } from "@/lib/trpc";
+import { captureWatchPartnerRefFromLocation } from "@/lib/watchPartnerRef";
+import { partnerIntroductionLine } from "@shared/homeLab";
 import {
   WATCH_WEBINAR_ANNUAL_LINE,
   WATCH_WEBINAR_DFY_LINE,
@@ -42,6 +45,17 @@ export default function TheWatchWebinarPage() {
   // Leave captions off unless a packaged-cut caption file is configured.
   // Draft 5 captions match the unpackaged cut and would need a +5s shift.
   const captionsUrl = config.data?.captionsUrl;
+  const noteReferral = trpc.watchAffiliate.noteReferral.useMutation();
+  const [partnerName, setPartnerName] = useState<string | null>(null);
+  const [partnerCode, setPartnerCode] = useState<string | null>(null);
+
+  useEffect(() => {
+    const code = captureWatchPartnerRefFromLocation() ?? undefined;
+    setPartnerCode(code ?? null);
+    noteReferral.mutate({ code }, { onSuccess: (result) => setPartnerName(result.partnerName) });
+    // First partner wins. A later render must not replace that click.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <main id="main-content" style={{ minHeight: "100vh", background: C.deep, color: C.cream, fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
@@ -61,6 +75,9 @@ export default function TheWatchWebinarPage() {
         <p style={{ margin: "1rem 0 0", color: C.mist, fontSize: "1.08rem", lineHeight: 1.7 }}>
           Become a Watch member at $997 for the year.
         </p>
+        {partnerName && (
+          <p style={{ margin: "0.85rem 0 0", color: C.amber, lineHeight: 1.6 }}>{partnerIntroductionLine(partnerName)}</p>
+        )}
 
         <div style={{ background: "#041019", border: `1px solid ${C.line}`, padding: "1rem", marginTop: "1.75rem" }}>
           {videoUrl ? (
@@ -97,7 +114,7 @@ export default function TheWatchWebinarPage() {
           </p>
           <p style={{ color: C.mist, lineHeight: 1.65 }}>{WATCH_WEBINAR_DFY_LINE}</p>
           <Link
-            href="/the-watch/webinar-checkout"
+            href={partnerCode ? `/the-watch/webinar-checkout?ref=${encodeURIComponent(partnerCode)}` : "/the-watch/webinar-checkout"}
             style={{
               display: "inline-flex",
               alignItems: "center",

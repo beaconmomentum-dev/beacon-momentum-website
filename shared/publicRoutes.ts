@@ -35,6 +35,7 @@ const STATIC_PUBLIC_ROUTES = new Set([
   "/the-watch/webinar-confirmation",
   "/the-watch/intake",
   "/the-watch/cohort",
+  "/partners/watch",
   "/manifesto",
   "/manifesto/questions",
   "/practical-ai-skills",

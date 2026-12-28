@@ -5,6 +5,7 @@ import { foundationSupportRouter } from "./routers/foundationSupport";
 import { homeLabRouter } from "./homeLab/router";
 import { watchCheckoutRouter, watchTestCheckoutRouter } from "./routers/watchCheckout";
 import { watchWebinarCheckoutRouter, watchWebinarTestCheckoutRouter } from "./routers/watchWebinarCheckout";
+import { watchAffiliateRouter } from "./watchAffiliate/router";
 
 export const appRouter = router({
   /** Cohort lead dashboard — password-protected with Beacon-controlled credentials. */
@@ -22,6 +23,8 @@ export const appRouter = router({
   /** Watch webinar enrollment at $997/year, with optional non-stacking DIY add-ons. */
   watchWebinarCheckout: watchWebinarCheckoutRouter,
   watchWebinarTestCheckout: watchWebinarTestCheckoutRouter,
+  /** Trusted Internet Marketing Watch webinar referrals, partner sign-in, and leaderboard. */
+  watchAffiliate: watchAffiliateRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -116,6 +116,7 @@ const HomeLabReplayPage = lazy(() => import("@/pages/HomeLabReplayPage"));
 const HomeLabWorksheetPage = lazy(() => import("@/pages/HomeLabWorksheetPage"));
 const HomeLabPackPage = lazy(() => import("@/pages/HomeLabPackPage"));
 const HomeLabPackConfirmationPage = lazy(() => import("@/pages/HomeLabPackConfirmationPage"));
+const WatchAffiliatePortalPage = lazy(() => import("@/pages/WatchAffiliatePortalPage"));
 
 function LegacyBlogIndexRedirect() {
   const [, setLocation] = useLocation();
@@ -213,6 +214,7 @@ function Router() {
       />
       <Route path="/the-watch/checkout" component={TheWatchCheckoutPage} />
       <Route path="/the-watch/webinar" component={TheWatchWebinarPage} />
+      <Route path="/partners/watch" component={WatchAffiliatePortalPage} />
       <Route path="/the-watch/webinar-checkout" component={TheWatchWebinarCheckoutPage} />
       <Route path="/the-watch/webinar-confirmation" component={TheWatchWebinarConfirmationPage} />
       <Route
