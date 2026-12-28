@@ -200,6 +200,7 @@ function sitemapXml(articles, notes) {
     ["https://beaconmomentum.com/foundation/support", "monthly", "0.5"],
     ["https://beaconmomentum.com/signal", "weekly", "0.8"],
     ["https://beaconmomentum.com/the-watch", "monthly", "0.9"],
+    ["https://beaconmomentum.com/the-watch/webinar", "weekly", "0.7"],
     ["https://beaconmomentum.com/the-watch/controlled-ai-workflow-kit", "monthly", "0.6"],
     ["https://beaconmomentum.com/the-watch/controlled-workflow-pilots", "monthly", "0.6"],
     ["https://beaconmomentum.com/resources", "monthly", "0.7"],

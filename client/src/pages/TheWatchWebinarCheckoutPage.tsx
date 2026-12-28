@@ -5,13 +5,17 @@
  */
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { loadStripe, type StripeElementsOptions } from "@stripe/stripe-js";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { captureWatchPartnerRefFromLocation } from "@/lib/watchPartnerRef";
+import {
+  trackWatchWebinarFunnelEvent,
+  WATCH_WEBINAR_FUNNEL_EVENTS,
+} from "@/lib/watchWebinarFunnel";
 import {
   WATCH_WEBINAR_ANNUAL_LINE,
   WATCH_WEBINAR_DFY_LINE,
@@ -170,6 +174,13 @@ export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean 
     tier: WatchWebinarTier;
   } | null>(null);
   const [formError, setFormError] = useState("");
+  const enrollmentStartSent = useRef(false);
+
+  useEffect(() => {
+    if (testMode || enrollmentStartSent.current) return;
+    enrollmentStartSent.current = true;
+    trackWatchWebinarFunnelEvent(WATCH_WEBINAR_FUNNEL_EVENTS.enrollmentStart);
+  }, [testMode]);
 
   const totalCents = WATCH_WEBINAR_TIERS[tier].totalCents;
   const selectedReady = config.data?.tiers[tier]?.ready === true;

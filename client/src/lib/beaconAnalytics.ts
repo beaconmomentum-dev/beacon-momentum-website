@@ -14,6 +14,7 @@ declare global {
 }
 
 export const BEACON_ANALYTICS_CONSENT_KEY = "beacon_analytics_consent";
+export const BEACON_ANALYTICS_CONSENT_EVENT = "beacon:analytics-consent";
 const UMAMI_DISABLED_KEY = "umami.disabled";
 const UMAMI_SCRIPT_ID = "beacon-umami-analytics";
 const UMAMI_WEBSITE_ID = "ac5cc381-7386-4841-aa9a-212f31a6ab38";
@@ -66,6 +67,12 @@ export function setBeaconAnalyticsConsent(
   } else {
     // The Umami client checks this before each send, including after it has loaded.
     storage.setItem(UMAMI_DISABLED_KEY, "1");
+  }
+
+  if (inBrowser()) {
+    window.dispatchEvent(
+      new CustomEvent(BEACON_ANALYTICS_CONSENT_EVENT, { detail: consent }),
+    );
   }
 }
 

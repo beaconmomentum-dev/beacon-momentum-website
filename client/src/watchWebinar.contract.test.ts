@@ -21,7 +21,57 @@ describe("Watch webinar routes and copy", () => {
     expect(source("client/src/App.tsx")).toContain('path="/the-watch/checkout"');
     expect(source("client/src/pages/TheWatchCheckoutPage.tsx")).toContain("watchRateAt()");
     expect(source("client/src/components/SharedNav.tsx")).not.toContain("/the-watch/webinar");
-    expect(source("client/public/sitemap.xml")).not.toContain("/the-watch/webinar");
+    expect(source("client/src/components/SharedNav.tsx")).toContain("/home-lab-webinar");
+    expect(source("client/src/components/SharedFooter.tsx")).toContain("/home-lab-webinar");
+    expect(source("client/src/pages/TheWatchPage.tsx")).toContain('href="/the-watch/webinar"');
+    expect(source("client/public/sitemap.xml")).toContain("https://beaconmomentum.com/the-watch/webinar");
+    expect(source("client/public/sitemap.xml")).not.toContain("https://beaconmomentum.com/the-watch/webinar-checkout");
+    expect(source("scripts/generate-seo-catalog.mjs")).toContain("https://beaconmomentum.com/the-watch/webinar");
+    expect(source("scripts/generate-seo-catalog.mjs")).not.toContain("https://beaconmomentum.com/the-watch/webinar-checkout");
+  });
+
+  it("makes the webinar page indexable and keeps checkout noindex", () => {
+    const webinar = source("client/src/pages/TheWatchWebinarPage.tsx");
+    const checkout = source("client/src/pages/TheWatchWebinarCheckoutPage.tsx");
+    const metadata = source("shared/routeMetadata.ts");
+
+    expect(webinar).not.toContain('robots: "noindex, follow"');
+    expect(checkout).toContain('robots: "noindex, follow"');
+    expect(metadata).toContain(`"/the-watch/webinar": {
+    title: "The Watch Webinar",
+    description:
+      "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year.",
+  }`);
+    expect(metadata).toContain(`"/the-watch/webinar-checkout": {
+    title: "The Watch Webinar Enrollment",
+    description:
+      "Complete annual Watch enrollment at $997 for the year, with optional DIY Home Lab builds.",
+    robots: "noindex, follow",
+  }`);
+  });
+
+  it("records the Watch webinar funnel with first-party analytics only", () => {
+    const webinar = source("client/src/pages/TheWatchWebinarPage.tsx");
+    const checkout = source("client/src/pages/TheWatchWebinarCheckoutPage.tsx");
+    const funnel = source("client/src/lib/watchWebinarFunnel.ts");
+    const docs = source("ops/watch-webinar-funnel.md");
+
+    expect(funnel).toContain("watch_webinar_page_load");
+    expect(funnel).toContain("watch_webinar_video_start");
+    expect(funnel).toContain("watch_webinar_video_complete");
+    expect(funnel).toContain("watch_webinar_enrollment_start");
+    expect(webinar).toContain("WATCH_WEBINAR_FUNNEL_EVENTS.pageLoad");
+    expect(webinar).toContain("WATCH_WEBINAR_FUNNEL_EVENTS.videoStart");
+    expect(webinar).toContain("WATCH_WEBINAR_FUNNEL_EVENTS.videoComplete");
+    expect(webinar).toContain("onEnded");
+    expect(checkout).toContain("WATCH_WEBINAR_FUNNEL_EVENTS.enrollmentStart");
+    expect(checkout).toContain("if (testMode || enrollmentStartSent.current) return;");
+    expect(webinar).not.toContain("googletagmanager");
+    expect(checkout).not.toContain("facebook.net");
+    expect(docs).toContain("https://beaconmomentum.com/umami/login");
+    expect(docs).toContain("watch_webinar_page_load");
+    expect(funnel).toContain("pendingEvents");
+    expect(funnel).toContain("BEACON_ANALYTICS_CONSENT_EVENT");
   });
 
   it("keeps the required payment wording and never shows the founding $497 rate", () => {

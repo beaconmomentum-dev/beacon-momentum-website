@@ -44,6 +44,8 @@ describe("SEO and AI-discovery fixes", () => {
 
   it("keeps current Watch and pack prices in public copy", () => {
     expect(getRouteMetadata("/the-watch").title).toBe("The Watch: Annual AI Skills Membership");
+    expect(getRouteMetadata("/the-watch/webinar").robots).toBeUndefined();
+    expect(getRouteMetadata("/the-watch/webinar-checkout").robots).toBe("noindex, follow");
     expect(getRouteMetadata("/home-lab-pack").title).toContain("$1,197 / $1,597");
     expect(getRouteMetadata("/home-lab-webinar").title).toBe("Free Home-Lab Business Webinar, Jan 14, 2027");
     expect(source("client/public/llms.txt")).toContain("$497");
@@ -57,6 +59,8 @@ describe("SEO and AI-discovery fixes", () => {
     const html = source("client/index.html");
     const home = renderRouteMetadata(html, "/");
     const watch = renderRouteMetadata(html, "/the-watch");
+    const watchWebinar = renderRouteMetadata(html, "/the-watch/webinar");
+    const watchWebinarCheckout = renderRouteMetadata(html, "/the-watch/webinar-checkout");
     const webinar = renderRouteMetadata(html, "/home-lab-webinar");
     const pack = renderRouteMetadata(html, "/home-lab-pack");
     const article = renderRouteMetadata(html, "/signal/a-claim-is-not-evidence");
@@ -65,6 +69,9 @@ describe("SEO and AI-discovery fixes", () => {
     expect(home).not.toContain('"priceValidUntil": "2026-12-31"');
     expect(watch).toContain('"@type":"Service"');
     expect(watch).toContain('"price":"497"');
+    expect(watchWebinar).toContain('content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"');
+    expect(watchWebinar).not.toContain("noindex");
+    expect(watchWebinarCheckout).toContain('content="noindex, follow"');
     expect(webinar).toContain('"@type":"Event"');
     expect(pack).toContain('"price":"1197"');
     expect(article).toContain('"@type":"Article"');
@@ -76,6 +83,8 @@ describe("SEO and AI-discovery fixes", () => {
     expect(sitemap).toContain("https://beaconmomentum.com/signal/3-ai-business-models-launch-this-weekend");
     expect(sitemap).toContain("https://beaconmomentum.com/refund");
     expect(sitemap).toContain("https://beaconmomentum.com/cookies");
+    expect(sitemap).toContain("https://beaconmomentum.com/the-watch/webinar");
+    expect(sitemap).not.toContain("https://beaconmomentum.com/the-watch/webinar-checkout");
     expect(sitemap).toContain("https://beaconmomentum.com/the-watch/controlled-ai-workflow-kit");
     expect(sitemap).toContain("https://beaconmomentum.com/field-notes/the-question-behind-an-ai-answer");
   });
