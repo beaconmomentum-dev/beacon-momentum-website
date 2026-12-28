@@ -217,3 +217,48 @@ export const homeLabPurchases = mysqlTable("home_lab_purchases", {
   partnerCode: varchar("partnerCode", { length: 32 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
+
+/**
+ * Watch webinar TIM commissions. Partner rows stay in home_lab_partners.
+ * The running store is the JSON snapshot in server/watchAffiliate/ledger.ts.
+ */
+export const watchAffiliateReferrals = mysqlTable("watch_affiliate_referrals", {
+  email: varchar("email", { length: 320 }).primaryKey(),
+  partnerCode: varchar("partnerCode", { length: 32 }).notNull(),
+  firstRefAt: timestamp("firstRefAt").notNull(),
+  sourceUrl: varchar("sourceUrl", { length: 512 }),
+});
+
+export const watchAffiliatePurchases = mysqlTable("watch_affiliate_purchases", {
+  id: varchar("id", { length: 128 }).primaryKey(),
+  stripePaymentIntent: varchar("stripePaymentIntent", { length: 128 }),
+  stripeInvoiceId: varchar("stripeInvoiceId", { length: 128 }),
+  stripeSubscriptionId: varchar("stripeSubscriptionId", { length: 128 }),
+  email: varchar("email", { length: 320 }).notNull(),
+  offer: varchar("offer", { length: 32 }).notNull(),
+  amountCents: int("amountCents").notNull(),
+  status: mysqlEnum("watchAffiliatePurchaseStatus", ["active", "failed", "revoked"]).notNull(),
+  partnerCode: varchar("partnerCode", { length: 32 }),
+  billingMode: varchar("billingMode", { length: 16 }).notNull().default("live"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const watchAffiliateCommissions = mysqlTable("watch_affiliate_commissions", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  purchaseId: varchar("purchaseId", { length: 128 }).notNull(),
+  stripePaymentIntent: varchar("stripePaymentIntent", { length: 128 }),
+  stripeEventId: varchar("stripeEventId", { length: 128 }).notNull(),
+  buyerEmail: varchar("buyerEmail", { length: 320 }).notNull(),
+  partnerCode: varchar("partnerCode", { length: 32 }).notNull(),
+  offer: varchar("offer", { length: 32 }).notNull(),
+  saleAmountCents: int("saleAmountCents").notNull(),
+  rateBps: int("rateBps"),
+  commissionCents: int("commissionCents").notNull(),
+  status: mysqlEnum("watchAffiliateCommissionStatus", ["pending", "approved", "paid", "void", "reversed", "on_hold"]).notNull(),
+  statusBeforeHold: varchar("statusBeforeHold", { length: 32 }),
+  holdUntil: timestamp("holdUntil").notNull(),
+  paidAt: timestamp("paidAt"),
+  payoutRef: varchar("payoutRef", { length: 128 }),
+  billingMode: varchar("billingMode", { length: 16 }).notNull().default("live"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});

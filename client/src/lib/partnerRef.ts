@@ -81,17 +81,33 @@ export function withPartnerRef(href: string, code: string | null): string {
   }
 }
 
-function decorateAnchor(anchor: HTMLAnchorElement, code: string | null): void {
+function watchFirstTouchCode(): string | null {
+  try {
+    const raw = window.localStorage.getItem("bm_watch_partner_ref");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { code?: unknown; firstTouchAt?: unknown };
+    const code = normalizePartnerRef(typeof parsed.code === "string" ? parsed.code : null);
+    const firstTouchAt = typeof parsed.firstTouchAt === "number" ? parsed.firstTouchAt : NaN;
+    if (!code || Number.isNaN(firstTouchAt) || Date.now() - firstTouchAt > 90 * 24 * 60 * 60 * 1000) return null;
+    return code;
+  } catch {
+    return null;
+  }
+}
+
+function decorateAnchor(anchor: HTMLAnchorElement, code: string | null, watchCode: string | null): void {
   const href = anchor.getAttribute("href");
   if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
-  const next = withPartnerRef(href, code);
+  const useWatch = href.includes("/the-watch");
+  const next = withPartnerRef(href, useWatch ? watchCode ?? code : code);
   if (next !== href) anchor.setAttribute("href", next);
 }
 
 export function decoratePartnerRefLinks(root: ParentNode = document): void {
   const code = getPartnerRef();
-  if (!code) return;
-  root.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => decorateAnchor(a, code));
+  const watchCode = watchFirstTouchCode();
+  if (!code && !watchCode) return;
+  root.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => decorateAnchor(a, code, watchCode));
 }
 
 let installed = false;
@@ -129,7 +145,7 @@ export function installPartnerRefTracking(): void {
     (event) => {
       const target = event.target as Element | null;
       const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
-      if (anchor) decorateAnchor(anchor, getPartnerRef());
+      if (anchor) decorateAnchor(anchor, getPartnerRef(), watchFirstTouchCode());
     },
     true,
   );

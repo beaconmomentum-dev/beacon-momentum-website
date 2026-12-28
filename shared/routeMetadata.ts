@@ -504,6 +504,12 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year.",
     robots: "noindex, follow",
   },
+  "/partners/watch": {
+    title: "Watch webinar partner earnings",
+    description:
+      "Sign in to see Trusted Internet Marketing Watch webinar referrals, commissions, and release dates.",
+    robots: "noindex, nofollow",
+  },
   "/the-watch/webinar-checkout": {
     title: "The Watch Webinar Enrollment",
     description:

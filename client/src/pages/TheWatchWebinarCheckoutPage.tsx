@@ -11,7 +11,7 @@ import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { capturePartnerRefFromLocation, getPartnerRef } from "@/lib/partnerRef";
+import { captureWatchPartnerRefFromLocation } from "@/lib/watchPartnerRef";
 import {
   WATCH_WEBINAR_ANNUAL_LINE,
   WATCH_WEBINAR_DFY_LINE,
@@ -198,7 +198,7 @@ export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean 
         tier,
         termsAccepted: true,
         checkoutAttemptId: crypto.randomUUID(),
-        refCode: capturePartnerRefFromLocation() ?? getPartnerRef() ?? undefined,
+        refCode: captureWatchPartnerRefFromLocation() ?? undefined,
       });
       setCheckout({
         clientSecret: response.clientSecret,

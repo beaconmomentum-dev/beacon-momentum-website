@@ -12,6 +12,10 @@ import { ENV } from "../_core/env";
 import { type WatchBillingMode, updateWatchEnrollmentStatus, upsertWatchEnrollment } from "../db";
 import { enqueuePaymentNotification } from "./paymentNotificationOutbox";
 import { resolveWatchPurchaseTier } from "./watchPurchaseTier";
+import { applyWatchAffiliateStripeEvent, recordWatchWebinarPaidSale } from "../watchAffiliate/applySale";
+import { watchInvoicePaymentIntentId } from "../watchAffiliate/invoicePayment";
+import { getWatchAffiliateLedger } from "../watchAffiliate/ledger";
+import { getHomeLabLedger } from "../homeLab/ledger";
 
 const OFFERING_KEY = "the_watch_founding_year_2026";
 const FOUNDATION_SUPPORT_OFFERING_KEY = "foundation_year_voluntary_support_2026";
@@ -165,6 +169,32 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
             purchaseTier,
             notificationStatus: "active",
           });
+          if (purchaseTier) {
+            let invoicePaymentIntent = watchInvoicePaymentIntentId(invoice);
+            if (!invoicePaymentIntent) {
+              const expanded = await stripe.invoices.retrieve(invoice.id, {
+                expand: ["payments.data.payment.payment_intent"],
+              });
+              invoicePaymentIntent = watchInvoicePaymentIntentId(expanded);
+            }
+            await recordWatchWebinarPaidSale({
+              eventId: event.id,
+              eventType: event.type,
+              paidAt: new Date(event.created * 1000),
+              email: customer.email,
+              amountCents: invoice.amount_paid ?? 0,
+              tier: purchaseTier,
+              partnerCode: subscription.metadata.ref_code || subscription.metadata.ref || customer.metadata?.ref_code || customer.metadata?.ref || null,
+              firstTouchTs: subscription.metadata.first_touch_ts || customer.metadata?.first_touch_ts || null,
+              paymentIntentId: invoicePaymentIntent,
+              invoiceId: invoice.id,
+              subscriptionId: subscription.id,
+              billingMode: config.billingMode,
+              billingReason: invoice.billing_reason,
+              affiliate: getWatchAffiliateLedger(),
+              partners: getHomeLabLedger(),
+            });
+          }
           logWatchBillingEvent(event, config.billingMode);
           break;
         }
@@ -191,6 +221,20 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
               diyLabAgents: config.diyLabAgentsAddonPriceId,
             }),
             notificationStatus: "past_due",
+          });
+          await applyWatchAffiliateStripeEvent({
+            event,
+            affiliate: getWatchAffiliateLedger(),
+          });
+          logWatchBillingEvent(event, config.billingMode);
+          break;
+        }
+        case "charge.refunded":
+        case "charge.dispute.created":
+        case "charge.dispute.closed": {
+          await applyWatchAffiliateStripeEvent({
+            event,
+            affiliate: getWatchAffiliateLedger(),
           });
           logWatchBillingEvent(event, config.billingMode);
           break;

@@ -19,7 +19,7 @@ import {
   WATCH_WEBINAR_TIERS,
   type WatchWebinarTier,
 } from "../../shared/watchWebinarOffer";
-import { normalizeWatchRefCode } from "./watchCheckout";
+import { resolveWatchWebinarCheckoutRef } from "../watchAffiliate/checkoutRef";
 
 /** Same offering key the existing Watch webhook uses to grant membership. */
 const OFFERING_KEY = "the_watch_founding_year_2026";
@@ -174,8 +174,14 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
           refCode: z.string().trim().max(64).optional(),
         }),
       )
-      .mutation(async ({ input }) => {
-        const partnerRef = normalizeWatchRefCode(input.refCode);
+      .mutation(async ({ input, ctx }) => {
+        const cookieHeader = ctx?.req?.header?.("cookie") ?? (typeof ctx?.req?.headers?.cookie === "string" ? ctx.req.headers.cookie : undefined);
+        const attributed = await resolveWatchWebinarCheckoutRef({
+          email: input.email,
+          requestedCode: input.refCode,
+          cookieHeader,
+        });
+        const partnerRef = attributed.code;
         const stripe = getStripeClient(config);
 
         try {
@@ -190,9 +196,25 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
 
           const matchingCustomers = await stripe.customers.list({ email: input.email, limit: 1 });
           const existing = matchingCustomers.data[0];
+          const referralMetadata = partnerRef
+            ? {
+                ref: partnerRef,
+                ref_code: partnerRef,
+                ...(attributed.firstTouchTs ? { first_touch_ts: attributed.firstTouchTs } : {}),
+              }
+            : {};
           const customer =
             existing && !existing.deleted
-              ? existing
+              ? await stripe.customers.update(existing.id, {
+                  name: input.name,
+                  metadata: {
+                    beacon_offering: OFFERING_KEY,
+                    watch_webinar_tier: input.tier,
+                    billing_mode: config.mode,
+                    enrollment_source: config.enrollmentSource,
+                    ...referralMetadata,
+                  },
+                })
               : await stripe.customers.create({
                   email: input.email,
                   name: input.name,
@@ -201,7 +223,7 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
                     watch_webinar_tier: input.tier,
                     billing_mode: config.mode,
                     enrollment_source: config.enrollmentSource,
-                    ...(partnerRef ? { ref: partnerRef, ref_code: partnerRef } : {}),
+                    ...referralMetadata,
                   },
                 });
 
@@ -224,7 +246,7 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
                 watch_webinar_tier: input.tier,
                 billing_mode: config.mode,
                 enrollment_source: config.enrollmentSource,
-                ...(partnerRef ? { ref: partnerRef, ref_code: partnerRef } : {}),
+                ...referralMetadata,
               },
               expand: ["latest_invoice.confirmation_secret"],
             },

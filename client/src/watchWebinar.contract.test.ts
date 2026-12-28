@@ -16,6 +16,8 @@ describe("Watch webinar routes and copy", () => {
     expect(isKnownPublicDocumentRoute("/the-watch/webinar")).toBe(true);
     expect(isKnownPublicDocumentRoute("/the-watch/webinar-checkout")).toBe(true);
     expect(isKnownPublicDocumentRoute("/the-watch/webinar-confirmation")).toBe(true);
+    expect(isKnownPublicDocumentRoute("/partners/watch")).toBe(true);
+    expect(source("client/src/App.tsx")).toContain('path="/partners/watch"');
     expect(source("client/src/App.tsx")).toContain('path="/the-watch/checkout"');
     expect(source("client/src/pages/TheWatchCheckoutPage.tsx")).toContain("watchRateAt()");
     expect(source("client/src/components/SharedNav.tsx")).not.toContain("/the-watch/webinar");
