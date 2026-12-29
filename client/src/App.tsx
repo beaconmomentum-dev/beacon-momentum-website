@@ -38,6 +38,15 @@ const TheWatchPage = lazy(() => import("@/pages/TheWatchPage"));
 const TheWatchCheckoutPage = lazy(() => import("@/pages/TheWatchCheckoutPage"));
 const TheWatchWebinarPage = lazy(() => import("@/pages/TheWatchWebinarPage"));
 const TheWatchWebinarCheckoutPage = lazy(() => import("@/pages/TheWatchWebinarCheckoutPage"));
+const SpanishPrivacyPage = lazy(() =>
+  import("@/pages/WatchSpanishLegalPages").then((m) => ({ default: m.SpanishPrivacyPage })),
+);
+const SpanishTermsPage = lazy(() =>
+  import("@/pages/WatchSpanishLegalPages").then((m) => ({ default: m.SpanishTermsPage })),
+);
+const SpanishRefundPage = lazy(() =>
+  import("@/pages/WatchSpanishLegalPages").then((m) => ({ default: m.SpanishRefundPage })),
+);
 const TheWatchWebinarConfirmationPage = lazy(
   () => import("@/pages/TheWatchWebinarConfirmationPage"),
 );
@@ -214,6 +223,13 @@ function Router() {
       />
       <Route path="/the-watch/checkout" component={TheWatchCheckoutPage} />
       <Route path="/the-watch/webinar" component={TheWatchWebinarPage} />
+      {/* Spanish Watch webinar funnel (staged behind WATCH_WEBINAR_SPANISH_ENABLED). */}
+      <Route path="/es/the-watch/webinar" component={TheWatchWebinarPage} />
+      <Route path="/es/the-watch/webinar-checkout" component={TheWatchWebinarCheckoutPage} />
+      <Route path="/es/the-watch/webinar-confirmation" component={TheWatchWebinarConfirmationPage} />
+      <Route path="/es/privacy" component={SpanishPrivacyPage} />
+      <Route path="/es/terms" component={SpanishTermsPage} />
+      <Route path="/es/refund" component={SpanishRefundPage} />
       <Route path="/partners/watch" component={WatchAffiliatePortalPage} />
       <Route path="/the-watch/webinar-checkout" component={TheWatchWebinarCheckoutPage} />
       <Route path="/the-watch/webinar-confirmation" component={TheWatchWebinarConfirmationPage} />

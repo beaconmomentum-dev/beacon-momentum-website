@@ -10,6 +10,7 @@ import { TRPCError } from "@trpc/server";
 import Stripe from "stripe";
 import { z } from "zod/v4";
 import { ENV } from "../_core/env";
+import { isWatchWebinarSpanishEnabled } from "@shared/publicRoutes";
 import { publicProcedure, router } from "../_core/trpc";
 import {
   publicWatchWebinarMediaUrl,
@@ -161,6 +162,10 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
       videoUrl: publicWatchWebinarMediaUrl(config.videoUrl),
       thumbnailUrl: publicWatchWebinarMediaUrl(config.thumbnailUrl),
       captionsUrl: publicWatchWebinarMediaUrl(config.captionsUrl),
+      // Spanish slot. Studio is producing the Spanish video; empty until set.
+      spanishVideoUrl: publicWatchWebinarMediaUrl(ENV.watchWebinarSpanishVideoUrl),
+      spanishCaptionsUrl: publicWatchWebinarMediaUrl(ENV.watchWebinarSpanishCaptionsUrl),
+      spanishEnabled: isWatchWebinarSpanishEnabled(),
     })),
 
     createEnrollment: publicProcedure

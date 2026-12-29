@@ -7,7 +7,8 @@ import {
 /**
  * First-party Watch webinar funnel events. Counts are stored in self-hosted
  * Umami after a visitor allows analytics. Event properties stay limited to the
- * public path so the funnel can be read without names, emails, or payment data.
+ * public path and the page language (lang: "en" or "es") so the funnel can be
+ * read without names, emails, or payment data.
  *
  * A first-time visitor has no saved choice when the page loads. Funnel events
  * that happen before that choice are held for the current visit and sent only
@@ -32,13 +33,42 @@ const EVENT_PATHS: Record<WatchWebinarFunnelEvent, string> = {
   watch_webinar_enrollment_start: "/the-watch/webinar-checkout",
 };
 
-const pendingEvents: WatchWebinarFunnelEvent[] = [];
+type PendingWatchWebinarFunnelEvent = {
+  eventName: WatchWebinarFunnelEvent;
+  lang: WatchFunnelLanguage;
+};
+
+export type WatchFunnelLanguage = "en" | "es";
+
+const pendingEvents: PendingWatchWebinarFunnelEvent[] = [];
 let consentListenerAttached = false;
 
-function sendWatchWebinarFunnelEvent(eventName: WatchWebinarFunnelEvent): void {
+/** Language of the page that recorded the event: "es" on the Spanish funnel. */
+export function watchFunnelLanguageFromLocation(
+  pathname = typeof window !== "undefined" ? window.location.pathname : "/",
+  search = typeof window !== "undefined" ? window.location.search : "",
+): WatchFunnelLanguage {
+  // While the Spanish staging flag is off, every event is English.
+  const spanishOn =
+    typeof document !== "undefined" &&
+    document.querySelector?.('meta[name="beacon-watch-spanish"]')?.getAttribute("content") === "on";
+  if (!spanishOn) return "en";
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (path === "/es" || path.startsWith("/es/")) return "es";
+  if (path.startsWith("/the-watch/webinar") && new URLSearchParams(search).get("lang") === "es") {
+    return "es";
+  }
+  return "en";
+}
+
+function sendWatchWebinarFunnelEvent(
+  eventName: WatchWebinarFunnelEvent,
+  lang: WatchFunnelLanguage,
+): void {
   trackBeaconEvent(eventName, {
     funnel: "watch_webinar",
     path: EVENT_PATHS[eventName],
+    lang,
   });
 }
 
@@ -51,8 +81,8 @@ function flushPendingWatchWebinarFunnelEvents(): void {
   if (consent !== "granted") return;
 
   const queued = pendingEvents.splice(0, pendingEvents.length);
-  for (const eventName of queued) {
-    sendWatchWebinarFunnelEvent(eventName);
+  for (const { eventName, lang } of queued) {
+    sendWatchWebinarFunnelEvent(eventName, lang);
   }
 }
 
@@ -65,7 +95,10 @@ function ensureConsentListener(): void {
   );
 }
 
-export function trackWatchWebinarFunnelEvent(eventName: WatchWebinarFunnelEvent): void {
+export function trackWatchWebinarFunnelEvent(
+  eventName: WatchWebinarFunnelEvent,
+  lang: WatchFunnelLanguage = watchFunnelLanguageFromLocation(),
+): void {
   if (typeof window === "undefined") return;
 
   const consent = getBeaconAnalyticsConsent();
@@ -73,13 +106,13 @@ export function trackWatchWebinarFunnelEvent(eventName: WatchWebinarFunnelEvent)
 
   if (consent !== "granted") {
     ensureConsentListener();
-    if (!pendingEvents.includes(eventName)) {
-      pendingEvents.push(eventName);
+    if (!pendingEvents.some((pending) => pending.eventName === eventName)) {
+      pendingEvents.push({ eventName, lang });
     }
     return;
   }
 
-  sendWatchWebinarFunnelEvent(eventName);
+  sendWatchWebinarFunnelEvent(eventName, lang);
 }
 
 /** Test-only: clears held events and the consent listener between cases. */

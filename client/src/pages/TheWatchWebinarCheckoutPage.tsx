@@ -7,6 +7,15 @@ import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-
 import { loadStripe, type StripeElementsOptions } from "@stripe/stripe-js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
+import NotFound from "@/pages/NotFound";
+import WatchLanguageSwitch, {
+  useDocumentLanguage,
+  useWatchSpanishEnabled,
+  watchPathsFor,
+} from "@/lib/watchLanguage";
+import { ES_CHECKOUT, spanishCheckoutError } from "@shared/watchWebinarSpanishCopy";
+import { WATCH_WEBINAR_ES_METADATA, type WatchLanguage } from "@shared/watchWebinarSpanish";
+import { SpanishPolicyLinks } from "./TheWatchWebinarPage";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { trpc } from "@/lib/trpc";
@@ -58,13 +67,16 @@ function PaymentForm({
   totalCents,
   tier,
   confirmationPath,
+  lang = "en",
 }: {
   email: string;
   subscriptionId: string;
   totalCents: number;
   tier: WatchWebinarTier;
   confirmationPath: string;
+  lang?: WatchLanguage;
 }) {
+  const es = lang === "es";
   const stripe = useStripe();
   const elements = useElements();
   const [, navigate] = useLocation();
@@ -79,7 +91,11 @@ function PaymentForm({
 
     const validation = await elements.submit();
     if (validation.error) {
-      setError(validation.error.message ?? "Please review the payment details.");
+      setError(
+        es
+          ? validation.error.message ?? ES_CHECKOUT.reviewPaymentDetails
+          : validation.error.message ?? "Please review the payment details.",
+      );
       setStatus("error");
       return;
     }
@@ -92,7 +108,11 @@ function PaymentForm({
     });
 
     if (result.error) {
-      setError(result.error.message ?? "The payment could not be completed. Please review the details and try again.");
+      setError(
+        es
+          ? result.error.message ?? ES_CHECKOUT.paymentFailed
+          : result.error.message ?? "The payment could not be completed. Please review the details and try again.",
+      );
       setStatus("error");
       return;
     }
@@ -106,7 +126,11 @@ function PaymentForm({
       return;
     }
 
-    setError("Your payment needs another step. Please follow any authentication prompt, or contact support@beaconmomentum.com.");
+    setError(
+      es
+        ? ES_CHECKOUT.paymentNeedsStep
+        : "Your payment needs another step. Please follow any authentication prompt, or contact support@beaconmomentum.com.",
+    );
     setStatus("error");
   }
 
@@ -138,17 +162,68 @@ function PaymentForm({
           fontSize: "0.82rem",
         }}
       >
-        {status === "submitting" ? "Confirming secure payment…" : `Confirm ${formatDollars(totalCents)} enrollment`}
+        {status === "submitting"
+          ? es
+            ? ES_CHECKOUT.confirmingPayment
+            : "Confirming secure payment…"
+          : es
+            ? ES_CHECKOUT.confirmEnrollment(formatDollars(totalCents))
+            : `Confirm ${formatDollars(totalCents)} enrollment`}
       </button>
       <p style={{ margin: 0, color: C.mist, fontSize: "0.8rem", lineHeight: 1.6 }}>
-        Payment details are entered through Stripe&apos;s secure fields. Beacon Momentum never receives or stores full card details.
+        {es
+          ? ES_CHECKOUT.stripeNote
+          : "Payment details are entered through Stripe's secure fields. Beacon Momentum never receives or stores full card details."}
       </p>
     </form>
   );
 }
 
 export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean }) {
-  usePageMeta({
+  const [location] = useLocation();
+  const spanishEnabled = useWatchSpanishEnabled();
+  const isSpanishRoute = location.replace(/\/+$/, "") === "/es/the-watch/webinar-checkout";
+  const lang: WatchLanguage = spanishEnabled && isSpanishRoute && !testMode ? "es" : "en";
+  useDocumentLanguage(lang);
+
+  useEffect(() => {
+    if (!spanishEnabled || isSpanishRoute || testMode || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("lang") !== "es") return;
+    params.delete("lang");
+    const query = params.toString();
+    window.location.replace("/es/the-watch/webinar-checkout" + (query ? "?" + query : ""));
+  }, [spanishEnabled, isSpanishRoute, testMode]);
+
+  if (isSpanishRoute && !spanishEnabled) {
+    return <NotFound />;
+  }
+  return (
+    <WatchWebinarCheckoutContent
+      testMode={testMode}
+      lang={lang}
+      spanishEnabled={spanishEnabled && !testMode}
+    />
+  );
+}
+
+function WatchWebinarCheckoutContent({
+  testMode,
+  lang,
+  spanishEnabled,
+}: {
+  testMode: boolean;
+  lang: WatchLanguage;
+  spanishEnabled: boolean;
+}) {
+  const es = lang === "es";
+  const paths = watchPathsFor(lang);
+  usePageMeta(es ? {
+    title: WATCH_WEBINAR_ES_METADATA.checkout.title,
+    description: WATCH_WEBINAR_ES_METADATA.checkout.description,
+    url: paths.checkout,
+    robots: "noindex, follow",
+  } : {
     title: testMode ? "The Watch webinar test enrollment" : "The Watch webinar enrollment",
     description: "Complete annual Watch enrollment at $997 for the year, with optional DIY Home Lab builds.",
     url: testMode ? "/_ops/the-watch/webinar-test-checkout" : "/the-watch/webinar-checkout",
@@ -198,7 +273,11 @@ export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean 
   async function beginPayment(event: React.FormEvent) {
     event.preventDefault();
     if (!termsAccepted) {
-      setFormError("Please confirm that you have reviewed the annual renewal and refund terms.");
+      setFormError(
+        es
+          ? ES_CHECKOUT.termsRequired
+          : "Please confirm that you have reviewed the annual renewal and refund terms.",
+      );
       return;
     }
     setFormError("");
@@ -218,13 +297,14 @@ export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean 
         tier: response.tier,
       });
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : "We could not prepare secure payment entry. Please try again.");
+      const message = error instanceof Error ? error.message : "We could not prepare secure payment entry. Please try again.";
+      setFormError(es ? spanishCheckoutError(message) : message);
     }
   }
 
   const confirmationPath = testMode
     ? "/_ops/the-watch/webinar-test-confirmation"
-    : "/the-watch/webinar-confirmation";
+    : paths.confirmation;
 
   return (
     <main id="main-content" style={{ minHeight: "100vh", background: C.deep, color: C.cream, fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
@@ -235,24 +315,29 @@ export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean 
       )}
       <header style={{ borderBottom: `1px solid ${C.line}`, background: "rgba(7,21,35,0.96)" }}>
         <div className="container" style={{ minHeight: "76px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem" }}>
-          <BeaconRouteLockup descriptor="The Watch · Webinar enrollment" href="/the-watch/webinar" textColor={C.cream} mutedColor={C.mist} compact />
+          <BeaconRouteLockup descriptor={es ? ES_CHECKOUT.lockupDescriptor : "The Watch · Webinar enrollment"} href={paths.webinar} textColor={C.cream} mutedColor={C.mist} compact />
+          {spanishEnabled && (
+            <div style={{ marginLeft: "auto" }}>
+              <WatchLanguageSwitch lang={lang} page="checkout" />
+            </div>
+          )}
         </div>
       </header>
 
       <section style={{ padding: "clamp(2.5rem, 6vw, 4.5rem) 1.25rem", maxWidth: "740px", margin: "0 auto" }}>
-        <h1 style={{ fontSize: "clamp(1.9rem, 4vw, 2.7rem)", margin: "0 0 0.5rem" }}>Become a Watch member</h1>
-        <p style={{ color: C.mist, margin: "0 0 1.75rem" }}>Membership comes first. You choose your path after you are in.</p>
+        <h1 style={{ fontSize: "clamp(1.9rem, 4vw, 2.7rem)", margin: "0 0 0.5rem" }}>{es ? ES_CHECKOUT.title : "Become a Watch member"}</h1>
+        <p style={{ color: C.mist, margin: "0 0 1.75rem" }}>{es ? ES_CHECKOUT.lead : "Membership comes first. You choose your path after you are in."}</p>
 
         <label style={{ display: "flex", gap: "1rem", padding: "1rem 1.25rem", background: C.water, border: `2px solid ${C.amber}`, borderRadius: "8px", marginBottom: "1rem" }}>
           <input type="checkbox" checked disabled style={{ width: 20, height: 20, marginTop: 2 }} />
           <span style={{ flex: 1 }}>
-            <strong style={{ display: "block" }}>Watch membership</strong>
-            <span style={{ color: C.mist, fontSize: "0.92rem" }}>One year of The Watch, classes included.</span>
+            <strong style={{ display: "block" }}>{es ? ES_CHECKOUT.membershipLabel : "Watch membership"}</strong>
+            <span style={{ color: C.mist, fontSize: "0.92rem" }}>{es ? ES_CHECKOUT.membershipBody : "One year of The Watch, classes included."}</span>
           </span>
           <strong>$997</strong>
         </label>
 
-        <h2 style={{ fontSize: "0.95rem", color: C.mist, margin: "1.5rem 0 0.75rem", fontWeight: 600 }}>Add a build (optional, choose one)</h2>
+        <h2 style={{ fontSize: "0.95rem", color: C.mist, margin: "1.5rem 0 0.75rem", fontWeight: 600 }}>{es ? ES_CHECKOUT.upgradesHeading : "Add a build (optional, choose one)"}</h2>
 
         <label style={{ display: "flex", gap: "1rem", padding: "1rem 1.25rem", background: C.water, border: `1px solid ${tier === "watch_diy_lab" ? C.amber : C.line}`, borderRadius: "8px", marginBottom: "0.75rem", cursor: checkout ? "default" : "pointer" }}>
           <input
@@ -263,8 +348,8 @@ export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean 
             style={{ width: 20, height: 20, marginTop: 2 }}
           />
           <span style={{ flex: 1 }}>
-            <strong style={{ display: "block" }}>Add the DIY Home Lab</strong>
-            <span style={{ color: C.mist, fontSize: "0.92rem" }}>Build the lab yourself, with the roadmap. Your Watch year is included in the total.</span>
+            <strong style={{ display: "block" }}>{es ? ES_CHECKOUT.diyLabLabel : "Add the DIY Home Lab"}</strong>
+            <span style={{ color: C.mist, fontSize: "0.92rem" }}>{es ? ES_CHECKOUT.diyLabBody : "Build the lab yourself, with the roadmap. Your Watch year is included in the total."}</span>
           </span>
           <strong>total $1,497</strong>
         </label>
@@ -278,37 +363,41 @@ export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean 
             style={{ width: 20, height: 20, marginTop: 2 }}
           />
           <span style={{ flex: 1 }}>
-            <strong style={{ display: "block" }}>Add the DIY Home Lab and building agents securely</strong>
-            <span style={{ color: C.mist, fontSize: "0.92rem" }}>Everything in the DIY Home Lab, plus the lab on building agents securely. Your Watch year is included in the total.</span>
+            <strong style={{ display: "block" }}>{es ? ES_CHECKOUT.diyLabAgentsLabel : "Add the DIY Home Lab and building agents securely"}</strong>
+            <span style={{ color: C.mist, fontSize: "0.92rem" }}>{es ? ES_CHECKOUT.diyLabAgentsBody : "Everything in the DIY Home Lab, plus the lab on building agents securely. Your Watch year is included in the total."}</span>
           </span>
           <strong>total $1,997</strong>
         </label>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderTop: `2px solid ${C.amber}`, paddingTop: "1rem", marginBottom: "1.5rem" }}>
-          <span>Your total today</span>
+          <span>{es ? ES_CHECKOUT.totalToday : "Your total today"}</span>
           <strong style={{ fontSize: "2.2rem" }}>{formatDollars(totalCents)}</strong>
         </div>
 
         {!checkout ? (
           <form onSubmit={beginPayment} style={{ display: "grid", gap: "1rem", marginBottom: "1.5rem" }}>
             <label style={{ display: "grid", gap: "0.35rem" }}>
-              <span>Full name</span>
+              <span>{es ? ES_CHECKOUT.fullName : "Full name"}</span>
               <input
                 type="text"
                 required
                 autoComplete="name"
                 value={name}
+                onInvalid={es ? (e) => e.currentTarget.setCustomValidity(ES_CHECKOUT.nameRequired) : undefined}
+                onInput={es ? (e) => e.currentTarget.setCustomValidity("") : undefined}
                 onChange={(e) => setName(e.target.value)}
                 style={{ padding: "0.85rem", background: C.water, color: C.cream, border: `1px solid ${C.line}`, borderRadius: "4px" }}
               />
             </label>
             <label style={{ display: "grid", gap: "0.35rem" }}>
-              <span>Email address</span>
+              <span>{es ? ES_CHECKOUT.email : "Email address"}</span>
               <input
                 type="email"
                 required
                 autoComplete="email"
                 value={email}
+                onInvalid={es ? (e) => e.currentTarget.setCustomValidity(e.currentTarget.validity.valueMissing ? ES_CHECKOUT.emailRequired : ES_CHECKOUT.emailInvalid) : undefined}
+                onInput={es ? (e) => e.currentTarget.setCustomValidity("") : undefined}
                 onChange={(e) => setEmail(e.target.value)}
                 style={{ padding: "0.85rem", background: C.water, color: C.cream, border: `1px solid ${C.line}`, borderRadius: "4px" }}
               />
@@ -320,7 +409,7 @@ export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean 
                 onChange={(e) => setTermsAccepted(e.target.checked)}
                 style={{ width: 18, height: 18, marginTop: 3 }}
               />
-              <span>I have reviewed the annual membership, renewal, cancellation, and refund terms below.</span>
+              <span>{es ? ES_CHECKOUT.termsCheckbox : "I have reviewed the annual membership, renewal, cancellation, and refund terms below."}</span>
             </label>
             {formError && (
               <p role="alert" style={{ margin: 0, color: "#F4B7A3" }}>
@@ -342,32 +431,37 @@ export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean 
               }}
             >
               {createEnrollment.isPending
-                ? "Preparing secure payment…"
+                ? es ? ES_CHECKOUT.preparingPayment : "Preparing secure payment…"
                 : selectedReady
-                  ? "Continue to payment"
-                  : "Enrollment configuration pending"}
+                  ? es ? ES_CHECKOUT.continueToPayment : "Continue to payment"
+                  : es ? ES_CHECKOUT.configurationPending : "Enrollment configuration pending"}
             </button>
           </form>
         ) : stripePromise ? (
           <div style={{ marginBottom: "1.5rem" }}>
-            <Elements stripe={stripePromise} options={{ clientSecret: checkout.clientSecret, appearance: paymentAppearance }}>
+            <Elements stripe={stripePromise} options={{ clientSecret: checkout.clientSecret, appearance: paymentAppearance, ...(es ? { locale: "es" as const } : {}) }}>
               <PaymentForm
                 email={email}
                 subscriptionId={checkout.subscriptionId}
                 totalCents={checkout.totalCents}
                 tier={checkout.tier}
                 confirmationPath={confirmationPath}
+                lang={lang}
               />
             </Elements>
           </div>
         ) : null}
 
-        <p style={{ fontWeight: 700, margin: "1rem 0 0.75rem" }}>{WATCH_WEBINAR_PAYMENT_LINE}</p>
-        <p style={{ color: C.mist, fontSize: "0.92rem", lineHeight: 1.6 }}>{WATCH_WEBINAR_ANNUAL_LINE}</p>
-        <p style={{ color: C.mist, fontSize: "0.92rem", lineHeight: 1.6 }}>{WATCH_WEBINAR_DFY_LINE}</p>
-        <p style={{ color: C.mist, fontSize: "0.92rem", lineHeight: 1.6 }}>{WATCH_WEBINAR_FOLLOW_THROUGH_LINE}</p>
+        <p style={{ fontWeight: 700, margin: "1rem 0 0.75rem" }}>{es ? ES_WEBINAR_LINES.payment : WATCH_WEBINAR_PAYMENT_LINE}</p>
+        <p style={{ color: C.mist, fontSize: "0.92rem", lineHeight: 1.6 }}>{es ? ES_WEBINAR_LINES.annual : WATCH_WEBINAR_ANNUAL_LINE}</p>
+        <p style={{ color: C.mist, fontSize: "0.92rem", lineHeight: 1.6 }}>{es ? ES_WEBINAR_LINES.dfy : WATCH_WEBINAR_DFY_LINE}</p>
+        <p style={{ color: C.mist, fontSize: "0.92rem", lineHeight: 1.6 }}>{es ? ES_WEBINAR_LINES.follow : WATCH_WEBINAR_FOLLOW_THROUGH_LINE}</p>
 
         <section style={{ marginTop: "1.75rem", padding: "1.25rem", background: C.water, border: `1px solid ${C.line}`, borderRadius: "8px", fontSize: "0.88rem", lineHeight: 1.6, color: C.mist }}>
+          {es ? (
+            <SpanishTerms lang={lang} />
+          ) : (
+            <>
           <h3 style={{ margin: "0 0 0.6rem", color: C.cream, fontSize: "0.98rem" }}>Renewal, cancellation, and refund terms</h3>
           <p style={{ margin: "0 0 0.6rem" }}>
             <strong style={{ color: C.cream }}>Annual membership and renewal:</strong> The Watch is an annual membership ($997/year) with no free trial. Your Watch membership renews automatically at $997/year unless you cancel before the renewal date. Any optional DIY build add-on selected above is a one-time charge today and does not renew.
@@ -397,10 +491,57 @@ export function WatchWebinarCheckout({ testMode = false }: { testMode?: boolean 
             </Link>
             .
           </p>
-        </section>
+            </>
+          )}
+          </section>
+        {es && <SpanishPolicyLinks />}
       </section>
-      <SharedFooter />
+      <SharedFooter lang={lang} />
     </main>
+  );
+}
+
+const ES_WEBINAR_LINES = {
+  payment: "Aceptamos Apple Pay, Google Pay y todas las tarjetas de crédito principales. No ofrecemos financiamiento. No somos un banco.",
+  annual: "Esta es una membresía anual. Cuando te unes, todo está abierto, sin esperas y sin contenido por entregas. No ofrecemos planes mensuales ni trimestrales.",
+  dfy: "¿Quieres que hagamos la construcción por ti? Empieza en $2,497 con la membresía de The Watch y no se cobra aquí. Primero hazte miembro, y la construcción se define contigo.",
+  follow: "Te damos la hoja de ruta y un camino comprobado para avanzar. Sin tu constancia, no hay garantía.",
+};
+
+function SpanishTerms({ lang }: { lang: WatchLanguage }) {
+  const paths = watchPathsFor(lang);
+  return (
+    <>
+      <h3 style={{ margin: "0 0 0.6rem", color: C.cream, fontSize: "0.98rem" }}>{ES_CHECKOUT.termsTitle}</h3>
+      <p style={{ margin: "0 0 0.6rem" }}>
+        <strong style={{ color: C.cream }}>{ES_CHECKOUT.renewalLabel}</strong> {ES_CHECKOUT.renewalBody}
+      </p>
+      <p style={{ margin: "0 0 0.6rem" }}>
+        <strong style={{ color: C.cream }}>{ES_CHECKOUT.refundLabel}</strong> {ES_CHECKOUT.refundBody}
+      </p>
+      <p style={{ margin: "0 0 0.6rem" }}>
+        <strong style={{ color: C.cream }}>{ES_CHECKOUT.cancellationLabel}</strong> {ES_CHECKOUT.cancellationBefore}{" "}
+        <a href="mailto:support@beaconmomentum.com" style={{ color: C.alert }}>
+          support@beaconmomentum.com
+        </a>{" "}
+        {ES_CHECKOUT.cancellationAfter}
+      </p>
+      <p style={{ margin: 0 }}>
+        <strong style={{ color: C.cream }}>{ES_CHECKOUT.supportLabel}</strong> {ES_CHECKOUT.supportBefore}{" "}
+        <a href="mailto:support@beaconmomentum.com" style={{ color: C.alert }}>
+          support@beaconmomentum.com
+        </a>{" "}
+        {ES_CHECKOUT.supportAfter}{" "}
+        <Link href={paths.refund} style={{ color: C.alert }}>
+          {ES_CHECKOUT.refundPolicyLink}
+        </Link>{" "}
+        {ES_CHECKOUT.refundPolicyUpdated} {ES_CHECKOUT.and}{" "}
+        <Link href={paths.terms} style={{ color: C.alert }}>
+          {ES_CHECKOUT.termsLink}
+        </Link>
+        .
+      </p>
+    </>
   );
 }
 

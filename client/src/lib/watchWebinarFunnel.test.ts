@@ -149,8 +149,9 @@ describe("Watch webinar first-party funnel", () => {
       expect(properties).toEqual({
         funnel: "watch_webinar",
         path: properties?.path,
+        lang: "en",
       });
-      expect(Object.keys(properties ?? {}).sort()).toEqual(["funnel", "path"]);
+      expect(Object.keys(properties ?? {}).sort()).toEqual(["funnel", "lang", "path"]);
     }
     expect(calls[0]?.[1]?.path).toBe("/the-watch/webinar");
     expect(calls[3]?.[1]?.path).toBe("/the-watch/webinar-checkout");

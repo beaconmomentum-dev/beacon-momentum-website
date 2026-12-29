@@ -8,11 +8,16 @@
 import { Link } from "wouter";
 import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import { BEACON_BUSINESS_LINE } from "@shared/businessIdentity";
+import { ES_FOOTER_LABELS } from "@shared/watchWebinarSpanishCopy";
 
 const COMPANY_LINE = BEACON_BUSINESS_LINE;
 const COMPANY_NAME = "Beacon Momentum LLC";
 
-export default function SharedFooter() {
+export default function SharedFooter({ lang = "en" }: { lang?: "en" | "es" } = {}) {
+  const es = lang === "es";
+  const policyHref = (href: string) =>
+    es && (href === "/privacy" || href === "/terms" || href === "/refund") ? "/es" + href : href;
+  const policyLabel = (label: string) => (es ? ES_FOOTER_LABELS[label] ?? label : label);
   const year = new Date().getFullYear();
 
   const START_HERE = [
@@ -223,7 +228,7 @@ export default function SharedFooter() {
             <p style={{ color: "rgba(250,248,244,0.55)", fontFamily: "'Lora', Georgia, serif", fontSize: "0.78rem", lineHeight: 1.55, margin: "0 0 0.9rem" }}>
               Need help or a policy document? Contact <a href="mailto:support@beaconmomentum.com" style={{ color: "#FAF8F4", display: "inline-block", minHeight: "44px", boxSizing: "border-box", verticalAlign: "middle" }}>support@beaconmomentum.com</a>. Include the property name and the page or action involved so we can route your request correctly.
             </p>
-            {SUPPORT_AND_POLICIES.map((l) => <NavLink key={l.label} href={l.href} label={l.label} />)}
+            {SUPPORT_AND_POLICIES.map((l) => <NavLink key={l.label} href={policyHref(l.href)} label={policyLabel(l.label)} />)}
           </div>
         </div>
 

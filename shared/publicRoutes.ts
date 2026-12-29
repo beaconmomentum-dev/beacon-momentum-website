@@ -1,5 +1,18 @@
 import { getFieldNote, getSignalArticle } from "./seoCatalog";
 import { getLegacyRule, normalizePublicPath } from "./legacyRedirects";
+import {
+  isWatchSpanishRoute,
+  isWatchWebinarSpanishEnabledValue,
+  WATCH_WEBINAR_SPANISH_FLAG_ENV,
+} from "./watchWebinarSpanish";
+
+/**
+ * Spanish Watch webinar routes are public documents only while the staging
+ * flag WATCH_WEBINAR_SPANISH_ENABLED is on. Off by default.
+ */
+export function isWatchWebinarSpanishEnabled(): boolean {
+  return isWatchWebinarSpanishEnabledValue(process.env[WATCH_WEBINAR_SPANISH_FLAG_ENV]);
+}
 
 const STATIC_PUBLIC_ROUTES = new Set([
   "/",
@@ -62,6 +75,7 @@ export function isKnownPublicDocumentRoute(pathname: string): boolean {
   const path = normalizePublicPath(pathname);
   if (getLegacyRule(path)?.status === 404) return false;
   if (STATIC_PUBLIC_ROUTES.has(path)) return true;
+  if (isWatchSpanishRoute(path)) return isWatchWebinarSpanishEnabled();
   if (path.startsWith("/_ops/")) return true;
   if (path.startsWith("/signal/")) {
     return Boolean(getSignalArticle(path.slice("/signal/".length)));

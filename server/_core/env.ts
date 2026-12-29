@@ -29,6 +29,9 @@ export const ENV = {
   watchWebinarVideoUrl: process.env.WATCH_WEBINAR_VIDEO_URL ?? "",
   watchWebinarThumbnailUrl: process.env.WATCH_WEBINAR_THUMBNAIL_URL ?? "",
   watchWebinarCaptionsUrl: process.env.WATCH_WEBINAR_CAPTIONS_URL ?? "",
+  /** Optional https URL or same-origin path for the Spanish Watch webinar recording. */
+  watchWebinarSpanishVideoUrl: process.env.WATCH_WEBINAR_SPANISH_VIDEO_URL ?? "",
+  watchWebinarSpanishCaptionsUrl: process.env.WATCH_WEBINAR_SPANISH_CAPTIONS_URL ?? "",
   /** Server-only Stripe test-mode credentials used exclusively by the internal Watch lifecycle verification path. */
   stripeTestSecretKey: process.env.STRIPE_TEST_SECRET_KEY ?? "",
   stripeTestPublishableKey: process.env.STRIPE_TEST_PUBLISHABLE_KEY ?? "",
