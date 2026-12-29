@@ -12,16 +12,18 @@ const SONGS = [
   { part: "Part 3", file: "the-light-kept-traveling", title: "The Light Kept Traveling", length: "5:17", href: "https://vimeo.com/digitalgrandpa/thelightkepttraveling" },
 ];
 
-export default function LightSongs({ heading = "Where the light comes from", dark = false }: { heading?: string; dark?: boolean }) {
+export default function LightSongs({ heading, dark = false, lang = "en" }: { heading?: string; dark?: boolean; lang?: "en" | "es" }) {
+  const es = lang === "es";
+  const resolvedHeading = heading ?? (es ? "De dónde viene la luz" : "Where the light comes from");
   const ink = dark ? "var(--beacon-parchment)" : "var(--beacon-charcoal)";
   const muted = dark ? "rgba(245,243,236,.72)" : "rgba(22,36,51,.72)";
   return (
     <section aria-labelledby="light-songs-heading" className="light-songs" style={{ color: ink }}>
       <div className="container" style={{ maxWidth: 1100 }}>
-        <p className="home-eyebrow">Our story</p>
-        <h2 id="light-songs-heading" style={{ fontSize: "clamp(2rem,4vw,3rem)", lineHeight: 1.08, margin: "0.6rem 0 0" }}>{heading}</h2>
+        <p className="home-eyebrow">{es ? "Nuestra historia" : "Our story"}</p>
+        <h2 id="light-songs-heading" style={{ fontSize: "clamp(2rem,4vw,3rem)", lineHeight: 1.08, margin: "0.6rem 0 0" }}>{resolvedHeading}</h2>
         <p style={{ color: muted, fontSize: "1.05rem", lineHeight: 1.75, margin: "1.1rem 0 0", maxWidth: 680 }}>
-          Three original songs from my own life, about the road that led me to write as Digital Grandpa and to serve through Beacon Momentum.
+          {es ? "Tres canciones originales de mi propia vida, sobre el camino que me llevó a escribir como Digital Grandpa y a servir a través de Beacon Momentum." : "Three original songs from my own life, about the road that led me to write as Digital Grandpa and to serve through Beacon Momentum."}
         </p>
         <div className="light-songs-grid">
           {SONGS.map((s) => (
@@ -39,7 +41,7 @@ export default function LightSongs({ heading = "Where the light comes from", dar
                   aria-label={`${s.part}: ${s.title}, an original song by Bob Burr`}
                 >
                   <source src={`/media/songs/${s.file}.mp4`} type="video/mp4" />
-                  Your browser does not support embedded video.{" "}
+                  {es ? "Su navegador no admite video integrado." : "Your browser does not support embedded video."}{" "}
                   <a href={`/media/songs/${s.file}.mp4`}>Watch {s.title}</a>
                 </video>
               </div>

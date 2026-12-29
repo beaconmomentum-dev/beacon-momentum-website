@@ -136,6 +136,7 @@ export function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
         termsAccepted: z.literal(true),
         checkoutAttemptId: z.string().uuid(),
         refCode: z.string().trim().max(64).optional(),
+        lang: z.enum(["en", "es"]).optional(),
       })
     )
     .mutation(async ({ input }) => {
@@ -148,12 +149,23 @@ export function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
       try {
         await verifyWatchPriceForTier(stripe, priceId, tier);
         const matchingCustomers = await stripe.customers.list({ email: input.email, limit: 1 });
+        const preferredLanguage = input.lang ?? "en";
         const customer = matchingCustomers.data[0]
-          ? matchingCustomers.data[0]
+          ? (input.lang
+              ? await stripe.customers.update(matchingCustomers.data[0].id, {
+                  preferred_locales: [preferredLanguage],
+                  metadata: {
+                    ...(matchingCustomers.data[0].metadata ?? {}),
+                    preferred_language: preferredLanguage,
+                  },
+                })
+              : matchingCustomers.data[0])
           : await stripe.customers.create({
               email: input.email,
               name: input.name,
+              preferred_locales: [preferredLanguage],
               metadata: {
+                preferred_language: preferredLanguage,
                 beacon_offering: OFFERING_KEY,
                 billing_mode: config.mode,
                 enrollment_source: config.enrollmentSource,
@@ -175,6 +187,7 @@ export function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
               ...(tier === "FOUNDING_497" ? { founding_year: "2026" } : {}),
               billing_mode: config.mode,
               enrollment_source: config.enrollmentSource,
+              preferred_language: preferredLanguage,
               ...(partnerRef ? { ref: partnerRef, ref_code: partnerRef } : {}),
             },
             expand: ["latest_invoice.confirmation_secret"],

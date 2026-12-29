@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const created: Array<Record<string, unknown>> = [];
+  const createdCustomers: Array<Record<string, unknown>> = [];
 const prices: Record<
   string,
   {
@@ -65,8 +66,14 @@ vi.mock("stripe", () => {
     };
     customers = {
       list: async () => ({ data: [] }),
-      create: async () => ({ id: "cus_test", deleted: false }),
-      update: async () => ({ id: "cus_test", deleted: false }),
+      create: async (params: Record<string, unknown>) => {
+        createdCustomers.push(params);
+        return { id: "cus_test", deleted: false };
+      },
+      update: async (_id: string, params: Record<string, unknown>) => {
+        createdCustomers.push(params);
+        return { id: "cus_test", deleted: false };
+      },
     };
     subscriptions = {
       create: async (params: Record<string, unknown>) => {
@@ -116,6 +123,7 @@ const input = {
 describe("Watch webinar checkout", () => {
   beforeEach(() => {
     created.length = 0;
+    createdCustomers.length = 0;
   });
 
   it("sells $997 annual membership without the founding price", async () => {
@@ -198,6 +206,19 @@ describe("Watch webinar checkout", () => {
       resetHomeLabLedgerForTests();
       resetWatchAffiliateLedgerForTests();
     }
+  });
+
+  it("sets Stripe customer preferred_locales and metadata preferred_language for Spanish and English", async () => {
+    await caller().createEnrollment({ ...input, tier: "watch_only", lang: "es" });
+    expect(createdCustomers[0]?.preferred_locales).toEqual(["es"]);
+    expect((createdCustomers[0]?.metadata as Record<string, unknown>)?.preferred_language).toBe("es");
+    expect((created[0]?.metadata as Record<string, unknown>)?.preferred_language).toBe("es");
+
+    created.length = 0;
+    createdCustomers.length = 0;
+    await caller().createEnrollment({ ...input, tier: "watch_only", checkoutAttemptId: "9f1f7c56-6f43-4a39-9d38-1f9a2a3b0c99" });
+    expect(createdCustomers[0]?.preferred_locales).toEqual(["en"]);
+    expect((createdCustomers[0]?.metadata as Record<string, unknown>)?.preferred_language).toBe("en");
   });
 
   it("lets the existing Watch webhook grant membership for webinar subscriptions", () => {

@@ -116,12 +116,7 @@ export default function SpanishAssessmentPage() {
     setSending(true);
     setSendErr("");
     try {
-      await submitPathfinderResult({
-        email: email.trim(),
-        firstName: firstName.trim() || undefined,
-        pillar: result,
-        answers,
-      });
+      await submitPathfinderResult(email.trim(), result, Object.fromEntries(answers.map((a, i) => [String(i + 1), a])), firstName.trim() || undefined);
       setSent(true);
     } catch {
       setSendErr("No pudimos guardar su resultado en este momento. Puede escribir a support@beaconmomentum.com.");
@@ -140,7 +135,8 @@ export default function SpanishAssessmentPage() {
     }
   }
 
-  const pillarCopy = result ? ES_ASSESSMENT.pillars[result as keyof typeof ES_ASSESSMENT.pillars] : null;
+  const pillarKey = result as keyof typeof ES_ASSESSMENT.pillarTaglines | null;
+  const pillarCopy = pillarKey ? { name: pillarKey.toUpperCase(), tagline: ES_ASSESSMENT.pillarTaglines[pillarKey], description: ES_ASSESSMENT.pillarDescriptions[pillarKey] } : null;
   const pillarColor = result ? PILLAR_COLORS[result] ?? "#1A5C6B" : "#1A5C6B";
 
   return (
@@ -226,12 +222,12 @@ export default function SpanishAssessmentPage() {
               <div style={{ background: "#fff", border: "2px solid " + pillarColor, padding: "2rem", display: "grid", gap: "1.25rem" }}>
                 <div>
                   <p style={{ color: pillarColor, fontSize: "0.8rem", fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", margin: 0 }}>
-                    {ES_ASSESSMENT.resultLabel}
+                    {ES_ASSESSMENT.resultEyebrow}
                   </p>
                   <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "2.2rem", margin: "0.4rem 0 0.5rem" }}>
                     {PILLAR_LABELS[result]} — {pillarCopy.tagline}
                   </h2>
-                  <p style={{ color: "#2C2416", lineHeight: 1.7, margin: 0 }}>{pillarCopy.summary}</p>
+                  <p style={{ color: "#2C2416", lineHeight: 1.7, margin: 0 }}>{pillarCopy.description}</p>
                 </div>
 
                 {!sent ? (
@@ -286,7 +282,7 @@ export default function SpanishAssessmentPage() {
                     {copied ? "Enlace copiado" : "Compartir resultado"}
                   </button>
                   <button type="button" onClick={restart} style={{ background: "transparent", border: 0, color: "#4F5D6B", cursor: "pointer", textDecoration: "underline" }}>
-                    {ES_ASSESSMENT.retakeButton}
+                    {ES_ASSESSMENT.restartButton}
                   </button>
                 </div>
               </div>

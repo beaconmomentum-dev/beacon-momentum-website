@@ -213,6 +213,7 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
             existing && !existing.deleted
               ? await stripe.customers.update(existing.id, {
                   name: input.name,
+                  preferred_locales: [input.lang === "es" ? "es" : "en"],
                   metadata: {
                     beacon_offering: OFFERING_KEY,
                     watch_webinar_tier: input.tier,
@@ -225,6 +226,7 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
               : await stripe.customers.create({
                   email: input.email,
                   name: input.name,
+                  preferred_locales: [input.lang === "es" ? "es" : "en"],
                   metadata: {
                     beacon_offering: OFFERING_KEY,
                     watch_webinar_tier: input.tier,

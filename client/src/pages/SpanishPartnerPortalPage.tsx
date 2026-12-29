@@ -123,7 +123,7 @@ export default function SpanishPartnerPortalPage() {
   }
 
   const origin = typeof window !== "undefined" ? window.location.origin : "https://beaconmomentum.com";
-  const partnerCode = dashboard.data?.partner?.code ?? "";
+  const partnerCode = dashboard.data?.partnerCode ?? "";
   const esReferralUrl = partnerCode ? origin + "/es/the-watch/webinar?ref=" + encodeURIComponent(partnerCode) : "";
   const enReferralUrl = partnerCode ? origin + "/the-watch/webinar?ref=" + encodeURIComponent(partnerCode) : "";
 
@@ -152,9 +152,9 @@ export default function SpanishPartnerPortalPage() {
             {!me.data ? (
               <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "2rem", maxWidth: "560px" }}>
                 <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", marginTop: 0 }}>
-                  {ES_PARTNERS_WATCH.signInHeading}
+                  {ES_PARTNERS_WATCH.title}
                 </h2>
-                <p style={{ color: "#4F5D6B", lineHeight: 1.65 }}>{ES_PARTNERS_WATCH.signInBody}</p>
+                <p style={{ color: "#4F5D6B", lineHeight: 1.65 }}>{ES_PARTNERS_WATCH.lead}</p>
                 <form onSubmit={onRequestLogin} style={{ display: "grid", gap: "0.9rem", marginTop: "1.25rem" }}>
                   <label style={{ fontWeight: 700, fontSize: "0.9rem" }}>
                     {ES_PARTNERS_WATCH.emailLabel}
@@ -172,7 +172,7 @@ export default function SpanishPartnerPortalPage() {
                     disabled={requestLogin.isPending}
                     style={{ background: "#C49F53", color: "#0B1928", fontWeight: 800, padding: "0.85rem 1.25rem", border: 0, cursor: "pointer", justifySelf: "start" }}
                   >
-                    {requestLogin.isPending ? ES_PARTNERS_WATCH.sendingButton : ES_PARTNERS_WATCH.sendButton}
+                    {requestLogin.isPending ? ES_PARTNERS_WATCH.requestingButton : ES_PARTNERS_WATCH.requestButton}
                   </button>
                 </form>
                 {notice && <p role="status" style={{ marginTop: "1rem", color: "#1E5E4F", fontWeight: 600 }}>{notice}</p>}
@@ -189,10 +189,10 @@ export default function SpanishPartnerPortalPage() {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
                   <div>
                     <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "2rem", margin: 0 }}>
-                      {dashboard.data.partner.name}
+                      {dashboard.data.partnerCode}
                     </h2>
                     <p style={{ margin: "0.25rem 0 0", color: "#4F5D6B" }}>
-                      Código de socio: <strong>{dashboard.data.partner.code}</strong>
+                      Código de socio: <strong>{dashboard.data.partnerCode}</strong>
                     </p>
                   </div>
                   <button
@@ -200,7 +200,7 @@ export default function SpanishPartnerPortalPage() {
                     onClick={() => void onLogout()}
                     style={{ background: "transparent", border: "1px solid rgba(22,36,51,0.3)", padding: "0.6rem 1rem", cursor: "pointer" }}
                   >
-                    {ES_PARTNERS_WATCH.signOut}
+                    {ES_PARTNERS_WATCH.signOutButton}
                   </button>
                 </div>
 
@@ -273,9 +273,9 @@ export default function SpanishPartnerPortalPage() {
                     <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.65rem" }}>Tabla de socios</h3>
                     <div style={{ display: "grid", gap: "0.5rem" }}>
                       {leaderboard.data.rows.map((entry, i) => (
-                        <div key={entry.code + i} style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.12)", padding: "0.75rem 1rem", display: "flex", justifyContent: "space-between" }}>
-                          <span>#{i + 1} {entry.displayName}</span>
-                          <span>{entry.salesCount} ventas · {formatUsd(entry.totalCommissionCents)}</span>
+                        <div key={entry.partnerCode + i} style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.12)", padding: "0.75rem 1rem", display: "flex", justifyContent: "space-between" }}>
+                          <span>#{i + 1} {entry.partnerName}</span>
+                          <span>{entry.referredSales} ventas · {formatUsd(entry.commissionCents)}</span>
                         </div>
                       ))}
                     </div>
@@ -287,7 +287,7 @@ export default function SpanishPartnerPortalPage() {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <h2 style={{ margin: 0 }}>Vista de administración</h2>
                   <button type="button" onClick={() => void onLogout()} style={{ padding: "0.5rem 0.9rem", cursor: "pointer" }}>
-                    {ES_PARTNERS_WATCH.signOut}
+                    {ES_PARTNERS_WATCH.signOutButton}
                   </button>
                 </div>
                 <p style={{ color: "#4F5D6B" }}>
