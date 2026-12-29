@@ -67,7 +67,6 @@ const STEPS_ES: { step: string; label: string; title: string; body: string; link
     body: "Elija la opción que se ajuste al trabajo que tiene por delante. Cada condición aparece en la página antes de pagar.",
     links: [
       { label: "The Watch — membresía anual", href: "/es/the-watch" },
-      { label: "Home-Lab Pack", href: "/es/home-lab-pack", note: "Disponible después del webinar." },
       { label: "Sesión de trabajo de $297", href: "https://beaconlabs.ai/working-session/", external: true },
     ],
   },

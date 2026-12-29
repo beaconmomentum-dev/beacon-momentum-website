@@ -96,12 +96,6 @@ export const ES_HOME = {
       href: "/es/assessment",
     },
     {
-      title: "DIY Home Lab y agentes",
-      body: "Conozca las mejoras opcionales del webinar: el DIY Home Lab y construir agentes de forma segura.",
-      cta: "Ver las mejoras",
-      href: "/es/home-lab-pack",
-    },
-    {
       title: "Guías de campo",
       body: "Consulte los cinco caminos de Beacon y el estado actual de las guías descargables.",
       cta: "Ver guías de campo",

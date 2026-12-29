@@ -45,7 +45,6 @@ const PRIMARY_LINKS_ES: NavigationLink[] = [
 
 const EXPLORE_LINKS_ES: NavigationLink[] = [
   { label: ES_NAV.fieldGuides, href: "/es/field-guides" },
-  { label: ES_NAV.upgrades, href: "/es/home-lab-pack" },
   { label: ES_NAV.partners, href: "/es/partners/watch" },
 ];
 
