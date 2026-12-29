@@ -6,6 +6,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import ts from "typescript";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DATA_DIR = path.join(ROOT, "client", "src", "data");
@@ -105,8 +106,117 @@ function relatedOfferFor(article) {
   return null;
 }
 
+// Some articles keep shared metadata in a constant and spread it into the article.
+// Read those declarations without executing the content modules.
+function parseSharedMetadataArticles(file, source) {
+  const sf = ts.createSourceFile(
+    file,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+  );
+  const declarations = new Map();
+  for (const statement of sf.statements) {
+    if (!ts.isVariableStatement(statement)) continue;
+    for (const declaration of statement.declarationList.declarations) {
+      if (ts.isIdentifier(declaration.name) && declaration.initializer) {
+        declarations.set(declaration.name.text, declaration.initializer);
+      }
+    }
+  }
+
+  function unwrap(node, seen) {
+    if (!node || seen.has(node)) return undefined;
+    if (
+      ts.isParenthesizedExpression(node) ||
+      ts.isAsExpression(node) ||
+      ts.isSatisfiesExpression(node)
+    ) {
+      seen.add(node);
+      return unwrap(node.expression, seen);
+    }
+    if (ts.isIdentifier(node)) {
+      seen.add(node);
+      return unwrap(declarations.get(node.text), seen);
+    }
+    return node;
+  }
+
+  function stringValue(node, depth = 0) {
+    if (depth > 10) return "";
+    const value = unwrap(node, new Set());
+    if (!value) return "";
+    if (ts.isStringLiteral(value) || ts.isNoSubstitutionTemplateLiteral(value))
+      return value.text;
+    if (ts.isPropertyAccessExpression(value)) {
+      return objectValue(
+        unwrap(value.expression, new Set()),
+        value.name.text,
+        depth + 1,
+      );
+    }
+    return "";
+  }
+
+  function objectValue(object, key, depth = 0) {
+    if (!object || !ts.isObjectLiteralExpression(object) || depth > 10)
+      return "";
+    let result = "";
+    for (const property of object.properties) {
+      if (ts.isSpreadAssignment(property)) {
+        const inherited = objectValue(
+          unwrap(property.expression, new Set()),
+          key,
+          depth + 1,
+        );
+        if (inherited) result = inherited;
+      } else if (
+        property.name &&
+        (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) &&
+        property.name.text === key
+      ) {
+        if (ts.isPropertyAssignment(property))
+          result = stringValue(property.initializer, depth + 1);
+        if (ts.isShorthandPropertyAssignment(property))
+          result = stringValue(property.name, depth + 1);
+      }
+    }
+    return result;
+  }
+
+  const found = [];
+  function visit(node) {
+    if (
+      ts.isObjectLiteralExpression(node) &&
+      node.properties.some(ts.isSpreadAssignment)
+    ) {
+      const id = objectValue(node, "id");
+      const title = objectValue(node, "title");
+      const body = objectValue(node, "body");
+      if (id && title && body) {
+        found.push({
+          id,
+          title,
+          body,
+          excerpt: objectValue(node, "excerpt"),
+          date: objectValue(node, "date"),
+          image:
+            objectValue(node, "heroImage") || objectValue(node, "thumbnail"),
+          category: objectValue(node, "category"),
+          pillar: objectValue(node, "pillar"),
+        });
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(sf);
+  return found;
+}
+
 function parseArticles() {
   const byId = new Map();
+  const sharedOnly = new Set();
   for (const file of SOURCE_FILES) {
     const source = fs.readFileSync(file, "utf8");
     for (const objectSource of splitObjects(source)) {
@@ -141,6 +251,42 @@ function parseArticles() {
       }
     }
   }
+  // Preserve existing extraction for already cataloged articles and add only
+  // articles whose metadata is inherited from a shared constant.
+  for (const file of SOURCE_FILES) {
+    const source = fs.readFileSync(file, "utf8");
+    for (const found of parseSharedMetadataArticles(file, source)) {
+      if (found.id.startsWith("http") || found.id.includes("/")) continue;
+      const description = clipDescription(
+        found.excerpt || stripHtml(found.body),
+        found.title,
+      );
+      const article = {
+        id: found.id,
+        path: "/signal/" + found.id,
+        title: found.title,
+        description,
+        excerpt: found.excerpt || description,
+        date: found.date,
+        image: found.image,
+        category: found.category,
+        pillar: found.pillar,
+        body: found.body,
+        relatedOffer: null,
+      };
+      // Restore these articles without adding promotional blocks they did not have.
+      if (!byId.has(article.id)) {
+        byId.set(article.id, article);
+        sharedOnly.add(article.id);
+      } else if (
+        sharedOnly.has(article.id) &&
+        article.body.length > byId.get(article.id).body.length
+      ) {
+        byId.set(article.id, article);
+      }
+    }
+  }
+
   return [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 

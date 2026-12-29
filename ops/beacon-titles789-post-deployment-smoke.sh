@@ -92,6 +92,7 @@ check_absent() {
 check_route() {
   local slug="$1"
   local label="$2"
+  local expected_title="$3"
   local body="$WORK_DIR/${slug}.html"
   local headers="$WORK_DIR/${slug}.headers"
   local url="$BASE_URL/signal/$slug"
@@ -103,7 +104,8 @@ check_route() {
     return
   fi
 
-  check_contains "$body" '<title>The Signal — Beacon Momentum</title>' "$label pre-hydration shell title is present"
+  check_contains "$body" "<title>$expected_title — Beacon Momentum</title>" "$label article title is present"
+  check_contains "$body" "rel=\"canonical\" href=\"https://beaconmomentum.com/signal/$slug\"" "$label canonical link matches the article"
   printf 'NOTE  %s hydrated document title and semantic publication date are delegated to the browser smoke harness.\n' "$label"
   check_absent "$body" '[APPROVED PUBLICATION DATE]' "$label has no publication-date placeholder"
   check_absent "$body" 'PRIVATE — HOLD' "$label has no private-hold marker"
@@ -195,13 +197,16 @@ fi
 printf '%s\n' '--- Titles 7–9 route checks ---'
 check_route \
   'ai-advertising-agent-measurement' \
-  'Title 7 — AI Advertising Agent Measurement'
+  'Title 7 — AI Advertising Agent Measurement' \
+  'AI Advertising Agent Measurement'
 check_route \
   'a-forecast-is-not-a-finish-line' \
-  'Title 8 — A Forecast Is Not a Finish Line'
+  'Title 8 — A Forecast Is Not a Finish Line' \
+  'A Forecast Is Not a Finish Line'
 check_route \
   'claude-meetings-a-permission-system-not-a-notetaker' \
-  'Title 9 — Claude Meetings'
+  'Title 9 — Claude Meetings' \
+  'Claude Meetings: A Permission System, Not a Notetaker'
 
 printf '%s\n' '--- capture endpoint check ---'
 capture_url="$BASE_URL/api/trpc/capture.submit?batch=1"
