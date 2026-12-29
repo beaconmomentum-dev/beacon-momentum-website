@@ -177,6 +177,7 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
           termsAccepted: z.literal(true),
           checkoutAttemptId: z.string().uuid(),
           refCode: z.string().trim().max(64).optional(),
+          lang: z.enum(["en", "es"]).optional(),
         }),
       )
       .mutation(async ({ input, ctx }) => {
@@ -217,6 +218,7 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
                     watch_webinar_tier: input.tier,
                     billing_mode: config.mode,
                     enrollment_source: config.enrollmentSource,
+                    preferred_language: input.lang ?? "en",
                     ...referralMetadata,
                   },
                 })
@@ -228,6 +230,7 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
                     watch_webinar_tier: input.tier,
                     billing_mode: config.mode,
                     enrollment_source: config.enrollmentSource,
+                    preferred_language: input.lang ?? "en",
                     ...referralMetadata,
                   },
                 });
@@ -251,6 +254,7 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
                 watch_webinar_tier: input.tier,
                 billing_mode: config.mode,
                 enrollment_source: config.enrollmentSource,
+                preferred_language: input.lang ?? "en",
                 ...referralMetadata,
               },
               expand: ["latest_invoice.confirmation_secret"],

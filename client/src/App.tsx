@@ -47,6 +47,29 @@ const SpanishTermsPage = lazy(() =>
 const SpanishRefundPage = lazy(() =>
   import("@/pages/WatchSpanishLegalPages").then((m) => ({ default: m.SpanishRefundPage })),
 );
+const SpanishHomePage = lazy(() =>
+  import("@/pages/SpanishPublicPages").then((m) => ({ default: m.SpanishHomePage })),
+);
+const SpanishTheWatchPage = lazy(() =>
+  import("@/pages/SpanishPublicPages").then((m) => ({ default: m.SpanishTheWatchPage })),
+);
+const SpanishAboutPage = lazy(() =>
+  import("@/pages/SpanishPublicPages").then((m) => ({ default: m.SpanishAboutPage })),
+);
+const SpanishContactPage = lazy(() =>
+  import("@/pages/SpanishPublicPages").then((m) => ({ default: m.SpanishContactPage })),
+);
+const SpanishFieldGuidesPage = lazy(() =>
+  import("@/pages/SpanishPublicPages").then((m) => ({ default: m.SpanishFieldGuidesPage })),
+);
+const SpanishHomeLabPackPage = lazy(() =>
+  import("@/pages/SpanishPublicPages").then((m) => ({ default: m.SpanishHomeLabPackPage })),
+);
+const SpanishHomeLabWorksheetPage = lazy(() =>
+  import("@/pages/SpanishPublicPages").then((m) => ({ default: m.SpanishHomeLabWorksheetPage })),
+);
+const SpanishAssessmentPage = lazy(() => import("@/pages/SpanishAssessmentPage"));
+const SpanishPartnerPortalPage = lazy(() => import("@/pages/SpanishPartnerPortalPage"));
 const TheWatchWebinarConfirmationPage = lazy(
   () => import("@/pages/TheWatchWebinarConfirmationPage"),
 );
@@ -224,6 +247,15 @@ function Router() {
       <Route path="/the-watch/checkout" component={TheWatchCheckoutPage} />
       <Route path="/the-watch/webinar" component={TheWatchWebinarPage} />
       {/* Spanish Watch webinar funnel (staged behind WATCH_WEBINAR_SPANISH_ENABLED). */}
+      <Route path="/es" component={SpanishHomePage} />
+      <Route path="/es/the-watch" component={SpanishTheWatchPage} />
+      <Route path="/es/about" component={SpanishAboutPage} />
+      <Route path="/es/contact" component={SpanishContactPage} />
+      <Route path="/es/assessment" component={SpanishAssessmentPage} />
+      <Route path="/es/field-guides" component={SpanishFieldGuidesPage} />
+      <Route path="/es/home-lab-pack" component={SpanishHomeLabPackPage} />
+      <Route path="/es/home-lab-webinar/worksheet" component={SpanishHomeLabWorksheetPage} />
+      <Route path="/es/partners/watch" component={SpanishPartnerPortalPage} />
       <Route path="/es/the-watch/webinar" component={TheWatchWebinarPage} />
       <Route path="/es/the-watch/webinar-checkout" component={TheWatchWebinarCheckoutPage} />
       <Route path="/es/the-watch/webinar-confirmation" component={TheWatchWebinarConfirmationPage} />

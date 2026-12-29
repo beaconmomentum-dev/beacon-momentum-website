@@ -96,7 +96,7 @@ export const watchAffiliateRouter = router({
     }),
 
   requestLogin: publicProcedure
-    .input(z.object({ email: z.string().trim().email().max(320) }))
+    .input(z.object({ email: z.string().trim().email().max(320), lang: z.enum(["en", "es"]).optional() }))
     .mutation(async ({ input, ctx }) => {
       const origin = ctx.req.get("origin");
       const localLoopback = Boolean(origin && !ENV.isProduction && /^http:\/\/127\.0\.0\.1(?::\d+)?$/.test(origin));
@@ -112,9 +112,10 @@ export const watchAffiliateRouter = router({
         ledger: getWatchAffiliateLedger(),
       });
       if (issued) {
-        const loginUrl = `${publicOrigin()}/partners/watch?token=${issued.token}`;
+        const partnerPath = input.lang === "es" ? "/es/partners/watch" : "/partners/watch";
+        const loginUrl = `${publicOrigin()}${partnerPath}?token=${issued.token}`;
         try {
-          await deliverWatchAffiliateMail(buildWatchAffiliateLoginMail({ email: issued.email, loginUrl }));
+          await deliverWatchAffiliateMail(buildWatchAffiliateLoginMail({ email: issued.email, loginUrl, lang: input.lang }));
         } catch (error) {
           console.error("[Watch affiliate] Sign-in email failed", error);
         }

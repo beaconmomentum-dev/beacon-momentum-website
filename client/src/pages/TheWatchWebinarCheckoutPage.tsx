@@ -289,6 +289,7 @@ function WatchWebinarCheckoutContent({
         termsAccepted: true,
         checkoutAttemptId: crypto.randomUUID(),
         refCode: captureWatchPartnerRefFromLocation() ?? undefined,
+        lang,
       });
       setCheckout({
         clientSecret: response.clientSecret,

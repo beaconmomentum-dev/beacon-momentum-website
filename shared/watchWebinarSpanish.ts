@@ -1,5 +1,6 @@
 /**
- * Spanish (Mexican / Latin American) version of the Watch webinar funnel.
+ * Spanish (Mexican / Latin American) version of the Watch webinar funnel and
+ * bilingual Watch member public path.
  *
  * Staged behind a flag. The Spanish routes, the English/Español switch, the
  * hreflang links, and the Spanish sitemap entry exist only when
@@ -20,6 +21,15 @@ export const WATCH_WEBINAR_CONFIRMATION_EN_PATH = "/the-watch/webinar-confirmati
 export const WATCH_WEBINAR_CONFIRMATION_ES_PATH = "/es/the-watch/webinar-confirmation";
 
 export const WATCH_SPANISH_ROUTES = [
+  "/es",
+  "/es/the-watch",
+  "/es/about",
+  "/es/contact",
+  "/es/assessment",
+  "/es/field-guides",
+  "/es/home-lab-pack",
+  "/es/home-lab-webinar/worksheet",
+  "/es/partners/watch",
   WATCH_WEBINAR_ES_PATH,
   WATCH_WEBINAR_CHECKOUT_ES_PATH,
   WATCH_WEBINAR_CONFIRMATION_ES_PATH,
@@ -27,6 +37,24 @@ export const WATCH_SPANISH_ROUTES = [
   "/es/terms",
   "/es/refund",
 ] as const;
+
+export const WATCH_SPANISH_ROUTE_PAIRS: ReadonlyArray<{ en: string; es: string }> = [
+  { en: "/", es: "/es" },
+  { en: "/the-watch", es: "/es/the-watch" },
+  { en: "/about", es: "/es/about" },
+  { en: "/contact", es: "/es/contact" },
+  { en: "/assessment", es: "/es/assessment" },
+  { en: "/field-guides", es: "/es/field-guides" },
+  { en: "/home-lab-pack", es: "/es/home-lab-pack" },
+  { en: "/home-lab-webinar/worksheet", es: "/es/home-lab-webinar/worksheet" },
+  { en: "/partners/watch", es: "/es/partners/watch" },
+  { en: WATCH_WEBINAR_EN_PATH, es: WATCH_WEBINAR_ES_PATH },
+  { en: WATCH_WEBINAR_CHECKOUT_EN_PATH, es: WATCH_WEBINAR_CHECKOUT_ES_PATH },
+  { en: WATCH_WEBINAR_CONFIRMATION_EN_PATH, es: WATCH_WEBINAR_CONFIRMATION_ES_PATH },
+  { en: "/privacy", es: "/es/privacy" },
+  { en: "/terms", es: "/es/terms" },
+  { en: "/refund", es: "/es/refund" },
+];
 
 export type WatchLanguage = "en" | "es";
 
@@ -43,6 +71,11 @@ function cleanPath(pathname: string): string {
 
 export function isWatchSpanishRoute(pathname: string): boolean {
   return (WATCH_SPANISH_ROUTES as readonly string[]).includes(cleanPath(pathname));
+}
+
+export function watchSpanishRoutePairFor(pathname: string): { en: string; es: string } | null {
+  const path = cleanPath(pathname);
+  return WATCH_SPANISH_ROUTE_PAIRS.find((pair) => pair.en === path || pair.es === path) ?? null;
 }
 
 /** True for any Spanish funnel page in the browser, including the query form. */
@@ -68,6 +101,60 @@ export function watchLanguageHref(path: string, search: string, partnerCode?: st
 }
 
 export const WATCH_WEBINAR_ES_METADATA = {
+  home: {
+    title: "Beacon Momentum en español",
+    description:
+      "Empiece con The Watch, la práctica anual de habilidades de IA de Beacon Momentum para conservar su criterio propio.",
+    robots: "noindex, follow",
+  },
+  theWatch: {
+    title: "The Watch — Membresía anual",
+    description:
+      "Conozca The Watch: clases en video con kits iniciales, guías de campo, Pathfinder Assessment, The Dock, Harbor Hour y The Keeper's Log.",
+    robots: "noindex, follow",
+  },
+  about: {
+    title: "Acerca de Beacon Momentum",
+    description:
+      "Conozca cómo Beacon Momentum y Bob Burr ayudan a personas y organizaciones a avanzar con IA sin perder su propio criterio.",
+    robots: "noindex, follow",
+  },
+  contact: {
+    title: "Contacto — Beacon Momentum",
+    description:
+      "Escriba al equipo de soporte de Beacon Momentum sobre The Watch, el webinar, facturación o privacidad.",
+    robots: "noindex, follow",
+  },
+  assessment: {
+    title: "Pathfinder Assessment en español",
+    description:
+      "Responda cinco preguntas directas para identificar en cuál de los cinco caminos de Beacon conviene empezar.",
+    robots: "noindex, follow",
+  },
+  fieldGuides: {
+    title: "Guías de campo — Beacon Momentum",
+    description:
+      "Resumen en español de los cinco caminos de Beacon Momentum: Life, Work, Venture, Systems y Labs.",
+    robots: "noindex, follow",
+  },
+  homeLabPack: {
+    title: "DIY Home Lab y construir agentes de forma segura",
+    description:
+      "Conozca las mejoras opcionales del webinar de The Watch: DIY Home Lab y construir agentes de forma segura.",
+    robots: "noindex, follow",
+  },
+  homeLabWorksheet: {
+    title: "Hoja de trabajo del DIY Home Lab",
+    description:
+      "Cinco preguntas prácticas para planear su laboratorio en casa antes de comprar equipo o conectar herramientas.",
+    robots: "noindex, follow",
+  },
+  partnersWatch: {
+    title: "Portal de socios del webinar de The Watch",
+    description:
+      "Inicie sesión como socio aprobado de Trusted Internet Marketing para ver su enlace de referido y sus comisiones de The Watch.",
+    robots: "noindex, follow",
+  },
   webinar: {
     title: "Webinar de The Watch",
     description:
@@ -104,6 +191,24 @@ export const WATCH_WEBINAR_ES_METADATA = {
 
 export function watchSpanishMetadataFor(pathname: string) {
   switch (cleanPath(pathname)) {
+    case "/es":
+      return WATCH_WEBINAR_ES_METADATA.home;
+    case "/es/the-watch":
+      return WATCH_WEBINAR_ES_METADATA.theWatch;
+    case "/es/about":
+      return WATCH_WEBINAR_ES_METADATA.about;
+    case "/es/contact":
+      return WATCH_WEBINAR_ES_METADATA.contact;
+    case "/es/assessment":
+      return WATCH_WEBINAR_ES_METADATA.assessment;
+    case "/es/field-guides":
+      return WATCH_WEBINAR_ES_METADATA.fieldGuides;
+    case "/es/home-lab-pack":
+      return WATCH_WEBINAR_ES_METADATA.homeLabPack;
+    case "/es/home-lab-webinar/worksheet":
+      return WATCH_WEBINAR_ES_METADATA.homeLabWorksheet;
+    case "/es/partners/watch":
+      return WATCH_WEBINAR_ES_METADATA.partnersWatch;
     case WATCH_WEBINAR_ES_PATH:
       return WATCH_WEBINAR_ES_METADATA.webinar;
     case WATCH_WEBINAR_CHECKOUT_ES_PATH:

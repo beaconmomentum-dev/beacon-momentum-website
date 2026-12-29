@@ -14,6 +14,7 @@ export interface PaymentNotificationInput {
   stripeCustomerId: string | null;
   stripeSubscriptionId: string | null;
   purchaseTier?: string | null;
+  preferredLanguage?: "en" | "es";
   notificationStatus: PaymentNotificationStatus;
 }
 
