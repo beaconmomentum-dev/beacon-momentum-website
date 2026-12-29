@@ -45,6 +45,23 @@ export interface PartnerRecord {
   approvedBy: string | null;
   approvedAt: string | null;
   agreementVersion: string | null;
+  /**
+   * Optional Watch webinar bonus commission, added on top of the fixed Watch
+   * commission. Set only by Bob's written approval through
+   * `watch-affiliate-admin partner:rate`. Absent or null means fixed rate only.
+   */
+  watchCommission?: WatchPartnerBonus | null;
+}
+
+export interface WatchPartnerBonus {
+  /** Bonus in basis points of the Watch checkout total actually paid. 1-2000 (max 20%). */
+  bps: number;
+  /** Reference to Bob's written approval of the partner's video and bonus. */
+  approvalRef: string;
+  /** Sales paid before this instant never earn the bonus. */
+  effectiveAt: string;
+  approvedBy?: string | null;
+  approvedAt?: string | null;
 }
 
 export interface ContactRecord {

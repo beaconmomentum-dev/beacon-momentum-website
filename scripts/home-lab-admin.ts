@@ -81,6 +81,8 @@ async function main() {
         approvedBy: typeof opts["approved-by"] === "string" ? opts["approved-by"] : existing?.approvedBy ?? null,
         approvedAt: status === "active" ? existing?.approvedAt ?? now : existing?.approvedAt ?? null,
         agreementVersion: typeof opts.agreement === "string" ? opts.agreement : existing?.agreementVersion ?? "tim-home-lab-v1",
+        // Keep any approved Watch bonus; it is managed only by watch-affiliate-admin partner:rate.
+        ...(existing?.watchCommission ? { watchCommission: existing.watchCommission } : {}),
       };
       await ledger.upsertPartner(partner);
       console.log((existing ? "Updated " : "Added ") + "partner " + code + " (" + partner.status + ")");

@@ -14,6 +14,7 @@ import {
   referralStillValid,
   type CommissionStatus,
   type PartnerRecord,
+  type WatchPartnerBonus,
 } from "./homeLab";
 import {
   WATCH_WEBINAR_STANDARD_AMOUNT_CENTS,
@@ -30,6 +31,8 @@ export const WATCH_AFFILIATE_WINDOW_MS = REFERRAL_WINDOW_MS;
 export const WATCH_AFFILIATE_MIN_PAYOUT_CENTS = MIN_PAYOUT_CENTS;
 export const WATCH_AFFILIATE_DFY_MIN_CENTS = 249_700;
 export const WATCH_AFFILIATE_DFY_RATE_BPS = 1_500;
+/** Per-partner Watch bonus is capped at 20% of the checkout total actually paid. */
+export const WATCH_AFFILIATE_BONUS_MAX_BPS = 2_000;
 export const WATCH_AFFILIATE_LOGIN_TTL_MS = 20 * 60 * 1000;
 export const WATCH_AFFILIATE_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 export const WATCH_WEBINAR_PARTNER_LINK_BASE = "https://beaconmomentum.com/the-watch/webinar?ref=";
@@ -75,7 +78,16 @@ export interface WatchAffiliateCommission {
   offer: WatchAffiliateOffer;
   saleAmountCents: number;
   rateBps: number | null;
+  /** Total commission: fixed plus any per-partner bonus. */
   commissionCents: number;
+  /** Fixed Watch commission (or the 15% done-for-you amount). Absent on rows written before per-partner bonuses. */
+  fixedCommissionCents?: number;
+  /** Per-partner bonus added on top of the fixed commission. 0 when none applied. */
+  bonusCommissionCents?: number;
+  /** Bonus rate in basis points that applied to this sale, or null. */
+  bonusBps?: number | null;
+  /** Bob's written approval reference for the bonus that applied, or null. */
+  bonusApprovalRef?: string | null;
   status: CommissionStatus;
   statusBeforeHold: CommissionStatus | null;
   holdUntil: string;
@@ -141,6 +153,85 @@ export function watchAffiliateCommissionForTier(tier: string | null | undefined,
   return {
     offer: tier as WatchWebinarTier,
     commissionCents: WATCH_AFFILIATE_FIXED_COMMISSION_CENTS[tier as WatchWebinarTier],
+  };
+}
+
+/**
+ * Per-partner Watch bonus for one sale, added on top of the fixed commission.
+ * Returns zero unless the partner is active, has a valid approved bonus
+ * (1-2000 bps, an approval reference, and a valid start date), and the sale
+ * was paid on or after that start date. Never applies to done-for-you.
+ */
+export function watchAffiliateBonusForSale(input: {
+  partner: PartnerRecord | null | undefined;
+  offer: WatchAffiliateOffer;
+  saleAmountCents: number;
+  paidAt: Date;
+}): { bonusBps: number | null; bonusCommissionCents: number; bonusApprovalRef: string | null } {
+  const none = { bonusBps: null, bonusCommissionCents: 0, bonusApprovalRef: null };
+  const partner = input.partner;
+  if (!isActivePartner(partner)) return none;
+  if (input.offer === "done_for_you") return none;
+  const bonus = partner.watchCommission;
+  if (!bonus || typeof bonus !== "object") return none;
+  if (!Number.isInteger(bonus.bps) || bonus.bps < 1 || bonus.bps > WATCH_AFFILIATE_BONUS_MAX_BPS) return none;
+  if (typeof bonus.approvalRef !== "string" || !bonus.approvalRef.trim()) return none;
+  const effective = Date.parse(bonus.effectiveAt);
+  if (!Number.isFinite(effective) || input.paidAt.getTime() < effective) return none;
+  if (!Number.isInteger(input.saleAmountCents) || input.saleAmountCents <= 0) return none;
+  return {
+    bonusBps: bonus.bps,
+    bonusCommissionCents: Math.round((input.saleAmountCents * bonus.bps) / 10_000),
+    bonusApprovalRef: bonus.approvalRef.trim(),
+  };
+}
+
+export type WatchPartnerBonusParse =
+  | { ok: true; bonus: WatchPartnerBonus }
+  | { ok: false; error: string };
+
+/** Validate admin input for a per-partner bonus. Date-only start dates mean 00:00 UTC that day. */
+export function parseWatchPartnerBonus(input: {
+  bps: string;
+  approvalRef: string;
+  effectiveAt: string;
+  approvedBy?: string | null;
+  now?: Date;
+}): WatchPartnerBonusParse {
+  const bpsText = input.bps.trim();
+  if (!/^\d+$/.test(bpsText)) return { ok: false, error: "--bps must be a whole number of basis points (2000 = 20%)." };
+  const bps = Number(bpsText);
+  if (bps < 1) return { ok: false, error: "--bps must be at least 1. Use partner:rate-clear to remove a bonus." };
+  if (bps > WATCH_AFFILIATE_BONUS_MAX_BPS) {
+    return { ok: false, error: "--bps " + bps + " is above the 20% cap (" + WATCH_AFFILIATE_BONUS_MAX_BPS + " bps)." };
+  }
+  const approvalRef = input.approvalRef.trim();
+  if (!approvalRef) return { ok: false, error: "--approval-ref is required (Bob's written approval)." };
+  const raw = input.effectiveAt.trim();
+  let effectiveAt: string;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+    const ms = Date.parse(raw + "T00:00:00.000Z");
+    if (!Number.isFinite(ms) || new Date(ms).toISOString().slice(0, 10) !== raw) {
+      return { ok: false, error: "--effective-at is not a real date." };
+    }
+    effectiveAt = new Date(ms).toISOString();
+  } else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(raw)) {
+    const ms = Date.parse(raw);
+    if (!Number.isFinite(ms)) return { ok: false, error: "--effective-at is not a real date." };
+    effectiveAt = new Date(ms).toISOString();
+  } else {
+    return { ok: false, error: "--effective-at must be YYYY-MM-DD or an ISO time with a zone, e.g. 2027-01-01T00:00:00-05:00." };
+  }
+  const approvedBy = input.approvedBy?.trim() || null;
+  return {
+    ok: true,
+    bonus: {
+      bps,
+      approvalRef,
+      effectiveAt,
+      approvedBy,
+      approvedAt: (input.now ?? new Date()).toISOString(),
+    },
   };
 }
 
