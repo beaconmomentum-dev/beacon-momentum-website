@@ -278,7 +278,7 @@ export function SpanishHomePage() {
           <div className="home-hero-scrim" />
           <div className="container home-hero-content">
             <HomeSignalLine coordinates label="BEACON MOMENTUM · FUNDADO POR BOB BURR" />
-            <div className="home-hero-grid">
+            <div className="home-hero-grid" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
               <div>
                 <p className="home-eyebrow">Para personas que quieren un camino sensato con la IA</p>
                 <h1>
@@ -293,26 +293,12 @@ export function SpanishHomePage() {
                   Hecho para veteranos, personas que regresan a casa, familias neurodivergentes y cualquiera que busque un camino más firme entre el trabajo, la tecnología y el cambio.
                 </p>
                 <div className="home-hero-actions">
-                  <HomePrimaryLink href="/home-lab-webinar">Reserve su lugar para el webinar gratuito de Home Lab del 14 de enero (en inglés)</HomePrimaryLink>
+                  <HomePrimaryLink href="/es/the-watch/webinar">Ver el webinar de The Watch</HomePrimaryLink>
                   <a className="home-text-link" href="#free-brief">
                     Recibir The Beacon Brief semanal gratuito <ArrowRight size={15} />
                   </a>
                 </div>
               </div>
-              <aside className="home-hero-aside">
-                <p>WEBINAR GRATUITO EN VIVO · JUEVES 14 DE ENERO DE 2027 · 7:00 PM ET</p>
-                <h2>Construya un negocio unipersonal desde un laboratorio en casa.</h2>
-                <div>
-                  <span>Gratis</span>
-                  <small>webinar en vivo</small>
-                </div>
-                <p>
-                  Una hora con Bob Burr desde Cheshire, MA: qué corre de forma local, qué rentamos a propósito y una primera semana que usted puede empezar con cualquier presupuesto.
-                </p>
-                <Link href="/home-lab-webinar">
-                  Reserve su lugar para el webinar gratuito de Home Lab del 14 de enero (en inglés) <ArrowRight size={15} />
-                </Link>
-              </aside>
             </div>
           </div>
         </section>
@@ -456,10 +442,10 @@ export function SpanishHomePage() {
             <p className="home-eyebrow">Sin presión, sin embudos</p>
             <h2>Empiece donde está. Construya desde ahí.</h2>
             <p>
-              Cada ruta aquí le dice para qué sirve, cuánto cuesta y qué pasa después. Empiece gratis con el webinar del laboratorio en casa del 14 de enero o con The Beacon Brief semanal. Si primero tiene una pregunta, escríbame a support@beaconmomentum.com.
+              Cada ruta aquí le dice para qué sirve, cuánto cuesta y qué pasa después. Vea el webinar de The Watch o empiece gratis con The Beacon Brief semanal. Si primero tiene una pregunta, escríbame a support@beaconmomentum.com.
             </p>
             <div className="home-closing-actions">
-              <HomePrimaryLink href="/home-lab-webinar">Reserve su lugar para el webinar gratuito de Home Lab del 14 de enero (en inglés)</HomePrimaryLink>
+              <HomePrimaryLink href="/es/the-watch/webinar">Ver el webinar de The Watch</HomePrimaryLink>
               <Link className="home-text-link" href="/es/field-guides">
                 Explorar recursos públicos (en inglés) <ArrowRight size={15} />
               </Link>

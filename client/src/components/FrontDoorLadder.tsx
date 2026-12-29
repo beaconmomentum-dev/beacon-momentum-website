@@ -49,7 +49,6 @@ const STEPS_ES: { step: string; label: string; title: string; body: string; link
     title: "Empiece gratis",
     body: "Conozca cómo trabaja Beacon antes de gastar un solo dólar.",
     links: [
-      { label: "Reserve su lugar para el webinar gratuito del 14 de enero", href: "/home-lab-webinar", note: "Jueves 14 de enero de 2027 · 7:00 PM ET · Gratis" },
       { label: "Reciba The Beacon Brief semanal gratuito", href: "#free-brief", note: "Una nota útil por semana, en lenguaje claro. Cancele cuando quiera." },
     ],
   },

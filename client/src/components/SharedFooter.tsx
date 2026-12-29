@@ -18,7 +18,6 @@ export default function SharedFooter({ lang }: { lang?: "en" | "es" } = {}) {
   const START_HERE = es
     ? [
         { label: "The Watch", href: "/es/the-watch" },
-        { label: "Webinar gratuito de Home Lab (en inglés)", href: "/home-lab-webinar" },
         { label: "The Readiness Map (en inglés)", href: "/ReadinessMap" },
         { label: "The Signal (en inglés)", href: "/signal" },
         { label: "Recursos públicos (en inglés)", href: "/resources" },
