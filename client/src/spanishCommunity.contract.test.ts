@@ -16,11 +16,13 @@ describe("Spanish community commitment copy", () => {
     expect(source("client/src/components/SharedFooter.tsx")).toContain("SPANISH_COMMUNITY_COPY.footerLine");
   });
 
-  it("keeps Spanish copy in the informal tú voice and does not claim unpublished offerings are live", () => {
+  it("keeps Spanish copy in the formal usted voice and does not claim unpublished offerings are live", () => {
     const copy = Object.values(SPANISH_COMMUNITY_COPY).join("\n");
-    expect(copy).toContain("Si hablas español");
-    expect(copy).toContain("para ti");
-    expect(copy).not.toMatch(/\busted\b/i);
+    expect(copy).toContain("Si habla español");
+    expect(copy).toContain("para usted");
+    expect(copy).not.toMatch(/\btú\b/i);
+    expect(copy).not.toMatch(/\bti\b/);
+    expect(copy).not.toMatch(/hablas|impedirte/);
     expect(copy).toContain("are coming");
     expect(copy).not.toMatch(/not published yet/i);
     expect(copy).not.toMatch(/recording on this page is in English/i);
