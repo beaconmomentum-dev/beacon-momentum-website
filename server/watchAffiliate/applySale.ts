@@ -12,6 +12,7 @@ import {
   normalizeRefCode,
   publicCommissionStatus,
   shouldAccrueWatchAffiliateCommission,
+  watchAffiliateBonusForSale,
   watchAffiliateCommissionForTier,
   watchAffiliateHoldUntil,
   type WatchAffiliateCommission,
@@ -162,6 +163,13 @@ export async function recordWatchWebinarPaidSale(input: {
 
   let commissionCents: number | null = null;
   if (accrue && attribution.partner) {
+    // Per-partner bonus, on top of the fixed cents, only for sales on or after its approved start date.
+    const bonus = watchAffiliateBonusForSale({
+      partner: attribution.partner,
+      offer: priced.offer,
+      saleAmountCents: input.amountCents,
+      paidAt: input.paidAt,
+    });
     const row: WatchAffiliateCommission = {
       id: randomUUID(),
       purchaseId: purchase.id,
@@ -172,7 +180,11 @@ export async function recordWatchWebinarPaidSale(input: {
       offer: priced.offer,
       saleAmountCents: input.amountCents,
       rateBps: null,
-      commissionCents: priced.commissionCents,
+      commissionCents: priced.commissionCents + bonus.bonusCommissionCents,
+      fixedCommissionCents: priced.commissionCents,
+      bonusCommissionCents: bonus.bonusCommissionCents,
+      bonusBps: bonus.bonusBps,
+      bonusApprovalRef: bonus.bonusApprovalRef,
       status: "pending",
       statusBeforeHold: null,
       holdUntil: watchAffiliateHoldUntil(input.paidAt),
@@ -273,6 +285,10 @@ export async function attachDoneForYouSale(input: {
       saleAmountCents: input.amountCents,
       rateBps: 1_500,
       commissionCents,
+      fixedCommissionCents: commissionCents,
+      bonusCommissionCents: 0,
+      bonusBps: null,
+      bonusApprovalRef: null,
       status: "pending",
       statusBeforeHold: null,
       holdUntil: watchAffiliateHoldUntil(paidAt),

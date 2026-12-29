@@ -200,6 +200,11 @@ export default function WatchAffiliatePortalPage() {
                   <strong>{offerLabel(row.offer)}</strong>
                   <p style={{ margin: "0.4rem 0 0", color: C.mist }}>Sale {row.createdAt.slice(0, 10)}</p>
                   <p style={{ margin: "0.25rem 0 0" }}>Commission {money(row.commissionCents)}</p>
+                  {(row.bonusCommissionCents ?? 0) > 0 && (
+                    <p style={{ margin: "0.25rem 0 0", color: C.mist }}>
+                      Fixed {money(row.fixedCommissionCents ?? row.commissionCents - (row.bonusCommissionCents ?? 0))} + bonus {money(row.bonusCommissionCents ?? 0)}
+                    </p>
+                  )}
                   <p style={{ margin: "0.25rem 0 0" }}>Status: {statusLabel(row.status)}</p>
                   <p style={{ margin: "0.25rem 0 0" }}>Release date: {row.releaseAt.slice(0, 10)}</p>
                 </div>
@@ -244,6 +249,11 @@ export default function WatchAffiliatePortalPage() {
                   <strong>{row.partnerCode}</strong>
                   <p style={{ margin: "0.4rem 0 0", color: C.mist }}>{row.buyerEmail}</p>
                   <p style={{ margin: "0.25rem 0 0" }}>{money(row.commissionCents)} · {statusLabel(row.status)}</p>
+                  {(row.bonusCommissionCents ?? 0) > 0 && (
+                    <p style={{ margin: "0.25rem 0 0", color: C.mist }}>
+                      Fixed {money(row.fixedCommissionCents ?? row.commissionCents - (row.bonusCommissionCents ?? 0))} + bonus {money(row.bonusCommissionCents ?? 0)}
+                    </p>
+                  )}
                   <p style={{ margin: "0.25rem 0 0" }}>Release date: {row.releaseAt.slice(0, 10)}</p>
                 </div>
               ))}
