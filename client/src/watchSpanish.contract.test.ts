@@ -1,3 +1,6 @@
+import * as spanishCopy from "../../shared/watchWebinarSpanishCopy";
+import * as spanishLegal from "../../shared/watchSpanishLegal";
+import { WATCH_WEBINAR_ES_METADATA } from "../../shared/watchWebinarSpanish";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -120,5 +123,78 @@ describe("Spanish copy and funnel language", () => {
     expect(source("client/src/pages/TheWatchWebinarPage.tsx")).toContain('href="/es/privacy"');
     expect(source("client/src/components/SharedFooter.tsx")).toContain('"/es" + href');
     expect(source("client/src/pages/WatchSpanishLegalPages.tsx")).toContain('href="/es/privacy"');
+  });
+});
+
+describe("Spanish address form and terminology", () => {
+  function collect(value: unknown, out: string[] = []): string[] {
+    if (typeof value === "string") out.push(value);
+    else if (Array.isArray(value)) value.forEach((item) => collect(item, out));
+    else if (value && typeof value === "object") Object.values(value).forEach((item) => collect(item, out));
+    return out;
+  }
+
+  const checkoutLines = source("client/src/pages/TheWatchWebinarCheckoutPage.tsx").match(
+    /const ES_WEBINAR_LINES = \{([\s\S]*?)\};/,
+  )?.[1] ?? "";
+  const all = [
+    ...collect(spanishCopy),
+    ...collect(spanishLegal),
+    ...collect(WATCH_WEBINAR_ES_METADATA),
+    spanishCopy.ES_WEBINAR.partnerIntro("Ana"),
+    spanishCopy.ES_CHECKOUT.confirmEnrollment("$997"),
+    ...Array.from(checkoutLines.matchAll(/"([^"]+)"/g), (m) => m[1]),
+  ];
+
+  const tuWords = new Set([
+    "tú", "tu", "tus", "te", "ti", "contigo", "tuyo", "tuya", "tuyos", "tuyas",
+    "accedes", "aceptas", "agregas", "apliques", "canceles", "comunicarte", "comunicas", "comunícate",
+    "completaste", "compraste", "contigo", "crees", "das", "debes", "declaras", "dirigirte", "eliges",
+    "elijas", "encuentras", "encuentres", "envías", "envíes", "escríbenos", "estás", "garantizas",
+    "haces", "hacerte", "hazte", "iniciaste", "incluyas", "inscribirte", "inscríbete", "inténtalo",
+    "interactúas", "mostrarte", "necesitas", "oponerte", "otorgas", "pagaste", "pasas", "permites",
+    "puedes", "quieres", "recibes", "revisaste", "sigues", "suscribes", "suscribiste", "tengas",
+    "conservas", "tienes", "unes", "únete", "usaste", "usas", "escribe",
+    "confirma", "vuelve", "conoce", "mira", "construye",
+  ]);
+  const tuPhrases = [
+    /(?:^|[.!?]\s+)(?:Revisa|Elige|Agrega)\b/u,
+    /\b(?:Revisa|Elige)\b/u,
+    /\bsi compras\b/iu, /\bcuando compras\b/iu, /\bsi cancelas\b/iu,
+    /^(?:guarda|usa|incluye|ten|sigue|completa|crea)\b/iu,
+    /[.!?]\s+(?:guarda|usa|incluye|ten|sigue|completa|crea|revisa|elige|agrega)\b/iu,
+    /\b\p{L}+(?:aste|iste)\b/iu,
+  ];
+  function informal(text: string): string[] {
+    const words = (text.toLocaleLowerCase("es").match(/\p{L}+/gu) ?? []).filter((w) => tuWords.has(w));
+    const phrases = tuPhrases.flatMap((re) => text.match(re)?.[0] ?? []);
+    return [...words, ...phrases];
+  }
+
+  it("detects informal forms", () => {
+    expect(informal("Hazte miembro y escribe tu nombre.")).not.toEqual([]);
+  });
+
+  it("addresses visitors as usted in every Spanish string", () => {
+    expect(all.length).toBeGreaterThan(200);
+    const found = all
+      .map((text) => ({ text, forms: informal(text) }))
+      .filter((item) => item.forms.length > 0);
+    expect(found).toEqual([]);
+    expect(spanishCopy.ES_WEBINAR.lead).toContain("Hágase miembro de The Watch");
+    expect(WATCH_WEBINAR_ES_METADATA.checkout.description).toContain("Complete su inscripción");
+  });
+
+  it("keeps brand and platform names in English as in the approved script", () => {
+    const joined = all.join("\n");
+    expect(joined).not.toMatch(/Home Lab DIY|evaluación Pathfinder/);
+    expect(joined).toContain("DIY Home Lab");
+    expect(joined).toContain("Pathfinder Assessment");
+    expect(spanishCopy.ES_WEBINAR.thumbnailAlt).toBe(
+      "¿Qué hace ahora? Construya un laboratorio en casa y un negocio en marcha con IA",
+    );
+    expect(checkoutLines).toContain(spanishCopy.ES_WEBINAR.dfy);
+    expect(checkoutLines).toContain(spanishCopy.ES_WEBINAR.annualLine);
+    expect(checkoutLines).toContain(spanishCopy.ES_WEBINAR.followThroughLine);
   });
 });

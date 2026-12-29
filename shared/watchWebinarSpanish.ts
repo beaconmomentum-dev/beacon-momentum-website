@@ -6,7 +6,7 @@
  * WATCH_WEBINAR_SPANISH_ENABLED is "1" or "true" on the server. The default is
  * off, so the live site is unchanged until Bob approves turning it on.
  *
- * Address form: "tú", used consistently across pages, checkout, and policies.
+ * Address form: "usted", used consistently across pages, checkout, and policies.
  */
 
 export const WATCH_WEBINAR_SPANISH_FLAG_ENV = "WATCH_WEBINAR_SPANISH_ENABLED";
@@ -71,22 +71,22 @@ export const WATCH_WEBINAR_ES_METADATA = {
   webinar: {
     title: "Webinar de The Watch",
     description:
-      "Mira el webinar de Beacon Momentum y después inscríbete en la membresía anual de The Watch por $997 al año.",
+      "Mire el webinar de Beacon Momentum y después inscríbase en la membresía anual de The Watch, que cuesta $997 por el año.",
   },
   checkout: {
     title: "Inscripción al webinar de The Watch",
     description:
-      "Completa tu inscripción anual a The Watch por $997 al año, con opciones de Home Lab DIY.",
+      "Complete su inscripción anual a The Watch, que cuesta $997 por el año, con opciones de DIY Home Lab.",
     robots: "noindex, follow",
   },
   confirmation: {
     title: "Confirmación de inscripción al webinar de The Watch",
-    description: "Confirmación y siguientes pasos de tu inscripción a The Watch desde el webinar.",
+    description: "Confirmación y siguientes pasos de su inscripción a The Watch desde el webinar.",
     robots: "noindex, follow",
   },
   privacy: {
     title: "Aviso de privacidad",
-    description: "Cómo Beacon Momentum recopila, usa y protege tu información personal.",
+    description: "Cómo Beacon Momentum recopila, usa y protege su información personal.",
     robots: "noindex, follow",
   },
   terms: {
