@@ -41,18 +41,14 @@ export default function HomeLabLayout({ children }: { children: React.ReactNode 
       <main id="main-content">
         {partnerName && (
           <p data-testid="partner-line" className="container" style={{ margin: "1rem auto 0", color: LAB.amber, lineHeight: 1.55, maxWidth: "760px" }}>
-            {partnerIntroductionLine(partnerName)}
+            {es
+              ? `Usted llegó aquí a través de ${partnerName}, socio de Trusted Internet Marketing. Si compra un paquete, puede ganar una comisión. Eso no cambia su precio.`
+              : partnerIntroductionLine(partnerName)}
           </p>
         )}
         {children}
         <div className="container" style={{ paddingBottom: "3rem" }}>
-          {es ? (
-            <p style={{ margin: "0 0 1rem", color: "rgba(247,241,229,0.8)", fontSize: "0.9rem", lineHeight: 1.6 }}>
-              Escrito o aprobado por Bob Burr, palabra por palabra. Trabajo como emprendedor independiente desde un laboratorio doméstico en la montaña; uso herramientas de IA para apoyar la producción, pero el criterio y el contenido son míos.
-            </p>
-          ) : (
-            <NoAiSlopStatement />
-          )}
+          <NoAiSlopStatement lang={es ? "es" : "en"} />
           <p style={{ margin: "1.25rem 0 0", color: "rgba(247,241,229,0.62)", fontSize: "0.86rem", lineHeight: 1.6 }}>
             © {year} Beacon Momentum LLC · <Link href={es ? "/es/terms" : "/terms"} style={{ color: LAB.amber }}>{es ? "Términos" : "Terms"}</Link> ·{" "}
             <Link href={es ? "/es/privacy" : "/privacy"} style={{ color: LAB.amber }}>{es ? "Privacidad" : "Privacy"}</Link> ·{" "}

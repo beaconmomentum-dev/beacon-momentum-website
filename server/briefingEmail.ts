@@ -7,6 +7,9 @@ import {
 } from "../shared/briefingDownloads";
 
 const SITE = "https://beaconmomentum.com";
+export const BRIEFING_FROM_EMAIL = "support@beaconmomentum.com";
+export const BRIEFING_FROM_NAME = "Beacon Momentum";
+export const BRIEFING_REPLY_TO = "support@beaconmomentum.com";
 
 type DeliveryInput = {
   email: string;
@@ -43,8 +46,8 @@ export function buildBriefingDeliveryMessage(
 ) {
   const download = BRIEFING_DOWNLOADS[slug];
   const firstName = input.firstName?.trim() || "there";
-  const fromEmail = options.fromEmail || "support@beaconmomentum.com";
-  const fromName = options.fromName || "Beacon Momentum";
+  const fromEmail = options.fromEmail || BRIEFING_FROM_EMAIL;
+  const fromName = options.fromName || BRIEFING_FROM_NAME;
   const url = briefingDownloadUrl(download);
   const text = [
     `Hi ${firstName},`,
@@ -76,7 +79,7 @@ export function buildBriefingDeliveryMessage(
   return {
     to: input.email,
     from: { email: fromEmail, name: fromName },
-    replyTo: "support@beaconmomentum.com",
+    replyTo: BRIEFING_REPLY_TO,
     subject: download.emailSubject,
     text,
     html: `<!doctype html>

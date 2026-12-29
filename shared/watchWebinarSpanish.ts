@@ -30,6 +30,7 @@ export const WATCH_SPANISH_ROUTES = [
   "/es/assessment",
   "/es/field-guides",
   "/es/home-lab-pack",
+  "/es/home-lab-pack/confirmation",
   "/es/home-lab-webinar/worksheet",
   "/es/partners/watch",
   WATCH_WEBINAR_ES_PATH,
@@ -50,6 +51,7 @@ export const WATCH_SPANISH_ROUTE_PAIRS: ReadonlyArray<{ en: string; es: string }
   { en: "/assessment", es: "/es/assessment" },
   { en: "/field-guides", es: "/es/field-guides" },
   { en: "/home-lab-pack", es: "/es/home-lab-pack" },
+  { en: "/home-lab-pack/confirmation", es: "/es/home-lab-pack/confirmation" },
   { en: "/home-lab-webinar/worksheet", es: "/es/home-lab-webinar/worksheet" },
   { en: "/partners/watch", es: "/es/partners/watch" },
   { en: WATCH_WEBINAR_EN_PATH, es: WATCH_WEBINAR_ES_PATH },
@@ -209,6 +211,12 @@ export function watchSpanishMetadataFor(pathname: string) {
       return WATCH_WEBINAR_ES_METADATA.fieldGuides;
     case "/es/home-lab-pack":
       return WATCH_WEBINAR_ES_METADATA.homeLabPack;
+    case "/es/home-lab-pack/confirmation":
+      return {
+        title: "Pago de Home-Lab Pack — Beacon Momentum",
+        description: "Su pago de Home-Lab Pack fue enviado a Beacon Momentum.",
+        robots: "noindex, follow",
+      };
     case "/es/home-lab-webinar/worksheet":
       return WATCH_WEBINAR_ES_METADATA.homeLabWorksheet;
     case "/es/partners/watch":

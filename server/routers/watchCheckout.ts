@@ -149,23 +149,22 @@ export function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
       try {
         await verifyWatchPriceForTier(stripe, priceId, tier);
         const matchingCustomers = await stripe.customers.list({ email: input.email, limit: 1 });
-        const preferredLanguage = input.lang ?? "en";
         const customer = matchingCustomers.data[0]
           ? (input.lang
               ? await stripe.customers.update(matchingCustomers.data[0].id, {
-                  preferred_locales: [preferredLanguage],
+                  preferred_locales: [input.lang],
                   metadata: {
                     ...(matchingCustomers.data[0].metadata ?? {}),
-                    preferred_language: preferredLanguage,
+                    preferred_language: input.lang,
                   },
                 })
               : matchingCustomers.data[0])
           : await stripe.customers.create({
               email: input.email,
               name: input.name,
-              preferred_locales: [preferredLanguage],
+              ...(input.lang ? { preferred_locales: [input.lang] } : {}),
               metadata: {
-                preferred_language: preferredLanguage,
+                ...(input.lang ? { preferred_language: input.lang } : {}),
                 beacon_offering: OFFERING_KEY,
                 billing_mode: config.mode,
                 enrollment_source: config.enrollmentSource,
@@ -187,7 +186,7 @@ export function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
               ...(tier === "FOUNDING_497" ? { founding_year: "2026" } : {}),
               billing_mode: config.mode,
               enrollment_source: config.enrollmentSource,
-              preferred_language: preferredLanguage,
+              ...(input.lang ? { preferred_language: input.lang } : {}),
               ...(partnerRef ? { ref: partnerRef, ref_code: partnerRef } : {}),
             },
             expand: ["latest_invoice.confirmation_secret"],

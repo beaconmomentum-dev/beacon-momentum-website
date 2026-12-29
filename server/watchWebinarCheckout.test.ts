@@ -208,7 +208,7 @@ describe("Watch webinar checkout", () => {
     }
   });
 
-  it("sets Stripe customer preferred_locales and metadata preferred_language for Spanish and English", async () => {
+  it("sets Stripe customer preferred_locales and metadata preferred_language only when lang is provided", async () => {
     await caller().createEnrollment({ ...input, tier: "watch_only", lang: "es" });
     expect(createdCustomers[0]?.preferred_locales).toEqual(["es"]);
     expect((createdCustomers[0]?.metadata as Record<string, unknown>)?.preferred_language).toBe("es");
@@ -217,8 +217,8 @@ describe("Watch webinar checkout", () => {
     created.length = 0;
     createdCustomers.length = 0;
     await caller().createEnrollment({ ...input, tier: "watch_only", checkoutAttemptId: "9f1f7c56-6f43-4a39-9d38-1f9a2a3b0c99" });
-    expect(createdCustomers[0]?.preferred_locales).toEqual(["en"]);
-    expect((createdCustomers[0]?.metadata as Record<string, unknown>)?.preferred_language).toBe("en");
+    expect(createdCustomers[0]?.preferred_locales).toBeUndefined();
+    expect((createdCustomers[0]?.metadata as Record<string, unknown>)?.preferred_language).toBeUndefined();
   });
 
   it("lets the existing Watch webhook grant membership for webinar subscriptions", () => {

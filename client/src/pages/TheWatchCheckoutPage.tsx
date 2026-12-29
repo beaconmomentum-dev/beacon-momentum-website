@@ -62,7 +62,7 @@ function PaymentForm({ email, subscriptionId, es }: { email: string; subscriptio
 
     const validation = await elements.submit();
     if (validation.error) {
-      setError(validation.error.message ?? "Please review the payment details.");
+      setError(validation.error.message ?? (es ? "Por favor revise los datos de pago." : "Please review the payment details."));
       setStatus("error");
       return;
     }
@@ -75,7 +75,7 @@ function PaymentForm({ email, subscriptionId, es }: { email: string; subscriptio
     });
 
     if (result.error) {
-      setError(result.error.message ?? "The payment could not be completed. Please review the details and try again.");
+      setError(result.error.message ?? (es ? "No se pudo completar el pago. Por favor revise los datos e intente de nuevo." : "The payment could not be completed. Please review the details and try again."));
       setStatus("error");
       return;
     }
@@ -89,7 +89,7 @@ function PaymentForm({ email, subscriptionId, es }: { email: string; subscriptio
       return;
     }
 
-    setError("Your payment needs another step. Please follow any authentication prompt, or contact support@beaconmomentum.com.");
+    setError(es ? "Su pago requiere un paso adicional. Por favor siga las instrucciones de autenticación o escriba a support@beaconmomentum.com." : "Your payment needs another step. Please follow any authentication prompt, or contact support@beaconmomentum.com.");
     setStatus("error");
   }
 
@@ -157,11 +157,11 @@ export default function TheWatchCheckoutPage() {
         termsAccepted: true,
         checkoutAttemptId: crypto.randomUUID(),
         refCode: capturePartnerRefFromLocation() ?? getPartnerRef() ?? undefined,
-        lang: isEsRoute ? "es" : "en",
+        ...(isEsRoute ? { lang: "es" as const } : {}),
       });
       setCheckout({ clientSecret: response.clientSecret, subscriptionId: response.subscriptionId });
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : "We could not prepare secure payment entry. Please try again.");
+      setFormError(error instanceof Error ? error.message : (isEsRoute ? "No pudimos preparar el formulario seguro de pago. Por favor intente de nuevo." : "We could not prepare secure payment entry. Please try again."));
     }
   }
 

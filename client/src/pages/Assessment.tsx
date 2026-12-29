@@ -10,7 +10,7 @@
  */
 
 import { useState, useEffect, useRef } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, CheckCircle2, Compass, Loader2, Share2, Check } from "lucide-react";
 
@@ -172,6 +172,90 @@ const QUESTIONS: Question[] = [
   },
 ];
 
+
+const PILLAR_TAGLINES_ES: Record<string, string> = {
+  life:    "Reconstruya su capacidad, su confianza y su sentido de dirección.",
+  work:    "Adapte sus habilidades y su valor profesional para la era de la IA.",
+  venture: "Cree ingresos resilientes mediante el trabajo independiente y proyectos digitales.",
+  systems: "Instale operaciones privadas, confiables y habilitadas con IA para su organización.",
+  labs:    "Pruebe, verifique y documente lo que realmente funciona en la transición hacia la IA.",
+};
+
+const PILLAR_SHARE_TEXT_ES: Record<string, string> = {
+  life:    "Acabo de realizar la Evaluación Pathfinder de Beacon Momentum y mi camino es Beacon Life: reconstruir capacidad, confianza y dirección en la era de la IA. Descubra su camino:",
+  work:    "Acabo de realizar la Evaluación Pathfinder de Beacon Momentum y mi camino es Beacon Work: adaptar el valor profesional para la era de la IA. Descubra su camino:",
+  venture: "Acabo de realizar la Evaluación Pathfinder de Beacon Momentum y mi camino es Beacon Venture: construir ingresos resilientes en mis propios términos. Descubra su camino:",
+  systems: "Acabo de realizar la Evaluación Pathfinder de Beacon Momentum y mi camino es Beacon Systems: operaciones privadas, confiables y habilitadas con IA. Descubra su camino:",
+  labs:    "Acabo de realizar la Evaluación Pathfinder de Beacon Momentum y mi camino es Beacon Labs: demostrar lo que realmente funciona en la transición hacia la IA. Descubra su camino:",
+};
+
+const PILLAR_DESCRIPTIONS_ES: Record<string, string> = {
+  life:    "Beacon Life está diseñado para personas que atraviesan un momento difícil y necesitan apoyo práctico para estabilizarse, reconstruir su capacidad y encontrar dirección. Avanzará por la ruta de cuatro etapas —Estabilizar, Construir, Elevar, Recuperar— al ritmo que sea adecuado para usted, no al calendario de un programa rígido.",
+  work:    "Beacon Work está diseñado para profesionales que atraviesan la transición hacia la IA sin perder lo que los hace valiosos. Aprenderá qué habilidades importan, cómo demostrar su valor en un entorno laboral de la era de la IA y cómo adaptar su flujo de trabajo sin volverse dependiente de herramientas que no comprende.",
+  venture: "Beacon Venture está diseñado para personas que desean crear ingresos resilientes en sus propios términos. Ya sea que tenga una habilidad, una idea o simplemente la determinación de construir algo real, obtendrá un sistema práctico —no otro curso más— para lanzar y sostener un proyecto digital.",
+  systems: "Beacon Systems está diseñado para fundadores y operadores que necesitan operaciones privadas, confiables y habilitadas con IA. Obtendrá apoyo de implementación, no solo consejos: sistemas reales instalados en su organización que usted posee, comprende y controla.",
+  labs:    "Beacon Labs está diseñado para personas que desean comprender la IA desde adentro. Tendrá acceso a experimentos documentados, informes Signal Check, evaluaciones de herramientas y casos de estudio que demuestran lo que funciona, no lo que suena bien en un correo de mercadotecnia.",
+};
+
+const QUESTIONS_ES: Question[] = [
+  {
+    id: 1,
+    text: "¿Dónde se encuentra usted en este momento?",
+    subtext: "Sea honesto. Aquí no hay respuestas incorrectas.",
+    options: [
+      { label: "Estoy en medio de una gran transición personal y necesito recuperar mi equilibrio.", value: "a", pillar: "life" },
+      { label: "Mi industria o trabajo está cambiando rápido y no estoy seguro de que mis habilidades sigan el ritmo.", value: "b", pillar: "work" },
+      { label: "Quiero construir ingresos que no dependan de un solo empleador ni de una sola plataforma.", value: "c", pillar: "venture" },
+      { label: "Dirijo una organización pequeña y necesito mejores sistemas, herramientas de IA y operaciones.", value: "d", pillar: "systems" },
+      { label: "Quiero entender qué significa realmente la IA para personas como yo, con pruebas reales.", value: "e", pillar: "labs" },
+    ],
+  },
+  {
+    id: 2,
+    text: "¿Cuál es la descripción más honesta de su situación actual?",
+    options: [
+      { label: "Estoy reconstruyendo después de algo difícil: una pérdida de empleo, un problema de salud o un cambio importante.", value: "a", pillar: "life" },
+      { label: "Tengo empleo, pero veo que mi puesto se reduce o cambia a mi alrededor.", value: "b", pillar: "work" },
+      { label: "Tengo una idea o habilidad que quiero convertir en ingresos, pero no sé por dónde empezar.", value: "c", pillar: "venture" },
+      { label: "Soy fundador u operador y necesito trabajar de forma más ágil e inteligente con IA.", value: "d", pillar: "systems" },
+      { label: "Soy investigador, educador o usuario temprano y quiero mantenerme al frente del cambio.", value: "e", pillar: "labs" },
+    ],
+  },
+  {
+    id: 3,
+    text: "¿Cómo se vería un logro real para usted en los próximos 90 días?",
+    options: [
+      { label: "Me siento estable, capaz y con claridad sobre lo que haré a continuación.", value: "a", pillar: "life" },
+      { label: "Tengo nuevas habilidades y un plan que me hace valioso en un entorno laboral de la era de la IA.", value: "b", pillar: "work" },
+      { label: "Tengo mi primer producto digital, servicio o fuente de ingresos en marcha.", value: "c", pillar: "venture" },
+      { label: "Mi organización funciona con sistemas de IA confiables que realmente comprendo y controlo.", value: "d", pillar: "systems" },
+      { label: "Tengo pruebas documentadas de lo que funciona, lo que no funciona y qué hacer a continuación.", value: "e", pillar: "labs" },
+    ],
+  },
+  {
+    id: 4,
+    text: "¿Qué es lo que más lo ha frenado?",
+    options: [
+      { label: "No sé por dónde empezar. Todo se siente incierto.", value: "a", pillar: "life" },
+      { label: "No sé qué habilidades importan ahora ni cómo demostrar mi valor.", value: "b", pillar: "work" },
+      { label: "Lo intenté antes y no funcionó. Necesito un sistema real, no otro curso.", value: "c", pillar: "venture" },
+      { label: "He gastado dinero en herramientas y anuncios que no dieron resultados.", value: "d", pillar: "systems" },
+      { label: "No logro distinguir qué es real y qué es exageración cuando se trata de la IA.", value: "e", pillar: "labs" },
+    ],
+  },
+  {
+    id: 5,
+    text: "¿Cuál de estas descripciones se parece más a usted?",
+    options: [
+      { label: "Un veterano, cuidador o sobreviviente que está listo para reconstruir en sus propios términos.", value: "a", pillar: "life" },
+      { label: "Un profesional que desea mantenerse relevante sin perder lo que lo hace humano.", value: "b", pillar: "work" },
+      { label: "Un emprendedor independiente o creador que desea construir algo real.", value: "c", pillar: "venture" },
+      { label: "Un fundador u operador que busca operaciones de IA privadas y soberanas.", value: "d", pillar: "systems" },
+      { label: "Un investigador, educador o constructor que desea comprender la IA desde adentro.", value: "e", pillar: "labs" },
+    ],
+  },
+];
+
 function scorePillar(answers: string[]): string {
   const tally: Record<string, number> = { life: 0, work: 0, venture: 0, systems: 0, labs: 0 };
   answers.forEach((ans, idx) => {
@@ -200,10 +284,12 @@ function PillarBreakdownChart({
   breakdown,
   primaryPillar,
   animate,
+  es,
 }: {
   breakdown: Record<string, number>;
   primaryPillar: string;
   animate: boolean;
+  es: boolean;
 }) {
   // Animated bar widths: start at 0, grow to real value
   const [displayed, setDisplayed] = useState<Record<string, number>>(
@@ -260,7 +346,7 @@ function PillarBreakdownChart({
                     padding: "0.1rem 0.45rem",
                     lineHeight: 1.8,
                   }}>
-                    Your Path
+                    {es ? "Su camino" : "Your Path"}
                   </span>
                 )}
                 <span style={{
@@ -333,10 +419,19 @@ function EyebrowLabel({ children, light = false }: { children: React.ReactNode; 
 }
 
 export default function Assessment() {
+  const [location] = useLocation();
+  const es = location === "/es/assessment" || location.startsWith("/es/assessment");
+  const questions = es ? QUESTIONS_ES : QUESTIONS;
+  const pillarTaglines = es ? PILLAR_TAGLINES_ES : PILLAR_TAGLINES;
+  const pillarDescriptions = es ? PILLAR_DESCRIPTIONS_ES : PILLAR_DESCRIPTIONS;
+  const pillarShareText = es ? PILLAR_SHARE_TEXT_ES : PILLAR_SHARE_TEXT;
+
   usePageMeta({
-    title: "Pathfinder Assessment",
-    description: "Answer 5 questions and discover which Beacon Momentum pillar fits where you are right now. Free, no email required to see your result.",
-    url: "/assessment",
+    title: es ? "Evaluación Pathfinder" : "Pathfinder Assessment",
+    description: es
+      ? "Responda 5 preguntas y descubra qué pilar de Beacon Momentum se ajusta a donde usted se encuentra ahora. Gratuita y sin correo requerido para ver su resultado."
+      : "Answer 5 questions and discover which Beacon Momentum pillar fits where you are right now. Free, no email required to see your result.",
+    url: es ? "/es/assessment" : "/assessment",
   });
 
   // Restore saved progress from sessionStorage on mount
@@ -389,7 +484,7 @@ export default function Assessment() {
   async function handleShare() {
     if (!result) return;
     const shareUrl = `${window.location.origin}/path/${result}`;
-    const shareText = PILLAR_SHARE_TEXT[result];
+    const shareText = pillarShareText[result];
     const fullText = `${shareText} ${shareUrl}`;
     if (navigator.share) {
       try {
@@ -502,7 +597,7 @@ export default function Assessment() {
         {/* Background image */}
         <img
           src={HERO_IMG}
-          alt="Lighthouse at sea — Beacon Momentum Pathfinder Assessment"
+          alt={es ? "Faro en el mar — Evaluación Pathfinder de Beacon Momentum" : "Lighthouse at sea — Beacon Momentum Pathfinder Assessment"}
           style={{
             position: "absolute", inset: 0,
             width: "100%", height: "100%",
@@ -530,7 +625,7 @@ export default function Assessment() {
                 transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
                 style={{ maxWidth: "680px" }}
               >
-                <EyebrowLabel light>The Pathfinder Assessment · Beacon Momentum</EyebrowLabel>
+                <EyebrowLabel light>{es ? "Evaluación Pathfinder · Beacon Momentum" : "The Pathfinder Assessment · Beacon Momentum"}</EyebrowLabel>
                 <h1 style={{
                   fontFamily: serif,
                   fontWeight: 600,
@@ -540,8 +635,8 @@ export default function Assessment() {
                   color: C.parchment,
                   marginBottom: "1.5rem",
                 }}>
-                  Find your path<br />
-                  <em style={{ fontStyle: "italic", color: "rgba(250,248,244,0.82)" }}>through the transition.</em>
+                  {es ? "Encuentre su camino" : "Find your path"}<br />
+                  <em style={{ fontStyle: "italic", color: "rgba(250,248,244,0.82)" }}>{es ? "en medio de la transición." : "through the transition."}</em>
                 </h1>
                 <p style={{
                   fontFamily: body,
@@ -552,7 +647,7 @@ export default function Assessment() {
                   maxWidth: "540px",
                   marginBottom: "2.5rem",
                 }}>
-                  Five questions. No hype. No sales pitch. Just an honest look at where you are and which Beacon path is built for people in your situation.
+                  {es ? "Cinco preguntas. Sin exageraciones. Sin discurso de ventas. Solo una mirada honesta sobre dónde se encuentra y qué camino de Beacon está construido para personas en su situación." : "Five questions. No hype. No sales pitch. Just an honest look at where you are and which Beacon path is built for people in your situation."}
                 </p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center" }}>
                   <button
@@ -578,7 +673,7 @@ export default function Assessment() {
                     onMouseDown={e => (e.currentTarget.style.transform = "scale(0.97)")}
                     onMouseUp={e => (e.currentTarget.style.transform = "scale(1)")}
                   >
-                    Begin the Assessment
+                    {es ? "Comenzar la evaluación" : "Begin the Assessment"}
                     <ArrowRight style={{ width: "1rem", height: "1rem" }} />
                   </button>
                   <span style={{
@@ -587,7 +682,7 @@ export default function Assessment() {
                     letterSpacing: "0.06em",
                     color: "rgba(250,248,244,0.45)",
                   }}>
-                    5 minutes · No account required
+                    {es ? "5 minutos · No se requiere cuenta" : "5 minutes · No account required"}
                   </span>
                 </div>
               </motion.div>
@@ -603,8 +698,8 @@ export default function Assessment() {
               >
                 <EyebrowLabel light>
                   {step === "quiz"
-                    ? `Question ${currentQ + 1} of ${QUESTIONS.length} · Pathfinder Assessment`
-                    : "Your Path Is Clear · Pathfinder Assessment"}
+                    ? (es ? `Pregunta ${currentQ + 1} de ${questions.length} · Evaluación Pathfinder` : `Question ${currentQ + 1} of ${questions.length} · Pathfinder Assessment`)
+                    : (es ? "Su camino es claro · Evaluación Pathfinder" : "Your Path Is Clear · Pathfinder Assessment")}
                 </EyebrowLabel>
                 {step === "result" && result && (
                   <h2 style={{
@@ -616,7 +711,7 @@ export default function Assessment() {
                     color: C.parchment,
                     marginBottom: "0.5rem",
                   }}>
-                    Your path is{" "}
+                    {es ? "Su camino es " : "Your path is "}
                     <span style={{ color: C.amberLight }}>{PILLAR_LABELS[result]}.</span>
                   </h2>
                 )}
@@ -656,10 +751,10 @@ export default function Assessment() {
                       textTransform: "uppercase",
                       color: C.muted,
                     }}>
-                      Question {currentQ + 1} of {QUESTIONS.length}
+                      {es ? `Pregunta ${currentQ + 1} de ${questions.length}` : `Question ${currentQ + 1} of ${questions.length}`}
                     </span>
                     <span style={{ fontFamily: sans, fontSize: "0.7rem", color: C.muted }}>
-                      {Math.round(progress)}% complete
+                      {es ? `${Math.round(progress)}% completado` : `${Math.round(progress)}% complete`}
                     </span>
                   </div>
                   <div style={{ height: "3px", background: C.parchmentDark, borderRadius: "2px", overflow: "hidden" }}>
@@ -682,9 +777,9 @@ export default function Assessment() {
                   color: C.charcoal,
                   marginBottom: QUESTIONS[currentQ].subtext ? "0.625rem" : "2rem",
                 }}>
-                  {QUESTIONS[currentQ].text}
+                  {questions[currentQ].text}
                 </h2>
-                {QUESTIONS[currentQ].subtext && (
+                {questions[currentQ].subtext && (
                   <p style={{
                     fontFamily: body,
                     fontSize: "0.9rem",
@@ -692,13 +787,13 @@ export default function Assessment() {
                     marginBottom: "2rem",
                     fontStyle: "italic",
                   }}>
-                    {QUESTIONS[currentQ].subtext}
+                    {questions[currentQ].subtext}
                   </p>
                 )}
 
                 {/* Answer options */}
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginBottom: "2.5rem" }}>
-                  {QUESTIONS[currentQ].options.map((opt) => {
+                  {questions[currentQ].options.map((opt) => {
                     const isSelected = selected === opt.value;
                     const pillarColor = PILLAR_COLORS[opt.pillar];
                     return (
@@ -789,7 +884,7 @@ export default function Assessment() {
                     onMouseLeave={e => (e.currentTarget.style.color = C.muted)}
                   >
                     <ArrowLeft style={{ width: "1rem", height: "1rem" }} />
-                    Back
+                    {es ? "Atrás" : "Back"}
                   </button>
                   <button
                     onClick={handleNext}
@@ -815,7 +910,7 @@ export default function Assessment() {
                     onMouseDown={e => { if (selected) (e.currentTarget as HTMLButtonElement).style.transform = "scale(0.97)"; }}
                     onMouseUp={e => (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)"}
                   >
-                    {currentQ + 1 === QUESTIONS.length ? "See My Path" : "Next"}
+                    {currentQ + 1 === questions.length ? (es ? "Ver mi camino" : "See My Path") : (es ? "Siguiente" : "Next")}
                     <ArrowRight style={{ width: "1rem", height: "1rem" }} />
                   </button>
                 </div>
@@ -874,7 +969,7 @@ export default function Assessment() {
                       color: pillarColor,
                       marginBottom: "0.25rem",
                     }}>
-                      Your Beacon Path
+                      {es ? "Su camino en Beacon" : "Your Beacon Path"}
                     </div>
                     <p style={{
                       fontFamily: body,
@@ -882,7 +977,7 @@ export default function Assessment() {
                       lineHeight: 1.6,
                       color: C.mid,
                     }}>
-                      {PILLAR_TAGLINES[result]}
+                      {pillarTaglines[result]}
                     </p>
                   </div>
                 </motion.div>
@@ -912,7 +1007,7 @@ export default function Assessment() {
                       color: C.charcoal,
                       margin: 0,
                     }}>
-                      Your Pillar Breakdown
+                      {es ? "Desglose por pilares" : "Your Pillar Breakdown"}
                     </h3>
                     <span style={{
                       fontFamily: sans,
@@ -921,13 +1016,14 @@ export default function Assessment() {
                       textTransform: "uppercase",
                       color: C.muted,
                     }}>
-                      {answers.length} answers
+                      {es ? `${answers.length} respuestas` : `${answers.length} answers`}
                     </span>
                   </div>
                   <PillarBreakdownChart
                     breakdown={scorePillarBreakdown(answers)}
                     primaryPillar={result}
                     animate={true}
+                    es={es}
                   />
                   <p style={{
                     fontFamily: body,
@@ -937,7 +1033,7 @@ export default function Assessment() {
                     lineHeight: 1.6,
                     fontStyle: "italic",
                   }}>
-                    Each bar shows how many of your answers pointed toward that pillar. Your primary path is the strongest signal — but secondary pillars may also be relevant to your situation.
+                    {es ? "Cada barra muestra cuántas de sus respuestas apuntaron hacia ese pilar. Su camino principal es la señal más fuerte, aunque los pilares secundarios también pueden ser relevantes para su situación." : "Each bar shows how many of your answers pointed toward that pillar. Your primary path is the strongest signal — but secondary pillars may also be relevant to your situation."}
                   </p>
                 </motion.div>
 
@@ -960,7 +1056,7 @@ export default function Assessment() {
                     color: C.charcoal,
                     marginBottom: "0.875rem",
                   }}>
-                    What this means for you
+                    {es ? "Qué significa esto para usted" : "What this means for you"}
                   </h3>
                   <p style={{
                     fontFamily: body,
@@ -968,7 +1064,7 @@ export default function Assessment() {
                     lineHeight: 1.8,
                     color: C.mid,
                   }}>
-                    {PILLAR_DESCRIPTIONS[result]}
+                    {pillarDescriptions[result]}
                   </p>
                 </motion.div>
 
@@ -1001,7 +1097,7 @@ export default function Assessment() {
                         color: C.charcoal,
                         marginBottom: "0.375rem",
                       }}>
-                        Send me the full {PILLAR_LABELS[result]} overview
+                        {es ? `Envíeme el resumen completo de ${PILLAR_LABELS[result]}` : `Send me the full ${PILLAR_LABELS[result]} overview`}
                       </h3>
                       <p style={{
                         fontFamily: body,
@@ -1009,7 +1105,7 @@ export default function Assessment() {
                         color: C.muted,
                         marginBottom: "1.25rem",
                       }}>
-                        Get the curriculum, next steps, and how to get started — no spam, no pressure.
+                        {es ? "Reciba el plan de estudios, los siguientes pasos y cómo comenzar: sin correo no deseado y sin presión." : "Get the curriculum, next steps, and how to get started — no spam, no pressure."}
                       </p>
                       <form onSubmit={handleEmailSubmit} style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
@@ -1017,7 +1113,7 @@ export default function Assessment() {
                             type="text"
                             value={firstName}
                             onChange={e => setFirstName(e.target.value)}
-                            placeholder="First name"
+                            placeholder={es ? "Nombre" : "First name"}
                             disabled={submitting}
                             style={{
                               flex: "1 1 140px",
@@ -1034,7 +1130,7 @@ export default function Assessment() {
                             type="email"
                             value={email}
                             onChange={e => setEmail(e.target.value)}
-                            placeholder="your@email.com"
+                            placeholder={es ? "usted@ejemplo.com" : "your@email.com"}
                             required
                             disabled={submitting}
                             style={{
@@ -1071,12 +1167,12 @@ export default function Assessment() {
                           }}
                         >
                           {submitting ? (
-                            <><Loader2 style={{ width: "1rem", height: "1rem", animation: "spin 1s linear infinite" }} /> Sending…</>
-                          ) : "Send It"}
+                            <><Loader2 style={{ width: "1rem", height: "1rem", animation: "spin 1s linear infinite" }} /> {es ? "Enviando…" : "Sending…"}</>
+                          ) : (es ? "Enviarlo" : "Send It")}
                         </button>
                         {submitError && (
                           <p style={{ fontFamily: body, fontSize: "0.8rem", color: "#c0392b", textAlign: "center" }}>
-                            Something went wrong. Please try again or email us at support@beaconmomentum.com.
+                            {es ? "Ocurrió un problema. Por favor intente de nuevo o escríbanos a support@beaconmomentum.com." : "Something went wrong. Please try again or email us at support@beaconmomentum.com."}
                           </p>
                         )}
                       </form>
@@ -1100,11 +1196,11 @@ export default function Assessment() {
                       <CheckCircle2 style={{ width: "1.25rem", height: "1.25rem", color: pillarColor, flexShrink: 0, marginTop: "2px" }} />
                       <div>
                         <p style={{ fontFamily: sans, fontSize: "0.75rem", letterSpacing: "0.12em", textTransform: "uppercase", color: pillarColor, marginBottom: "0.25rem" }}>
-                          You're on the list.
+                          {es ? "Ya está en la lista." : "You're on the list."}
                         </p>
                         <p style={{ fontFamily: body, fontSize: "0.875rem", color: C.mid, lineHeight: 1.6 }}>
-                          Check your inbox — the {PILLAR_LABELS[result]} overview is on its way.
-                          {firstName ? ` We'll address it to ${firstName}.` : ""}
+                          {es ? `Revise su bandeja de entrada: el resumen de ${PILLAR_LABELS[result]} va en camino.` : `Check your inbox — the ${PILLAR_LABELS[result]} overview is on its way.`}
+                          {firstName ? (es ? ` Lo enviaremos dirigido a ${firstName}.` : ` We'll address it to ${firstName}.`) : ""}
                         </p>
                       </div>
                     </motion.div>
@@ -1142,7 +1238,7 @@ export default function Assessment() {
                       onMouseEnter={e => (e.currentTarget.style.opacity = "0.88")}
                       onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
                     >
-                      Explore {PILLAR_LABELS[result]}
+                      {es ? `Explorar ${PILLAR_LABELS[result]}` : `Explore ${PILLAR_LABELS[result]}`}
                       <ArrowRight style={{ width: "1rem", height: "1rem" }} />
                     </Link>
                     <button
@@ -1169,11 +1265,11 @@ export default function Assessment() {
                       <AnimatePresence mode="wait" initial={false}>
                         {copied ? (
                           <motion.span key="copied" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-                            <Check style={{ width: "1rem", height: "1rem" }} /> Link Copied
+                            <Check style={{ width: "1rem", height: "1rem" }} /> {es ? "Enlace copiado" : "Link Copied"}
                           </motion.span>
                         ) : (
                           <motion.span key="share" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-                            <Share2 style={{ width: "1rem", height: "1rem" }} /> Share Result
+                            <Share2 style={{ width: "1rem", height: "1rem" }} /> {es ? "Compartir resultado" : "Share Result"}
                           </motion.span>
                         )}
                       </AnimatePresence>
@@ -1198,7 +1294,7 @@ export default function Assessment() {
                       onMouseEnter={e => (e.currentTarget.style.color = C.mid)}
                       onMouseLeave={e => (e.currentTarget.style.color = C.muted)}
                     >
-                      Retake Assessment
+                      {es ? "Repetir la evaluación" : "Retake Assessment"}
                     </button>
                   </div>
                 </div>
@@ -1227,16 +1323,16 @@ export default function Assessment() {
             }}>
               {[
                 {
-                  rule: "No sales call required.",
-                  sub: "See your result immediately. No email gate, no obligation — just an honest diagnostic.",
+                  rule: es ? "Sin llamada de ventas." : "No sales call required.",
+                  sub: es ? "Vea su resultado de inmediato. Sin correo obligatorio ni compromiso: solo un diagnóstico honesto." : "See your result immediately. No email gate, no obligation — just an honest diagnostic.",
                 },
                 {
-                  rule: "Built from real transitions.",
-                  sub: "12+ months of working with veterans, displaced workers, solopreneurs, and founders shaped every question.",
+                  rule: es ? "Construida a partir de transiciones reales." : "Built from real transitions.",
+                  sub: es ? "Más de 12 meses trabajando con veteranos, trabajadores desplazados, emprendedores independientes y fundadores dieron forma a cada pregunta." : "12+ months of working with veterans, displaced workers, solopreneurs, and founders shaped every question.",
                 },
                 {
-                  rule: "Five paths. One mission.",
-                  sub: "Every Beacon pillar addresses a different dimension of the AI-era transition. The assessment finds yours.",
+                  rule: es ? "Cinco caminos. Una misión." : "Five paths. One mission.",
+                  sub: es ? "Cada pilar de Beacon atiende una dimensión distinta de la transición en la era de la IA. La evaluación encuentra la suya." : "Every Beacon pillar addresses a different dimension of the AI-era transition. The assessment finds yours.",
                 },
               ].map((p, i) => (
                 <div key={i} style={{

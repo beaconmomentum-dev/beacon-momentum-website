@@ -78,7 +78,7 @@ export default function TheWatchConfirmationPage() {
         <h1 style={{ margin: "1rem 0 0", fontFamily: "Georgia, serif", fontWeight: 500, fontSize: "clamp(2.25rem, 5vw, 4rem)", letterSpacing: "-0.04em", lineHeight: 1.04 }}>{copy.title}</h1>
         <p style={{ margin: "1.5rem 0 0", color: C.mist, lineHeight: 1.8, fontSize: "1.02rem" }}>{copy.body}</p>
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "2rem" }}>
-          {(state === "failed" || state === "unavailable") && <Link href={isEsRoute ? "/es/the-watch/checkout" : "/the-watch/checkout"} style={{ background: C.amber, color: C.deep, padding: "0.9rem 1.15rem", textDecoration: "none", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", fontSize: "0.76rem" }}>Return to secure enrollment</Link>}
+          {(state === "failed" || state === "unavailable") && <Link href={isEsRoute ? "/es/the-watch/checkout" : "/the-watch/checkout"} style={{ background: C.amber, color: C.deep, padding: "0.9rem 1.15rem", textDecoration: "none", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", fontSize: "0.76rem" }}>{isEsRoute ? "Volver a la inscripción segura" : "Return to secure enrollment"}</Link>}
           <Link href={isEsRoute ? "/es/the-watch" : "/the-watch"} style={{ border: `1px solid ${C.line}`, color: C.cream, padding: "0.9rem 1.15rem", textDecoration: "none", fontWeight: 700, fontSize: "0.8rem" }}>{isEsRoute ? "Revisar The Watch" : "Review The Watch"}</Link>
           <a href="mailto:support@beaconmomentum.com" style={{ border: `1px solid ${C.line}`, color: C.cream, padding: "0.9rem 1.15rem", textDecoration: "none", fontWeight: 700, fontSize: "0.8rem" }}>{isEsRoute ? "Contactar soporte" : "Contact support"}</a>
         </div>

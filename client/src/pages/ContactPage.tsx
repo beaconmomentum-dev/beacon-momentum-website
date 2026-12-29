@@ -4,6 +4,7 @@
  * Quiet authority voice. Server-side capture relay submission via fetch.
  */
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
@@ -11,11 +12,15 @@ import SharedNav from "@/components/SharedNav";
 type FormState = "idle" | "submitting" | "success" | "error";
 
 export default function ContactPage() {
+  const [location] = useLocation();
+  const es = location === "/es/contact" || location.startsWith("/es/contact");
+
   usePageMeta({
-    title: "Contact — Beacon Momentum",
-    description:
-      "Write to Bob Burr at Beacon Momentum. Whether you have a question about the Pathfinder Assessment, Beacon Labs, or anything else, I read every message.",
-    url: "https://beaconmomentum.com/contact",
+    title: es ? "Contacto — Beacon Momentum" : "Contact — Beacon Momentum",
+    description: es
+      ? "Escriba a Bob Burr en Beacon Momentum. Ya sea que tenga una pregunta sobre la Evaluación Pathfinder, Beacon Labs o cualquier otro tema, leo cada mensaje."
+      : "Write to Bob Burr at Beacon Momentum. Whether you have a question about the Pathfinder Assessment, Beacon Labs, or anything else, I read every message.",
+    url: es ? "https://beaconmomentum.com/es/contact" : "https://beaconmomentum.com/contact",
   });
 
   const [form, setForm] = useState({
@@ -70,7 +75,9 @@ export default function ContactPage() {
     } catch {
       setStatus("error");
       setErrorMsg(
-        "Something went wrong sending your message. Please email us directly at support@beaconmomentum.com."
+        es
+          ? "Ocurrió un problema al enviar su mensaje. Por favor escríbanos directamente a support@beaconmomentum.com."
+          : "Something went wrong sending your message. Please email us directly at support@beaconmomentum.com."
       );
     }
   }
@@ -133,7 +140,7 @@ export default function ContactPage() {
             marginBottom: "1.5rem",
           }}
         >
-          Get in Touch
+          {es ? "Comuníquese con nosotros" : "Get in Touch"}
         </div>
         <h1
           style={{
@@ -145,7 +152,7 @@ export default function ContactPage() {
             marginBottom: "1.25rem",
           }}
         >
-          We read every message.
+          {es ? "Leemos cada mensaje." : "We read every message."}
         </h1>
         <p
           style={{
@@ -156,10 +163,9 @@ export default function ContactPage() {
             margin: "0 auto",
           }}
         >
-          Whether you have a question about the Pathfinder Assessment, want to
-          learn more about Beacon Labs, or just need to find the right next
-          step — reach out. I read every message and will respond within one
-          business day.
+          {es
+            ? "Ya sea que tenga una pregunta sobre la Evaluación Pathfinder, desee conocer más sobre Beacon Labs o simplemente necesite encontrar el siguiente paso adecuado, escríbanos. Leo cada mensaje y responderé en un día hábil."
+            : "Whether you have a question about the Pathfinder Assessment, want to learn more about Beacon Labs, or just need to find the right next step — reach out. I read every message and will respond within one business day."}
         </p>
       </section>
 
@@ -214,15 +220,15 @@ export default function ContactPage() {
                   marginBottom: "0.75rem",
                 }}
               >
-                Message received.
+                {es ? "Mensaje recibido." : "Message received."}
               </h2>
               <p style={{ color: "#b8a882", lineHeight: 1.6 }}>
-                We'll be in touch within one business day. In the meantime,
-                if you haven't taken the Pathfinder Assessment yet, it's a
-                good use of five minutes.
+                {es
+                  ? "Nos pondremos en contacto con usted en un día hábil. Mientras tanto, si aún no ha realizado la Evaluación Pathfinder, es una buena manera de aprovechar cinco minutos."
+                  : "We'll be in touch within one business day. In the meantime, if you haven't taken the Pathfinder Assessment yet, it's a good use of five minutes."}
               </p>
               <a
-                href="/assessment"
+                href={es ? "/es/assessment" : "/assessment"}
                 style={{
                   display: "inline-block",
                   marginTop: "1.5rem",
@@ -235,7 +241,7 @@ export default function ContactPage() {
                   fontSize: "0.9375rem",
                 }}
               >
-                Take the Assessment →
+                {es ? "Realizar la evaluación →" : "Take the Assessment →"}
               </a>
             </div>
           ) : (
@@ -251,7 +257,7 @@ export default function ContactPage() {
                   overflow: "hidden",
                 }}
               >
-                <label htmlFor="website">Website</label>
+                <label htmlFor="website">{es ? "Sitio web" : "Website"}</label>
                 <input
                   id="website"
                   name="website"
@@ -272,7 +278,7 @@ export default function ContactPage() {
               >
                 <div>
                   <label htmlFor="firstName" style={labelStyle}>
-                    First Name
+                    {es ? "Nombre" : "First Name"}
                   </label>
                   <input
                     id="firstName"
@@ -280,14 +286,14 @@ export default function ContactPage() {
                     type="text"
                     value={form.firstName}
                     onChange={handleChange}
-                    placeholder="First"
+                    placeholder={es ? "Nombre" : "First"}
                     style={inputStyle}
-                    aria-label="First name"
+                    aria-label={es ? "Nombre" : "First name"}
                   />
                 </div>
                 <div>
                   <label htmlFor="lastName" style={labelStyle}>
-                    Last Name
+                    {es ? "Apellido" : "Last Name"}
                   </label>
                   <input
                     id="lastName"
@@ -295,16 +301,16 @@ export default function ContactPage() {
                     type="text"
                     value={form.lastName}
                     onChange={handleChange}
-                    placeholder="Last"
+                    placeholder={es ? "Apellido" : "Last"}
                     style={inputStyle}
-                    aria-label="Last name"
+                    aria-label={es ? "Apellido" : "Last name"}
                   />
                 </div>
               </div>
 
               <div style={{ marginBottom: "1.25rem" }}>
                 <label htmlFor="email" style={labelStyle}>
-                  Email <span style={{ color: "#c9a84c" }}>*</span>
+                  {es ? "Correo electrónico" : "Email"} <span style={{ color: "#c9a84c" }}>*</span>
                 </label>
                 <input
                   id="email"
@@ -313,16 +319,16 @@ export default function ContactPage() {
                   required
                   value={form.email}
                   onChange={handleChange}
-                  placeholder="you@example.com"
+                  placeholder={es ? "usted@ejemplo.com" : "you@example.com"}
                   style={inputStyle}
-                  aria-label="Email address"
+                  aria-label={es ? "Dirección de correo electrónico" : "Email address"}
                   aria-required="true"
                 />
               </div>
 
               <div style={{ marginBottom: "1.25rem" }}>
                 <label htmlFor="phone" style={labelStyle}>
-                  Phone (optional)
+                  {es ? "Teléfono (opcional)" : "Phone (optional)"}
                 </label>
                 <input
                   id="phone"
@@ -332,13 +338,13 @@ export default function ContactPage() {
                   onChange={handleChange}
                   placeholder="+1 (555) 000-0000"
                   style={inputStyle}
-                  aria-label="Phone number"
+                  aria-label={es ? "Número de teléfono" : "Phone number"}
                 />
               </div>
 
               <div style={{ marginBottom: "1.25rem" }}>
                 <label htmlFor="subject" style={labelStyle}>
-                  Subject
+                  {es ? "Asunto" : "Subject"}
                 </label>
                 <select
                   id="subject"
@@ -346,29 +352,31 @@ export default function ContactPage() {
                   value={form.subject}
                   onChange={handleChange}
                   style={{ ...inputStyle, cursor: "pointer" }}
-                  aria-label="Message subject"
+                  aria-label={es ? "Asunto del mensaje" : "Message subject"}
                 >
-                  <option value="">Select a topic…</option>
+                  <option value="">{es ? "Seleccione un tema…" : "Select a topic…"}</option>
                   <option value="Pathfinder Assessment">
-                    Pathfinder Assessment
+                    {es ? "Evaluación Pathfinder (Pathfinder Assessment)" : "Pathfinder Assessment"}
                   </option>
                   <option value="Beacon Labs / AI Consulting">
-                    Beacon Labs / AI Consulting
+                    {es ? "Beacon Labs / Consultoría de IA" : "Beacon Labs / AI Consulting"}
                   </option>
                   <option value="Beacon Community">Beacon Community</option>
                   <option value="Signal Check Report">
-                    Signal Check Report
+                    {es ? "Informe Signal Check" : "Signal Check Report"}
                   </option>
                   <option value="Partnership / Press">
-                    Partnership / Press
+                    {es ? "Alianzas / Prensa" : "Partnership / Press"}
                   </option>
-                  <option value="General Question">General Question</option>
+                  <option value="General Question">
+                    {es ? "Pregunta general" : "General Question"}
+                  </option>
                 </select>
               </div>
 
               <div style={{ marginBottom: "1.75rem" }}>
                 <label htmlFor="message" style={labelStyle}>
-                  Message <span style={{ color: "#c9a84c" }}>*</span>
+                  {es ? "Mensaje" : "Message"} <span style={{ color: "#c9a84c" }}>*</span>
                 </label>
                 <textarea
                   id="message"
@@ -377,9 +385,9 @@ export default function ContactPage() {
                   rows={5}
                   value={form.message}
                   onChange={handleChange}
-                  placeholder="Tell us what's on your mind…"
+                  placeholder={es ? "Cuéntenos en qué está pensando…" : "Tell us what's on your mind…"}
                   style={{ ...inputStyle, resize: "vertical", minHeight: 120 }}
-                  aria-label="Your message"
+                  aria-label={es ? "Su mensaje" : "Your message"}
                   aria-required="true"
                 />
               </div>
@@ -404,7 +412,7 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={status === "submitting" || !form.email || !form.message}
-                aria-label="Send message"
+                aria-label={es ? "Enviar mensaje" : "Send message"}
                 style={{
                   width: "100%",
                   background:
@@ -440,10 +448,10 @@ export default function ContactPage() {
                         animation: "spin 0.7s linear infinite",
                       }}
                     />
-                    Sending…
+                    {es ? "Enviando…" : "Sending…"}
                   </>
                 ) : (
-                  "Send Message →"
+                  es ? "Enviar mensaje →" : "Send Message →"
                 )}
               </button>
             </form>
@@ -455,21 +463,21 @@ export default function ContactPage() {
           {[
             {
               icon: "✉",
-              label: "Email",
+              label: es ? "Correo electrónico" : "Email",
               value: "support@beaconmomentum.com",
               href: "mailto:support@beaconmomentum.com",
             },
             {
               icon: "☎",
-              label: "Phone",
+              label: es ? "Teléfono" : "Phone",
               value: "+1 (888) 437-7657",
               href: "tel:+18884377657",
             },
             {
               icon: "◈",
-              label: "Assessment",
-              value: "Start the Pathfinder Assessment",
-              href: "/assessment",
+              label: es ? "Evaluación" : "Assessment",
+              value: es ? "Iniciar la Evaluación Pathfinder" : "Start the Pathfinder Assessment",
+              href: es ? "/es/assessment" : "/assessment",
             },
           ].map((item) => (
             <div
@@ -540,9 +548,12 @@ export default function ContactPage() {
                 margin: 0,
               }}
             >
-              <strong style={{ color: "#c9a84c" }}>Response time:</strong>{" "}
-              We respond to all messages within one business day. For urgent
-              matters, email is the fastest path.
+              <strong style={{ color: "#c9a84c" }}>
+                {es ? "Tiempo de respuesta:" : "Response time:"}
+              </strong>{" "}
+              {es
+                ? "Respondemos todos los mensajes en un día hábil. Para asuntos urgentes, el correo electrónico es la vía más rápida."
+                : "We respond to all messages within one business day. For urgent matters, email is the fastest path."}
             </p>
           </div>
         </div>

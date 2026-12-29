@@ -6,6 +6,16 @@ import { z } from "zod/v4";
 import { isAllowedOrigin } from "./routers/capture";
 import { isReadinessMapDeliveryDisabled } from "./readinessMap";
 import { isWatchWebinarSpanishEnabled } from "../shared/publicRoutes";
+import { BRIEFING_UPDATES_TAG } from "../shared/briefingDownloads";
+import {
+  recordBriefingContact,
+  type BriefingContactResult,
+} from "./briefingContacts";
+import {
+  BRIEFING_FROM_EMAIL,
+  BRIEFING_FROM_NAME,
+  BRIEFING_REPLY_TO,
+} from "./briefingEmail";
 
 const SITE = "https://beaconmomentum.com";
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -89,6 +99,15 @@ export const SPANISH_PDF_CATALOG: Record<SpanishPdfSlug, SpanishPdfEntry> = {
   },
 };
 
+export function tagsForSpanishPdf(
+  slug: SpanishPdfSlug,
+  updatesAllowed: boolean,
+): string[] {
+  const tags = [`download-es-${slug}`, "BM_Lang_ES"];
+  if (updatesAllowed) tags.push(BRIEFING_UPDATES_TAG);
+  return tags;
+}
+
 const requestSchema = z.object({
   slug: z.enum(SPANISH_PDF_SLUGS),
   email: z.string().trim().toLowerCase().email().max(254),
@@ -122,6 +141,10 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+function redactEmail(email: string): string {
+  return email.replace(/(.{2}).*(@.*)/, "$1***$2");
+}
+
 export function spanishPdfFilePath(filename: string): string {
   const candidates = [
     path.resolve(import.meta.dirname, "assets", "es-pdfs", filename),
@@ -141,8 +164,8 @@ export function buildSpanishPdfDeliveryMessage(
 ) {
   const entry = SPANISH_PDF_CATALOG[slug];
   const greeting = input.firstName?.trim() ? `Hola, ${input.firstName.trim()}:` : "Hola:";
-  const fromEmail = options.fromEmail || "support@beaconmomentum.com";
-  const fromName = options.fromName || "Beacon Momentum";
+  const fromEmail = options.fromEmail || BRIEFING_FROM_EMAIL;
+  const fromName = options.fromName || BRIEFING_FROM_NAME;
   const url = `${SITE}/downloads/es/${entry.slug}`;
 
   const text = [
@@ -189,14 +212,59 @@ export function buildSpanishPdfDeliveryMessage(
   return {
     to: input.email,
     from: { email: fromEmail, name: fromName },
-    replyTo: "support@beaconmomentum.com",
+    replyTo: BRIEFING_REPLY_TO,
     subject: entry.emailSubject,
     text,
     html,
   };
 }
 
-export function registerSpanishPdfDownloadRoutes(app: Express) {
+export async function sendSpanishPdfDelivery(
+  slug: SpanishPdfSlug,
+  input: { email: string; firstName?: string },
+  options: { apiKey?: string; fromEmail?: string; fromName?: string; sendGridClient?: typeof sgMail } = {},
+): Promise<void> {
+  const apiKey = options.apiKey ?? process.env.SENDGRID_API_KEY?.trim() ?? "";
+  if (!apiKey) throw new Error("sendgrid_not_configured");
+  const client = options.sendGridClient ?? sgMail;
+  client.setApiKey(apiKey);
+  await client.send(buildSpanishPdfDeliveryMessage(slug, input, options));
+}
+
+type SpanishPdfRouteDependencies = {
+  sendDelivery?: typeof sendSpanishPdfDelivery;
+  recordContact?: (input: {
+    email: string;
+    firstName?: string;
+    slug: SpanishPdfSlug;
+    updatesAllowed: boolean;
+  }) => Promise<BriefingContactResult>;
+  deliveryDisabled?: () => boolean;
+};
+
+export function registerSpanishPdfDownloadRoutes(
+  app: Express,
+  dependencies: SpanishPdfRouteDependencies = {},
+) {
+  const sendDelivery = dependencies.sendDelivery ?? sendSpanishPdfDelivery;
+  const recordContact =
+    dependencies.recordContact ??
+    ((input: {
+      email: string;
+      firstName?: string;
+      slug: SpanishPdfSlug;
+      updatesAllowed: boolean;
+    }) =>
+      recordBriefingContact({
+        email: input.email,
+        firstName: input.firstName,
+        slug: `es-${input.slug}`,
+        updatesAllowed: input.updatesAllowed,
+        tags: tagsForSpanishPdf(input.slug, input.updatesAllowed),
+      }));
+  const deliveryDisabled =
+    dependencies.deliveryDisabled ?? isReadinessMapDeliveryDisabled;
+
   app.post("/api/readiness-map/es-pdf-request", async (req: Request, res: Response) => {
     if (!isWatchWebinarSpanishEnabled()) {
       res.status(404).json({ ok: false, message: "Not found." });
@@ -216,30 +284,47 @@ export function registerSpanishPdfDownloadRoutes(app: Express) {
       res.status(429).json({ ok: false, message: "Por favor espere unos minutos antes de volver a intentarlo." });
       return;
     }
-    if (isReadinessMapDeliveryDisabled()) {
+    if (deliveryDisabled()) {
       res.status(503).json({ ok: false, message: "Esta descarga no está disponible en este entorno de pruebas." });
       return;
     }
-    const { slug, email, firstName } = parsed.data;
-    const apiKey = process.env.SENDGRID_API_KEY?.trim();
-    if (!apiKey) {
-      res.status(503).json({
-        ok: false,
-        message: "No pudimos enviar el correo en este momento. Intente más tarde o escriba a support@beaconmomentum.com.",
-      });
-      return;
-    }
+    const { slug, email, firstName, updates } = parsed.data;
+
+    let hub: BriefingContactResult["hub"] = "skipped";
     try {
-      sgMail.setApiKey(apiKey);
-      const msg = buildSpanishPdfDeliveryMessage(slug, { email, firstName });
-      await sgMail.send(msg);
-    } catch {
+      const recorded = await recordContact({
+        email,
+        firstName,
+        slug,
+        updatesAllowed: updates,
+      });
+      hub = recorded.hub;
+    } catch (error) {
+      const reason = error instanceof Error ? error.name : "unknown";
+      console.warn("[es-pdf-contacts] append failed", { slug, reason });
+    }
+
+    try {
+      await sendDelivery(slug, { email, firstName });
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "unknown";
+      console.warn("[es-pdf-download] transactional email failed", {
+        slug,
+        reason: reason === "sendgrid_not_configured" ? reason : "send_failed",
+      });
       res.status(503).json({
         ok: false,
         message: "No pudimos enviar el correo en este momento. Intente más tarde o escriba a support@beaconmomentum.com.",
       });
       return;
     }
+
+    console.info("[es-pdf-download] delivery request accepted", {
+      slug,
+      email: redactEmail(email),
+      updates,
+      hub,
+    });
     res.status(202).json({
       ok: true,
       emailed: true,
