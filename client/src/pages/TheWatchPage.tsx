@@ -288,13 +288,13 @@ export default function TheWatchPage() {
                   </span>
                 </li>
                 <li>The Keeper's Log each month, with a note just for members</li>
-                <li>{SPANISH_COMMUNITY_COPY.watchMembershipLine}</li>
                 <li>
                   Harbor Hour: members post a question in the Dock by the 15th, and Bob answers on video by the end of the month.
                   <span style={{ display: "block", marginTop: "0.35rem" }}>
                     Bob answers on video, as his AI avatar with his own cloned voice. He approves every word.
                   </span>
                 </li>
+                <li>{SPANISH_COMMUNITY_COPY.watchMembershipLine}</li>
               </ul>
               <div style={{ marginTop: "2.5rem" }}>
                 <FieldLabel>Classes included</FieldLabel>
