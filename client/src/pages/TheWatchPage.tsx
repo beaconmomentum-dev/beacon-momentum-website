@@ -4,6 +4,8 @@ import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
 import { watchRateAt } from "@shared/watchRate";
 import PlainAnswerFaq from "@/components/PlainAnswerFaq";
+import SpanishCommunityCommitment, { SpanishSignpost } from "@/components/SpanishCommunityCommitment";
+import { SPANISH_COMMUNITY_COPY } from "@shared/spanishCommunityCopy";
 
 /** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
 const WATCH_RATE = watchRateAt();
@@ -53,6 +55,10 @@ const questions = [
   {
     question: "Can I cancel?",
     answer: "Cancellation stops a future renewal under the published terms. Access remains available through the paid annual period, and any later re-enrollment follows the terms and rate then in effect.",
+  },
+  {
+    question: SPANISH_COMMUNITY_COPY.watchFaqQuestion,
+    answer: SPANISH_COMMUNITY_COPY.watchFaqAnswer,
   },
 ];
 
@@ -174,6 +180,18 @@ export default function TheWatchPage() {
                   navigate work, technology, and change. It begins with a clear commitment: do useful work, keep your
                   judgment visible, and build an operating rhythm that can carry forward.
                 </p>
+                <p
+                  style={{
+                    color: COLORS.mist,
+                    fontSize: "1.02rem",
+                    lineHeight: 1.7,
+                    margin: "1.1rem 0 0",
+                    maxWidth: "670px",
+                  }}
+                >
+                  Beacon is committed to serving Watch members in English and in Spanish.
+                </p>
+                <SpanishSignpost tone="dark" />
                 <div style={{ marginTop: "1.75rem", maxWidth: "670px" }}>
                   <PlainAnswerFaq
                     answer={`The Watch is Beacon Momentum's annual AI skills membership. ${WATCH_RATE.rateLine} It is for adults who want practical classes, field guides, and a yearly practice that keeps human judgment visible. Enrollment is annual. Cancellation stops a future renewal; Watch payments are not refundable after a successful charge except where the published refund policy or law requires otherwise. Bob Burr runs Beacon Momentum LLC from his home AI lab in Cheshire, Massachusetts.`}
@@ -270,6 +288,7 @@ export default function TheWatchPage() {
                   </span>
                 </li>
                 <li>The Keeper's Log each month, with a note just for members</li>
+                <li>{SPANISH_COMMUNITY_COPY.watchMembershipLine}</li>
                 <li>
                   Harbor Hour: members post a question in the Dock by the 15th, and Bob answers on video by the end of the month.
                   <span style={{ display: "block", marginTop: "0.35rem" }}>
@@ -297,6 +316,8 @@ export default function TheWatchPage() {
             </div>
           </div>
         </section>
+
+        <SpanishCommunityCommitment id="watch-english-and-spanish" tone="dark" variant="watch" />
 
         <section style={{ background: COLORS.water, padding: "clamp(4.5rem, 9vw, 8rem) 0" }}>
           <div className="container">

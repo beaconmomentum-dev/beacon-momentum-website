@@ -25,6 +25,7 @@ import {
   WATCH_WEBINAR_FOLLOW_THROUGH_LINE,
   WATCH_WEBINAR_PAYMENT_LINE,
 } from "@shared/watchWebinarOffer";
+import SpanishCommunityCommitment from "@/components/SpanishCommunityCommitment";
 
 const C = {
   deep: "#071523",
@@ -40,7 +41,7 @@ const APPROVED_THUMBNAIL = "/images/the-watch-webinar/what-do-you-do-now-1280x72
 export default function TheWatchWebinarPage() {
   usePageMeta({
     title: "The Watch Webinar",
-    description: "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year.",
+    description: "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. Beacon is committed to serving its community in English and Spanish.",
     url: "/the-watch/webinar",
   });
 
@@ -159,6 +160,7 @@ export default function TheWatchWebinarPage() {
         <p style={{ margin: "1rem 0 0", color: C.mist, fontSize: "1.08rem", lineHeight: 1.7 }}>
           Become a Watch member at $997 for the year.
         </p>
+        <SpanishCommunityCommitment id="webinar-english-and-spanish" tone="webinar" variant="webinar" />
         {partnerName && (
           <p style={{ margin: "0.85rem 0 0", color: C.amber, lineHeight: 1.6 }}>{partnerIntroductionLine(partnerName)}</p>
         )}

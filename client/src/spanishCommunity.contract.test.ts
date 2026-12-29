@@ -1,0 +1,44 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { SPANISH_COMMUNITY_COPY } from "../../shared/spanishCommunityCopy";
+
+const root = path.resolve(import.meta.dirname, "../..");
+const source = (relativePath: string) => readFileSync(path.join(root, relativePath), "utf8");
+
+describe("Spanish community commitment copy", () => {
+  it("places the commitment on the homepage, Watch pages, about page, and footer", () => {
+    expect(source("client/src/pages/Home.tsx")).toContain("SpanishCommunityCommitment");
+    expect(source("client/src/pages/Home.tsx")).toContain("SpanishSignpost");
+    expect(source("client/src/pages/TheWatchPage.tsx")).toContain("SpanishCommunityCommitment");
+    expect(source("client/src/pages/TheWatchWebinarPage.tsx")).toContain("SpanishCommunityCommitment");
+    expect(source("client/src/pages/AboutPage.tsx")).toContain("SpanishCommunityCommitment");
+    expect(source("client/src/components/SharedFooter.tsx")).toContain("SPANISH_COMMUNITY_COPY.footerSpanish");
+  });
+
+  it("keeps Spanish copy in the informal tú voice and does not claim unpublished offerings are live", () => {
+    const copy = Object.values(SPANISH_COMMUNITY_COPY).join("\n");
+    expect(copy).toContain("Si hablas español");
+    expect(copy).toContain("para ti");
+    expect(copy).not.toMatch(/\busted\b/i);
+    expect(copy).toContain("being prepared");
+    expect(copy).toContain("not published yet");
+    expect(copy).not.toMatch(/now available in Spanish/i);
+    expect(copy).not.toMatch(/watch the Spanish webinar/i);
+    expect(source("client/src/pages/TheWatchWebinarPage.tsx")).not.toContain("/es/the-watch/webinar");
+    expect(source("client/src/pages/Home.tsx")).not.toContain("/es/the-watch/webinar");
+  });
+
+  it("does not change webinar pricing, checkout, video, or indexability", () => {
+    const webinar = source("client/src/pages/TheWatchWebinarPage.tsx");
+    const metadata = source("shared/routeMetadata.ts");
+    expect(webinar).toContain("Become a Watch member at $997 for the year.");
+    expect(webinar).toContain("<video");
+    expect(webinar).not.toContain('robots: "noindex, follow"');
+    expect(metadata).toContain(`"/the-watch/webinar": {
+    title: "The Watch Webinar",
+    description:
+      "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. Beacon is committed to serving its community in English and Spanish.",
+  }`);
+  });
+});
