@@ -18,6 +18,7 @@ import {
 import { deliverPendingPaymentNotifications } from "../payment/paymentNotificationOutbox";
 import { registerReadinessMapRoutes } from "../readinessMap";
 import { registerBriefingDownloadRoutes } from "../briefingDownloads";
+import { registerSpanishPdfDownloadRoutes } from "../spanishPdfDownloads";
 import { startBriefingContactRetry } from "../briefingContacts";
 import { registerRetiredAwardRedirects } from "./retiredAwardRedirects";
 import { applyCaptureCors } from "../routers/capture";
@@ -88,6 +89,7 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerReadinessMapRoutes(app);
   registerBriefingDownloadRoutes(app);
+  registerSpanishPdfDownloadRoutes(app);
   app.use("/api/trpc/capture.submit", (req, res, next) => {
     const decision = applyCaptureCors(
       req.get("origin"),

@@ -293,7 +293,7 @@ export function SpanishHomePage() {
                   Hecho para veteranos, personas que regresan a casa, familias neurodivergentes y cualquiera que busque un camino más firme entre el trabajo, la tecnología y el cambio.
                 </p>
                 <div className="home-hero-actions">
-                  <HomePrimaryLink href="/home-lab-webinar">Reserve su lugar para el webinar gratuito del 14 de enero</HomePrimaryLink>
+                  <HomePrimaryLink href="/home-lab-webinar">Reserve su lugar para el webinar gratuito de Home Lab del 14 de enero (en inglés)</HomePrimaryLink>
                   <a className="home-text-link" href="#free-brief">
                     Recibir The Beacon Brief semanal gratuito <ArrowRight size={15} />
                   </a>
@@ -310,7 +310,7 @@ export function SpanishHomePage() {
                   Una hora con Bob Burr desde Cheshire, MA: qué corre de forma local, qué rentamos a propósito y una primera semana que usted puede empezar con cualquier presupuesto.
                 </p>
                 <Link href="/home-lab-webinar">
-                  Reserve su lugar para el webinar gratuito del 14 de enero <ArrowRight size={15} />
+                  Reserve su lugar para el webinar gratuito de Home Lab del 14 de enero (en inglés) <ArrowRight size={15} />
                 </Link>
               </aside>
             </div>
@@ -459,9 +459,9 @@ export function SpanishHomePage() {
               Cada ruta aquí le dice para qué sirve, cuánto cuesta y qué pasa después. Empiece gratis con el webinar del laboratorio en casa del 14 de enero o con The Beacon Brief semanal. Si primero tiene una pregunta, escríbame a support@beaconmomentum.com.
             </p>
             <div className="home-closing-actions">
-              <HomePrimaryLink href="/home-lab-webinar">Reserve su lugar para el webinar gratuito del 14 de enero</HomePrimaryLink>
+              <HomePrimaryLink href="/home-lab-webinar">Reserve su lugar para el webinar gratuito de Home Lab del 14 de enero (en inglés)</HomePrimaryLink>
               <Link className="home-text-link" href="/es/field-guides">
-                Explorar recursos públicos <ArrowRight size={15} />
+                Explorar recursos públicos (en inglés) <ArrowRight size={15} />
               </Link>
             </div>
           </div>
@@ -569,7 +569,7 @@ export function SpanishTheWatchPage() {
               textColor={WATCH_COLORS.parchment}
             />
             <Link
-              href="/es/the-watch/webinar-checkout"
+              href="/es/the-watch/checkout"
               style={{
                 background: WATCH_COLORS.brass,
                 color: WATCH_COLORS.deep,
@@ -665,7 +665,7 @@ export function SpanishTheWatchPage() {
                 </div>
                 <div className="watch-actions" style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "2.4rem" }}>
                   <Link
-                    href="/es/the-watch/webinar-checkout"
+                    href="/es/the-watch/checkout"
                     style={{
                       background: WATCH_COLORS.brass,
                       color: WATCH_COLORS.deep,
@@ -832,7 +832,7 @@ export function SpanishTheWatchPage() {
               Revise el acceso, las condiciones de renovación anual y los detalles de pago antes de inscribirse. The Watch existe para una práctica constante, no para apresurarlo hacia un pago.
             </p>
             <Link
-              href="/es/the-watch/webinar-checkout"
+              href="/es/the-watch/checkout"
               style={{
                 background: WATCH_COLORS.brass,
                 color: WATCH_COLORS.deep,
@@ -1288,154 +1288,353 @@ const ES_GUIDES = [
   },
 ];
 
-export function SpanishFieldGuidesPage() {
-  return (
-    <EsShell meta={WATCH_WEBINAR_ES_METADATA.fieldGuides} url="/es/field-guides">
-      <section style={{ background: C.deep, color: C.cream, padding: "3.5rem 0 2.75rem" }}>
-        <div className="container" style={{ maxWidth: "960px", padding: "0 1.25rem" }}>
-          <p style={{ color: C.amber, fontSize: "0.78rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", margin: 0 }}>
-            {ES_FIELD_GUIDES.eyebrow}
-          </p>
-          <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.1rem, 4.2vw, 3.2rem)", margin: "0.5rem 0 0.85rem" }}>
-            {ES_FIELD_GUIDES.title}
-          </h1>
-          <p style={{ color: C.mist, lineHeight: 1.7, maxWidth: "680px", margin: 0 }}>{ES_FIELD_GUIDES.lead}</p>
-        </div>
-      </section>
+const ES_RETAIL_FIELD_GUIDES = [
+  {
+    slug: "machine-layer-method",
+    brand: "Beacon Momentum",
+    title: "The Machine-Layer Method",
+    subtitle: "Pensamiento sistémico sereno para el uso práctico de la IA.",
+    description:
+      "Una guía práctica para identificar dónde la IA puede eliminar fricción sin delegar el criterio, la atención ni la responsabilidad.",
+    thumbnail: "/images/field-guides/machine-layer-method-thumbnail.png",
+    cover: "/images/field-guides/machine-layer-method-cover.png",
+  },
+  {
+    slug: "thoughtful-automation-map",
+    brand: "Beacon Momentum",
+    title: "The Thoughtful Automation Map",
+    subtitle: "Sistemas de bajo riesgo para reducir fricción repetitiva.",
+    description:
+      "Un método fundamentado para elegir, diseñar y revisar automatizaciones que generen impulso sin volver su vida más frágil.",
+    thumbnail: "/images/field-guides/thoughtful-automation-map-thumbnail.png",
+    cover: "/images/field-guides/thoughtful-automation-map-cover.png",
+  },
+  {
+    slug: "evidence-layer",
+    brand: "Beacon Momentum",
+    title: "The Evidence Layer",
+    subtitle: "Confianza, pruebas y credibilidad pública.",
+    description:
+      "Construya un registro público útil de cómo piensa, qué ha aprendido y por qué las personas pueden confiar en su trabajo.",
+    thumbnail: "/images/field-guides/evidence-layer-thumbnail.png",
+    cover: "/images/field-guides/evidence-layer-cover.png",
+  },
+  {
+    slug: "ethical-architect",
+    brand: "Beacon Momentum",
+    title: "The Ethical Architect",
+    subtitle: "Trabajo independiente asistido por IA con responsabilidad.",
+    description:
+      "Un marco práctico de decisión para usar la IA en el trabajo independiente mientras protege a las personas, la privacidad y sus propios estándares.",
+    thumbnail: "/images/field-guides/ethical-architect-thumbnail.png",
+    cover: "/images/field-guides/ethical-architect-cover.png",
+  },
+  {
+    slug: "clear-website-protocol",
+    brand: "Beacon Momentum",
+    title: "The Clear Website Protocol",
+    subtitle: "Claridad web, confianza y diseño del siguiente paso.",
+    description:
+      "Un marco útil para hacer que un sitio web sea más fácil de entender, más fácil de confiar y más fácil de usar para el visitante adecuado.",
+    thumbnail: "/images/field-guides/clear-website-protocol-thumbnail.png",
+    cover: "/images/field-guides/clear-website-protocol-cover.png",
+  },
+  {
+    slug: "ai-without-fear",
+    brand: "Digital Grandpa",
+    title: "AI Without Fear",
+    subtitle: "Una guía serena sobre seguridad, confianza y conexión.",
+    description:
+      "Una introducción a la IA centrada en las personas, enfocada en el buen criterio, la privacidad, la prevención de estafas y el vínculo con quienes importan.",
+    thumbnail: "/images/field-guides/ai-without-fear-thumbnail.png",
+    cover: "/images/field-guides/ai-without-fear-cover.png",
+  },
+] as const;
 
-      <section style={{ padding: "3rem 0" }}>
-        <div className="container" style={{ maxWidth: "960px", padding: "0 1.25rem", display: "grid", gap: "1.5rem" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.25rem" }}>
-            {ES_GUIDES.map((g) => (
-              <article key={g.slug} style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "1.25rem", display: "grid", gap: "0.65rem" }}>
-                <img src={g.thumbnail} alt={g.title} style={{ width: "100%", height: "160px", objectFit: "cover", background: "#0B1928" }} />
-                <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.5rem", margin: 0 }}>{g.title}</h2>
-                <p style={{ color: "#1A5C6B", fontWeight: 600, fontSize: "0.9rem", margin: 0 }}>{g.subtitle}</p>
-                <p style={{ color: "#3A4958", lineHeight: 1.6, margin: 0 }}>{g.description}</p>
+const ES_FREE_PDFS = [
+  { slug: "readiness-map", label: "The Readiness Map — Hoja de trabajo imprimible (PDF)" },
+  { slug: "define-your-freedom", label: "Defina su libertad — Informe y hoja de trabajo (PDF)" },
+  { slug: "outage-plan", label: "El Plan de Contingencia de Una Página + «Cuando parpadean las luces» (PDF)" },
+  { slug: "signal-starter-pack", label: "The Signal Starter Pack — 5 informes fundamentales (PDF)" },
+  { slug: "founder-letter", label: "Carta del fundador: La visión que mantuvimos, lo que construimos y lo que sigue (PDF)" },
+] as const;
+
+export function SpanishFieldGuidesPage() {
+  usePageMeta({
+    title: "Guías de campo — Beacon Momentum",
+    description:
+      "Seis guías enfocadas para quienes buscan sistemas útiles, criterio sereno y una relación más responsable con la IA, además de cinco PDFs gratuitos en español por correo.",
+    url: "/es/field-guides",
+  });
+
+  const [selectedSlug, setSelectedSlug] = useState<string>(ES_FREE_PDFS[0].slug);
+  const [firstName, setFirstName] = useState("");
+  const [email, setEmail] = useState("");
+  const [updates, setUpdates] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [downloadUrl, setDownloadUrl] = useState("");
+
+  async function requestPdf(event: React.FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    setDownloadUrl("");
+    try {
+      const res = await fetch("/api/readiness-map/es-pdf-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: selectedSlug, email, firstName, updates }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.message || "No pudimos enviar el PDF en este momento. Intente de nuevo.");
+        return;
+      }
+      setDownloadUrl(data.downloadUrl || "");
+    } catch {
+      setError("No pudimos conectar con el servidor. Intente de nuevo.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-[#F7F4EE] text-[#102337]">
+      <SharedNav />
+      <main id="main-content">
+        <section className="bg-[#102337] px-6 pb-20 pt-28 text-white">
+          <div className="mx-auto max-w-6xl">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#D8A94A]">
+              Guías de campo de Beacon Momentum
+            </p>
+            <h1 className="max-w-4xl font-ui text-4xl font-bold leading-tight md:text-6xl">
+              Orientación práctica para el trabajo que tiene por delante.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
+              Seis guías enfocadas para personas que buscan sistemas útiles, un criterio más sereno y una relación más responsable con la IA. Cada edición se produce de forma independiente, se aloja en nuestro propio sitio y está pensada para usarse, no solo para leerse.
+            </p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-6 py-14">
+          <div className="mb-10 grid gap-6 border-b border-[#102337]/15 pb-10 md:grid-cols-[1.25fr_.75fr]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A5C6B]">
+                Estructura simple de compra
+              </p>
+              <h2 className="mt-3 font-ui text-3xl font-bold">
+                Elija el formato que mejor se adapte a su vida.
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="border border-[#1A5C6B]/30 bg-white p-4">
+                <strong className="block text-xl">$27</strong>
+                <span className="text-[#4E6670]">Guía imprimible (en inglés)</span>
+              </div>
+              <div className="border border-[#D8A94A]/50 bg-[#FFF9E9] p-4">
+                <strong className="block text-xl">$34</strong>
+                <span className="text-[#6E5A30]">Guía + audio MP3 con la voz de Bob (en inglés)</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-2">
+            {ES_RETAIL_FIELD_GUIDES.map((guide) => (
+              <article key={guide.slug} className="overflow-hidden border border-[#102337]/15 bg-white">
+                <div className="grid grid-cols-[1.65fr_.85fr] gap-0 bg-[#0F2237]">
+                  <img src={guide.thumbnail} alt={`Ilustración de ${guide.title}`} className="h-52 w-full object-cover" />
+                  <img src={guide.cover} alt={`Portada de ${guide.title}`} className="h-52 w-full object-contain p-4" />
+                </div>
+                <div className="p-7">
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#1A5C6B]">{guide.brand}</p>
+                  <h2 className="mt-2 font-ui text-2xl font-bold">{guide.title}</h2>
+                  <p className="mt-1 font-medium text-[#A7731E]">{guide.subtitle}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-[#4E6670]">{guide.description}</p>
+                  <div className="mt-6 flex items-center justify-between border-t border-[#102337]/10 pt-5">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#315760]">
+                      Entrega directa desde nuestro sitio
+                    </span>
+                    {guide.brand === "Digital Grandpa" ? (
+                      <Link href="/digital-grandpa/library" className="inline-flex items-center gap-2 text-sm font-semibold text-[#1A5C6B]">
+                        Explorar Digital Grandpa (en inglés) <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    ) : (
+                      <Link href="/es/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-[#1A5C6B]">
+                        Solicitar enlace de publicación <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    )}
+                  </div>
+                </div>
               </article>
             ))}
           </div>
-          <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "1.5rem" }}>
-            <p style={{ margin: "0 0 1rem", color: "#3A4958", lineHeight: 1.65 }}>
-              Las cinco hojas de trabajo y guías fundamentales descargables de Beacon Momentum ya tienen edición en español en PDF arriba. La tienda paga de Field Guides (ediciones en audio y colección comercial) permanece en inglés por ahora.
+
+          <section className="mt-14 border border-[#102337]/15 bg-white p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A5C6B]">
+              Recursos gratuitos en español (entrega por correo)
             </p>
-            <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap" }}>
-              <Link href="/field-guides" style={{ background: C.amber, color: C.deep, fontWeight: 800, padding: "0.8rem 1.2rem", textDecoration: "none" }}>
-                Ver tienda de Field Guides (EN)
-              </Link>
-              <Link href="/es/the-watch" style={{ border: "1px solid " + C.deep, color: C.deep, fontWeight: 700, padding: "0.8rem 1.2rem", textDecoration: "none" }}>
-                Explorar The Watch
-              </Link>
-            </div>
-          </div>
-        
-          <div style={{ marginTop: "2rem", background: "#fff", border: "1px solid " + C.line, padding: "1.6rem" }}>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.55rem", margin: "0 0 0.65rem" }}>
-              Guías y hojas de trabajo descargables en español (PDF)
+            <h2 className="mt-2 font-ui text-2xl font-bold">
+              Solicite cualquiera de los 5 PDFs gratuitos en español
             </h2>
-            <p style={{ color: C.muted, lineHeight: 1.65, margin: "0 0 1rem" }}>
-              Versiones completas en español de los cinco documentos descargables de Beacon Momentum, listas para leer en pantalla o imprimir:
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4E6670]">
+              Al igual que nuestras guías gratuitas en inglés, estos cinco PDFs en español se envían a su correo electrónico para que pueda guardarlos y descargarlos cuando guste.
             </p>
-            <ul style={{ margin: 0, paddingLeft: "1.2rem", display: "grid", gap: "0.65rem", lineHeight: 1.6 }}>
-              <li><a href="/downloads/es/beacon-readiness-map-worksheet-es.pdf" style={{ color: C.ink, fontWeight: 700 }}>El Mapa de Preparación (The Readiness Map) — Hoja de trabajo imprimible (PDF)</a></li>
-              <li><a href="/downloads/es/beacon-define-your-freedom-es.pdf" style={{ color: C.ink, fontWeight: 700 }}>Defina su libertad — Informe y hoja de trabajo (PDF)</a></li>
-              <li><a href="/downloads/es/beacon-one-page-outage-plan-es.pdf" style={{ color: C.ink, fontWeight: 700 }}>El Plan de Contingencia de Una Página + «Cuando parpadean las luces» (PDF)</a></li>
-              <li><a href="/downloads/es/beacon-signal-starter-pack-es.pdf" style={{ color: C.ink, fontWeight: 700 }}>The Signal Starter Pack — 5 informes fundamentales (PDF)</a></li>
-              <li><a href="/documents/es/beacon-founder-letter-final-es.pdf" style={{ color: C.ink, fontWeight: 700 }}>Carta del fundador: La visión que mantuvimos, lo que construimos y lo que sigue (PDF)</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </EsShell>
+            <form onSubmit={requestPdf} className="mt-6 grid max-w-xl gap-4">
+              <label className="grid gap-1.5 text-sm font-semibold">
+                Elija el PDF que desea recibir
+                <select
+                  value={selectedSlug}
+                  onChange={(e) => setSelectedSlug(e.target.value)}
+                  className="min-h-11 border border-[#102337]/25 bg-[#F7F4EE] px-3 py-2 text-sm font-normal"
+                >
+                  {ES_FREE_PDFS.map((pdf) => (
+                    <option key={pdf.slug} value={pdf.slug}>{pdf.label}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="grid gap-1.5 text-sm font-semibold">
+                Nombre (opcional)
+                <input
+                  type="text"
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  placeholder="Su nombre"
+                  className="min-h-11 border border-[#102337]/25 bg-white px-3 py-2 text-sm font-normal"
+                />
+              </label>
+              <label className="grid gap-1.5 text-sm font-semibold">
+                Correo electrónico
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="usted@ejemplo.com"
+                  className="min-h-11 border border-[#102337]/25 bg-white px-3 py-2 text-sm font-normal"
+                />
+              </label>
+              <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#4E6670]">
+                <input
+                  type="checkbox"
+                  checked={updates}
+                  onChange={(e) => setUpdates(e.target.checked)}
+                  className="mt-1"
+                />
+                <span>Sí, envíeme notas ocasionales de Beacon Momentum. Puedo darme de baja en cualquier momento.</span>
+              </label>
+              {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
+              {downloadUrl && (
+                <p role="status" className="border border-[#1A5C6B]/30 bg-[#F7F4EE] p-4 text-sm text-[#102337]">
+                  Listo. Enviamos el enlace en español a su correo. También puede{' '}
+                  <a href={downloadUrl} className="font-bold underline">descargar el PDF aquí</a>.
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={busy}
+                className="inline-flex min-h-11 w-fit items-center bg-[#102337] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#1A5C6B] disabled:opacity-60"
+              >
+                {busy ? "Enviando enlace…" : "Recibir PDF en español por correo"}
+              </button>
+            </form>
+          </section>
+        </section>
+      </main>
+      <SharedFooter />
+    </div>
   );
 }
 
 const ES_HOME_LAB_TERMS = [
-  "Vendedor: Beacon Momentum LLC (empresa de Wyoming). Cobro único en dólares estadounidenses.",
-  "Reembolso: 14 días desde la compra del paquete, reembolso completo escribiendo a support@beaconmomentum.com. Como The Watch está incluido en el paquete, el reembolso también finaliza ese acceso a The Watch.",
-  "The Watch: incluido únicamente porque usted eligió el paquete. No se renueva automáticamente salvo que usted elija esa opción por separado.",
-  "Nada preseleccionado. No se agrega ningún otro producto ni membresía al pagar.",
-  "Solo educación. No es asesoría financiera, legal, fiscal ni de seguridad. No se prometen ingresos ni resultados.",
-  "Divulgación de socios: si un socio lo presentó, puede ganar una comisión a través de Trusted Internet Marketing, una marca de Beacon. Eso no modifica su precio.",
-];
-
-const ES_HOME_LAB_FAQ = [
-  { question: "¿Es obligatorio para miembros de The Watch?", answer: "No. Las mejoras son completamente opcionales y usted elige una o ninguna." },
-  { question: "¿Se acumulan las dos mejoras?", answer: "No. En el webinar de The Watch usted elige DIY Home Lab ($1,497 en total con The Watch) o DIY Home Lab + construir agentes de forma segura ($1,997 en total con The Watch)." },
-  { question: "¿Y la construcción hecha por nosotros?", answer: "Empieza en $2,497 con la membresía de The Watch y no se cobra en el pago del webinar. Primero se une como miembro y luego se define el alcance con usted." },
-  { question: "¿A quién puedo escribir si tengo dudas?", answer: "Escriba a support@beaconmomentum.com indicando el nombre de la página." },
-];
+  "Vendedor: Beacon Momentum LLC, Cheshire, Massachusetts. Soporte: support@beaconmomentum.com.",
+  "Pago único por el paquete elegido (Lab Starter $297 o Lab + Plan 30/60/90 $597). Incluye un año de acceso a The Watch según los términos publicados.",
+  "Solo con fines educativos y de práctica. Sin promesas de ingresos, sin corretaje y sin asesoría financiera ni legal.",
+  "Reembolso y cancelación conforme a nuestra política publicada en beaconmomentum.com/es/refund.",
+] as const;
 
 export function SpanishHomeLabPackPage() {
-  const enabled = useWatchSpanishEnabled();
-  useDocumentLanguage(enabled ? "es" : "en");
   usePageMeta({
-    title: WATCH_WEBINAR_ES_METADATA.homeLabPack.title,
-    description: WATCH_WEBINAR_ES_METADATA.homeLabPack.description,
+    title: "Home-Lab Pack — Beacon Momentum",
+    description:
+      "Elija su paquete de Home-Lab Pack: Lab Starter ($297) o Lab + Plan 30/60/90 ($597), con términos claros antes de pagar.",
     url: "/es/home-lab-pack",
-    robots: "noindex, follow",
   });
-  if (!enabled) return <NotFound />;
 
   return (
-    <HomeLabLayout>
-      <section className="container" style={{ padding: "clamp(2.5rem, 6vw, 4.5rem) 1.25rem 3.5rem", maxWidth: "880px" }}>
-        <p style={{ color: LAB.amber, fontSize: "0.78rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>
-          {ES_HOME_LAB_PACK.eyebrow}
+    <div style={{ minHeight: "100vh", background: "#071523", color: "#F7F1E5" }}>
+      <SharedNav />
+      <main id="main-content" className="container" style={{ maxWidth: "1040px", padding: "clamp(3rem, 6vw, 4.5rem) 1.5rem" }}>
+        <p style={{ margin: 0, color: "#D4A94D", textTransform: "uppercase", letterSpacing: "0.16em", fontSize: "0.75rem", fontWeight: 700 }}>
+          Home-Lab Pack · Beacon Momentum
         </p>
-        <h1 style={{ fontSize: "clamp(2rem, 4.2vw, 3.1rem)", lineHeight: 1.12 }}>{ES_HOME_LAB_PACK.title}</h1>
-        <p style={{ color: LAB.mist, lineHeight: 1.7, maxWidth: "680px" }}>{ES_HOME_LAB_PACK.lead}</p>
+        <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.2rem, 5vw, 3.6rem)", lineHeight: 1.08, margin: "0.75rem 0 1rem" }}>
+          Home-Lab Pack
+        </h1>
+        <p style={{ color: "rgba(247,241,229,0.78)", lineHeight: 1.7, maxWidth: "68ch", fontSize: "1.02rem" }}>
+          Dos paquetes claros para poner en práctica su propio laboratorio doméstico con criterio humano. Los creadores pueden revisar el{" "}
+          <a href="https://trustedinternetmarketing.com/es/partners" target="_blank" rel="noopener noreferrer" style={{ color: "#D4A94D" }}>
+            programa de socios de Trusted Internet Marketing
+          </a>.
+        </p>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.25rem", margin: "2rem 0" }}>
-          {Object.values(HOME_LAB_PACKAGES).map((pkg) => (
-            <div key={pkg.tier} style={{ background: LAB.water, border: "1px solid " + LAB.line, padding: "1.5rem" }}>
-              <h2 style={{ marginTop: 0, fontSize: "1.35rem" }}>{pkg.name}</h2>
-              <p style={{ color: LAB.amber, fontWeight: 800, fontSize: "1.4rem", margin: "0.25rem 0 0.75rem" }}>{formatUsd(pkg.amountCents)}</p>
-              <p style={{ color: LAB.mist, lineHeight: 1.6 }}>{pkg.tier === "starter" ? "Configuración inicial de laboratorio en casa e inclusión de un año de The Watch." : "Laboratorio en casa, plan guiado e inclusión de un año de The Watch."}</p>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ background: LAB.water, border: "1px solid " + LAB.line, padding: "1.5rem", marginBottom: "2rem" }}>
-          <h2 style={{ marginTop: 0, fontSize: "1.35rem" }}>Opciones disponibles en el webinar de The Watch</h2>
-          <ul style={{ color: LAB.mist, lineHeight: 1.75, paddingLeft: "1.25rem" }}>
-            <li><strong>Membresía de The Watch:</strong> $997 por el año.</li>
-            <li><strong>DIY Home Lab:</strong> $1,497 en total (incluye The Watch).</li>
-            <li><strong>DIY Home Lab y construir agentes de forma segura:</strong> $1,997 en total (incluye The Watch).</li>
-            <li><strong>Construcción hecha por nosotros:</strong> desde $2,497 (se define después de unirse como miembro).</li>
-          </ul>
-          <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap", marginTop: "1rem" }}>
-            <Link href="/es/the-watch/webinar-checkout" style={{ background: LAB.amber, color: "#071523", fontWeight: 800, padding: "0.8rem 1.2rem", textDecoration: "none" }}>
-              Ir al pago en español
-            </Link>
-            <Link href="/es/home-lab-webinar/worksheet" style={{ border: "1px solid " + LAB.amber, color: LAB.amber, fontWeight: 700, padding: "0.8rem 1.2rem", textDecoration: "none" }}>
-              Abrir hoja de trabajo gratuita
-            </Link>
-            <Link href="/home-lab-pack" style={{ color: LAB.mist, padding: "0.8rem 0.5rem" }}>
-              Ver formulario Home-Lab Pack (EN)
-            </Link>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.5rem", marginTop: "2rem" }}>
+          <div style={{ border: "1px solid rgba(212,169,77,0.28)", background: "#0D263B", padding: "1.5rem" }}>
+            <h2 style={{ margin: "0 0 0.5rem", fontSize: "1.35rem" }}>Lab Starter — $297</h2>
+            <p style={{ color: "rgba(247,241,229,0.78)", lineHeight: 1.65, margin: 0 }}>
+              Un año de The Watch, la Guía inicial (Starter Guide), la hoja de trabajo y la repetición del webinar de Home Lab.
+            </p>
+          </div>
+          <div style={{ border: "1px solid rgba(212,169,77,0.28)", background: "#0D263B", padding: "1.5rem" }}>
+            <h2 style={{ margin: "0 0 0.5rem", fontSize: "1.35rem" }}>Lab + Plan 30/60/90 — $597</h2>
+            <p style={{ color: "rgba(247,241,229,0.78)", lineHeight: 1.65, margin: 0 }}>
+              Todo lo incluido en Lab Starter, más un plan escrito de 30/60/90 días revisado por Bob.
+            </p>
           </div>
         </div>
 
-        <h2 style={{ fontSize: "1.35rem" }}>Términos claros</h2>
-        <ul style={{ color: LAB.mist, lineHeight: 1.7, paddingLeft: "1.25rem", marginBottom: "2rem" }}>
-          {ES_HOME_LAB_TERMS.map((t) => <li key={t} style={{ marginBottom: "0.5rem" }}>{t}</li>)}
-        </ul>
+        <section style={{ marginTop: "2.25rem", maxWidth: "70ch" }}>
+          <h2 style={{ fontSize: "1.35rem", marginBottom: "0.75rem" }}>The Watch, bajo sus propios términos</h2>
+          <p style={{ color: "rgba(247,241,229,0.78)", lineHeight: 1.7 }}>
+            The Watch es nuestra membresía anual de práctica y comunidad. Puede revisar todos los detalles antes de inscribirse.
+          </p>
+          <p>
+            <Link href="/es/the-watch" style={{ color: "#D4A94D", fontWeight: 700 }}>
+              Leer los términos de la membresía de The Watch
+            </Link>
+          </p>
 
-        <h2 style={{ fontSize: "1.35rem" }}>Preguntas frecuentes</h2>
-        <PlainAnswerFaq answer={ES_HOME_LAB_PACK.lead} faqs={ES_HOME_LAB_FAQ} tone="dark" />
-      </section>
-    </HomeLabLayout>
+          <h2 style={{ fontSize: "1.35rem", marginTop: "2rem", marginBottom: "0.75rem" }}>Términos expuestos antes de pagar</h2>
+          <ul style={{ color: "rgba(247,241,229,0.78)", lineHeight: 1.7, paddingLeft: "1.2rem" }}>
+            {ES_HOME_LAB_TERMS.map((term) => (
+              <li key={term} style={{ marginBottom: "0.5rem" }}>{term}</li>
+            ))}
+          </ul>
+          <p style={{ color: "rgba(247,241,229,0.78)", lineHeight: 1.65 }}>
+            Lo que no está incluido: promesas de ingresos, sesiones telefónicas privadas ni instalación hecha por nosotros.
+          </p>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginTop: "1.75rem" }}>
+            <Link href="/home-lab-pack" style={{ background: "#D4A94D", color: "#071523", fontWeight: 800, padding: "0.85rem 1.25rem", textDecoration: "none" }}>
+              Continuar al pago de Home-Lab Pack (en inglés)
+            </Link>
+            <Link href="/es/home-lab-webinar/worksheet" style={{ border: "1px solid #D4A94D", color: "#D4A94D", fontWeight: 700, padding: "0.85rem 1.25rem", textDecoration: "none" }}>
+              Abrir la hoja de trabajo
+            </Link>
+          </div>
+        </section>
+      </main>
+      <SharedFooter />
+    </div>
   );
 }
 
 const ES_LAB_READINESS_PROMPTS = [
-  { title: "Nombre el trabajo", prompt: "¿Cuál es la única tarea concreta con la que desea que este laboratorio le ayude?" },
-  { title: "Ajuste el equipo al tamaño real", prompt: "¿Cuál es la configuración más pequeña capaz de hacer ese trabajo?" },
-  { title: "Local primero, frontera a propósito", prompt: "¿Qué permanece en su propio equipo y qué alquilaría a propósito?" },
-  { title: "Revise antes de entregar", prompt: "¿Cómo verificará el trabajo antes de que otra persona dependa de él?" },
-  { title: "Sea dueño de su método", prompt: "¿Qué seguirá haciendo de la misma manera la próxima semana, manteniendo su criterio al mando?" },
-];
+  { title: "1. El trabajo real que quiere aliviar", prompt: "Nombre una sola tarea repetitiva o costosa que hoy le quita horas cada semana." },
+  { title: "2. El límite visible", prompt: "Defina qué datos pueden pasar por una herramienta y cuáles deben quedarse únicamente en su equipo." },
+  { title: "3. El criterio humano al mando", prompt: "Escriba en qué punto usted revisa, aprueba o detiene cualquier resultado antes de publicarlo o enviarlo." },
+  { title: "4. El plan cuando algo falla", prompt: "Anote qué hará si la herramienta entrega una respuesta incorrecta o queda fuera de servicio por una semana." },
+] as const;
 
 export function SpanishHomeLabWorksheetPage() {
   const enabled = useWatchSpanishEnabled();

@@ -23,6 +23,8 @@ export const WATCH_WEBINAR_CONFIRMATION_ES_PATH = "/es/the-watch/webinar-confirm
 export const WATCH_SPANISH_ROUTES = [
   "/es",
   "/es/the-watch",
+  "/es/the-watch/checkout",
+  "/es/the-watch/confirmation",
   "/es/about",
   "/es/contact",
   "/es/assessment",
@@ -41,6 +43,8 @@ export const WATCH_SPANISH_ROUTES = [
 export const WATCH_SPANISH_ROUTE_PAIRS: ReadonlyArray<{ en: string; es: string }> = [
   { en: "/", es: "/es" },
   { en: "/the-watch", es: "/es/the-watch" },
+  { en: "/the-watch/checkout", es: "/es/the-watch/checkout" },
+  { en: "/the-watch/confirmation", es: "/es/the-watch/confirmation" },
   { en: "/about", es: "/es/about" },
   { en: "/contact", es: "/es/contact" },
   { en: "/assessment", es: "/es/assessment" },

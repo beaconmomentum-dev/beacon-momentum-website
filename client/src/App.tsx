@@ -249,6 +249,8 @@ function Router() {
       {/* Spanish Watch webinar funnel (staged behind WATCH_WEBINAR_SPANISH_ENABLED). */}
       <Route path="/es" component={SpanishHomePage} />
       <Route path="/es/the-watch" component={SpanishTheWatchPage} />
+          <Route path="/es/the-watch/checkout" component={TheWatchCheckoutPage} />
+          <Route path="/es/the-watch/confirmation" component={TheWatchConfirmationPage} />
       <Route path="/es/about" component={SpanishAboutPage} />
       <Route path="/es/contact" component={SpanishContactPage} />
       <Route path="/es/assessment" component={SpanishAssessmentPage} />

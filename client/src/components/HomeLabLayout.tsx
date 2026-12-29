@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { partnerIntroductionLine } from "@shared/homeLab";
 import { trpc } from "@/lib/trpc";
 import SharedFooter from "@/components/SharedFooter";
@@ -30,6 +30,8 @@ export function useHomeLabPartner(): string | null {
 }
 
 export default function HomeLabLayout({ children }: { children: React.ReactNode }) {
+  const [location] = useLocation();
+  const es = location === "/es" || location.startsWith("/es/");
   const partnerName = useHomeLabPartner();
   const year = 2026;
 
@@ -44,11 +46,17 @@ export default function HomeLabLayout({ children }: { children: React.ReactNode 
         )}
         {children}
         <div className="container" style={{ paddingBottom: "3rem" }}>
-          <NoAiSlopStatement />
+          {es ? (
+            <p style={{ margin: "0 0 1rem", color: "rgba(247,241,229,0.8)", fontSize: "0.9rem", lineHeight: 1.6 }}>
+              Escrito o aprobado por Bob Burr, palabra por palabra. Trabajo como emprendedor independiente desde un laboratorio doméstico en la montaña; uso herramientas de IA para apoyar la producción, pero el criterio y el contenido son míos.
+            </p>
+          ) : (
+            <NoAiSlopStatement />
+          )}
           <p style={{ margin: "1.25rem 0 0", color: "rgba(247,241,229,0.62)", fontSize: "0.86rem", lineHeight: 1.6 }}>
-            © {year} Beacon Momentum LLC · <Link href="/terms" style={{ color: LAB.amber }}>Terms</Link> ·{" "}
-            <Link href="/privacy" style={{ color: LAB.amber }}>Privacy</Link> ·{" "}
-            <Link href="/refund" style={{ color: LAB.amber }}>Refund policy</Link> ·{" "}
+            © {year} Beacon Momentum LLC · <Link href={es ? "/es/terms" : "/terms"} style={{ color: LAB.amber }}>{es ? "Términos" : "Terms"}</Link> ·{" "}
+            <Link href={es ? "/es/privacy" : "/privacy"} style={{ color: LAB.amber }}>{es ? "Privacidad" : "Privacy"}</Link> ·{" "}
+            <Link href={es ? "/es/refund" : "/refund"} style={{ color: LAB.amber }}>{es ? "Política de reembolsos" : "Refund policy"}</Link> ·{" "}
             <a href="mailto:support@beaconmomentum.com" style={{ color: LAB.amber }}>support@beaconmomentum.com</a>
           </p>
         </div>
