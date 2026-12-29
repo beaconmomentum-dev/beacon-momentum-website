@@ -15,9 +15,30 @@ const COMPANY_NAME = "Beacon Momentum LLC";
 
 export default function SharedFooter({ lang = "en" }: { lang?: "en" | "es" } = {}) {
   const es = lang === "es";
-  const policyHref = (href: string) =>
-    es && (href === "/privacy" || href === "/terms" || href === "/refund") ? "/es" + href : href;
-  const policyLabel = (label: string) => (es ? ES_FOOTER_LABELS[label] ?? label : label);
+  const ES_PAIRED_HREFS: Record<string, string> = {
+    "/": "/es",
+    "/the-watch": "/es/the-watch",
+    "/home-lab-webinar": "/es/the-watch/webinar",
+    "/about": "/es/about",
+    "/contact": "/es/contact",
+    "/field-guides": "/es/field-guides",
+    "/assessment": "/es/assessment",
+    "/home-lab-pack": "/es/home-lab-pack",
+    "/partners/watch": "/es/partners/watch",
+    "/privacy": "/es/privacy",
+    "/terms": "/es/terms",
+    "/refund": "/es/refund",
+  };
+  const ES_EXTRA_LABELS: Record<string, string> = {
+    "Free Webinar": "Webinar gratis",
+    "About Beacon Momentum": "Acerca de Beacon Momentum",
+    "The Watch membership details": "Detalles de la membresía de The Watch",
+    "Contact": "Contacto",
+    "Field Guides": "Guías de campo",
+    "Watch Partners": "Socios de The Watch",
+  };
+  const policyHref = (href: string) => (es && (href === "/privacy" || href === "/terms" || href === "/refund") ? "/es" + href : es && ES_PAIRED_HREFS[href] ? ES_PAIRED_HREFS[href] : href);
+  const policyLabel = (label: string) => (es ? ES_FOOTER_LABELS[label] ?? ES_EXTRA_LABELS[label] ?? label : label);
   const year = new Date().getFullYear();
 
   const START_HERE = [

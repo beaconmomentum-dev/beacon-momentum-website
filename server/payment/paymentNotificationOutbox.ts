@@ -35,7 +35,8 @@ function nextRetry(attemptCount: number): Date {
 export async function enqueuePaymentNotification(input: PaymentNotificationInput): Promise<void> {
   const db = await getDb();
   if (!db) throw new Error("Database not available for payment notification outbox");
-  const payload = { ...input, tags: tagsForStatus(input.notificationStatus) };
+  const tags = [...tagsForStatus(input.notificationStatus), ...(input.preferredLanguage === "es" ? ["BM_Lang_ES"] : [])];
+  const payload = { ...input, tags };
   await db.insert(watchPaymentNotifications).values({
     stripeEventId: input.stripeEventId,
     billingMode: input.billingMode,

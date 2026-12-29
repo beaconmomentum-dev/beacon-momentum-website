@@ -1,8 +1,8 @@
 /**
  * Staged Spanish Watch Webinar Partner Portal (/es/partners/watch).
- * Uses the same watchAffiliate tRPC procedures with lang: "es" so approved
- * partners can sign in and view referral links and commissions in Spanish.
- * Commission rates and rules are unchanged.
+ * Uses the exact same watchAffiliate tRPC procedures as WatchAffiliatePortalPage
+ * (me, dashboard, leaderboard, adminOverview, requestLogin with lang: "es",
+ * consumeLogin, logout). Commission rates and rules are unchanged.
  */
 import { useEffect, useState, type FormEvent } from "react";
 import NotFound from "@/pages/NotFound";
@@ -15,7 +15,24 @@ import { WATCH_WEBINAR_ES_METADATA } from "@shared/watchWebinarSpanish";
 import { ES_PARTNERS_WATCH } from "@shared/spanishPublicCopy";
 
 function formatUsd(cents: number): string {
-  return "$" + (cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
+}
+
+function statusLabelEs(status: string): string {
+  if (status === "pending_hold") return "En retención (30 días)";
+  if (status === "payable") return "Disponible para pago";
+  if (status === "paid") return "Pagada";
+  if (status === "voided") return "Anulada";
+  if (status === "on_hold") return "Retenida";
+  return status;
+}
+
+function offerLabelEs(offer: string): string {
+  if (offer === "watch_only") return "Membresía de The Watch";
+  if (offer === "watch_diy_lab") return "DIY Home Lab";
+  if (offer === "watch_diy_lab_agents") return "DIY Home Lab + agentes";
+  if (offer === "done_for_you") return "Construcción hecha por nosotros";
+  return offer;
 }
 
 export default function SpanishPartnerPortalPage() {
@@ -25,15 +42,31 @@ export default function SpanishPartnerPortalPage() {
     title: WATCH_WEBINAR_ES_METADATA.partnersWatch.title,
     description: WATCH_WEBINAR_ES_METADATA.partnersWatch.description,
     url: "/es/partners/watch",
-    robots: "noindex, follow",
+    robots: "noindex, nofollow",
   });
 
+  const utils = trpc.useUtils();
   const [email, setEmail] = useState("");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const meQuery = trpc.watchAffiliate.me.useQuery(undefined, { enabled, retry: false });
+  const me = trpc.watchAffiliate.me.useQuery(undefined, { enabled, retry: false, refetchOnWindowFocus: false });
+  const dashboard = trpc.watchAffiliate.dashboard.useQuery(undefined, {
+    enabled: enabled && me.data?.role === "partner",
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+  const leaderboard = trpc.watchAffiliate.leaderboard.useQuery(undefined, {
+    enabled: enabled && Boolean(me.data),
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+  const admin = trpc.watchAffiliate.adminOverview.useQuery(undefined, {
+    enabled: enabled && me.data?.role === "admin",
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
   const requestLogin = trpc.watchAffiliate.requestLogin.useMutation();
   const consumeLogin = trpc.watchAffiliate.consumeLogin.useMutation();
   const logout = trpc.watchAffiliate.logout.useMutation();
@@ -50,34 +83,35 @@ export default function SpanishPartnerPortalPage() {
           params.delete("token");
           const clean = window.location.pathname + (params.toString() ? "?" + params.toString() : "");
           window.history.replaceState({}, "", clean);
-          void meQuery.refetch();
+          void utils.watchAffiliate.me.invalidate();
+          void utils.watchAffiliate.dashboard.invalidate();
+          void utils.watchAffiliate.leaderboard.invalidate();
         },
-        onError: () => {
-          setError(ES_PARTNERS_WATCH.invalidToken);
-        },
+        onError: () => setError("El enlace de acceso venció o no es válido. Solicite uno nuevo."),
       },
     );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled]);
 
   if (!enabled) return <NotFound />;
 
-  const session = meQuery.data;
-
-  function onRequest(e: FormEvent) {
+  async function onRequestLogin(e: FormEvent) {
     e.preventDefault();
     setError("");
     setNotice("");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError(ES_PARTNERS_WATCH.invalidEmail);
-      return;
+    if (!email.trim()) return;
+    try {
+      await requestLogin.mutateAsync({ email: email.trim(), lang: "es" });
+      setNotice("Si ese correo corresponde a un socio aprobado de The Watch, le enviamos un enlace de acceso de un solo uso válido por 20 minutos.");
+    } catch {
+      setError("No se pudo enviar el enlace de acceso en este momento. Inténtelo de nuevo.");
     }
-    requestLogin.mutate(
-      { email: email.trim(), lang: "es" },
-      {
-        onSuccess: () => setNotice(ES_PARTNERS_WATCH.requestSuccess),
-        onError: () => setError(ES_PARTNERS_WATCH.requestError),
-      },
-    );
+  }
+
+  async function onLogout() {
+    await logout.mutateAsync();
+    await utils.watchAffiliate.me.invalidate();
+    await utils.watchAffiliate.dashboard.invalidate();
   }
 
   function copyLink(key: string, value: string) {
@@ -88,11 +122,10 @@ export default function SpanishPartnerPortalPage() {
     }
   }
 
-  const partner = session && "partner" in session ? (session as { partner?: { code?: string; name?: string } }).partner : null;
-  const sales = session && "sales" in session ? ((session as { sales?: Array<{ id?: string; createdAt?: string; tier?: string; grossCents?: number; commissionCents?: number; status?: string }> }).sales ?? []) : [];
   const origin = typeof window !== "undefined" ? window.location.origin : "https://beaconmomentum.com";
-  const enReferralUrl = partner?.code ? origin + "/the-watch/webinar?ref=" + encodeURIComponent(partner.code) : "";
-  const esReferralUrl = partner?.code ? origin + "/es/the-watch/webinar?ref=" + encodeURIComponent(partner.code) : "";
+  const partnerCode = dashboard.data?.partner?.code ?? "";
+  const esReferralUrl = partnerCode ? origin + "/es/the-watch/webinar?ref=" + encodeURIComponent(partnerCode) : "";
+  const enReferralUrl = partnerCode ? origin + "/the-watch/webinar?ref=" + encodeURIComponent(partnerCode) : "";
 
   return (
     <div lang="es" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#FAF8F4", color: "#162433" }}>
@@ -116,110 +149,154 @@ export default function SpanishPartnerPortalPage() {
           <div className="container" style={{ maxWidth: "880px", padding: "0 1.25rem" }}>
             {consumeLogin.isPending && <p>{ES_PARTNERS_WATCH.signingIn}</p>}
 
-            {!partner ? (
-              <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "1.75rem", maxWidth: "560px" }}>
-                <form onSubmit={onRequest} noValidate style={{ display: "grid", gap: "1rem" }}>
-                  <div>
-                    <label htmlFor="es-partner-email" style={{ display: "block", fontSize: "0.88rem", fontWeight: 600, marginBottom: "0.4rem" }}>
-                      {ES_PARTNERS_WATCH.emailLabel}
-                    </label>
+            {!me.data ? (
+              <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "2rem", maxWidth: "560px" }}>
+                <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", marginTop: 0 }}>
+                  {ES_PARTNERS_WATCH.signInHeading}
+                </h2>
+                <p style={{ color: "#4F5D6B", lineHeight: 1.65 }}>{ES_PARTNERS_WATCH.signInBody}</p>
+                <form onSubmit={onRequestLogin} style={{ display: "grid", gap: "0.9rem", marginTop: "1.25rem" }}>
+                  <label style={{ fontWeight: 700, fontSize: "0.9rem" }}>
+                    {ES_PARTNERS_WATCH.emailLabel}
                     <input
-                      id="es-partner-email"
                       type="email"
+                      required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder={ES_PARTNERS_WATCH.emailPlaceholder}
-                      style={{ width: "100%", padding: "0.75rem 0.9rem", border: "1px solid rgba(22,36,51,0.2)", fontSize: "0.95rem" }}
+                      placeholder="socio@ejemplo.com"
+                      style={{ display: "block", width: "100%", padding: "0.75rem", marginTop: "0.35rem", border: "1px solid rgba(22,36,51,0.25)" }}
                     />
-                  </div>
-                  {error && <p role="alert" style={{ color: "#9B1C1C", margin: 0, fontSize: "0.9rem" }}>{error}</p>}
-                  {notice && <p style={{ color: "#1B5E20", margin: 0, fontSize: "0.92rem" }}>{notice}</p>}
+                  </label>
                   <button
                     type="submit"
                     disabled={requestLogin.isPending}
-                    style={{ background: "#C49F53", color: "#0B1928", fontWeight: 800, padding: "0.85rem 1.25rem", border: 0, cursor: "pointer" }}
+                    style={{ background: "#C49F53", color: "#0B1928", fontWeight: 800, padding: "0.85rem 1.25rem", border: 0, cursor: "pointer", justifySelf: "start" }}
                   >
-                    {requestLogin.isPending ? ES_PARTNERS_WATCH.requestingButton : ES_PARTNERS_WATCH.requestButton}
+                    {requestLogin.isPending ? ES_PARTNERS_WATCH.sendingButton : ES_PARTNERS_WATCH.sendButton}
                   </button>
                 </form>
-                <p style={{ marginTop: "1.25rem", fontSize: "0.92rem", color: "#4F5D6B" }}>
-                  {ES_PARTNERS_WATCH.notPartnerYet}{" "}
-                  <a href="https://trustedinternetmarketing.com/partners/" target="_blank" rel="noopener noreferrer" style={{ color: "#162433", textDecoration: "underline" }}>
-                    {ES_PARTNERS_WATCH.applyLinkText}
-                  </a>
+                {notice && <p role="status" style={{ marginTop: "1rem", color: "#1E5E4F", fontWeight: 600 }}>{notice}</p>}
+                {error && <p role="alert" style={{ marginTop: "1rem", color: "#9B2C2C", fontWeight: 600 }}>{error}</p>}
+                <p style={{ marginTop: "1.5rem", fontSize: "0.88rem", color: "#4F5D6B" }}>
+                  ¿Aún no es socio aprobado? Postúlese en{" "}
+                  <a href="https://trustedinternetmarketing.com/es/partners" style={{ color: "#1A5C6B", fontWeight: 700 }}>
+                    Trusted Internet Marketing
+                  </a>.
                 </p>
               </div>
-            ) : (
+            ) : me.data.role === "partner" && dashboard.data ? (
               <div style={{ display: "grid", gap: "1.5rem" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
-                  <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.9rem", margin: 0 }}>
-                    {ES_PARTNERS_WATCH.signedInHeading}{partner.name ? " · " + partner.name : ""}
-                  </h2>
+                  <div>
+                    <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "2rem", margin: 0 }}>
+                      {dashboard.data.partner.name}
+                    </h2>
+                    <p style={{ margin: "0.25rem 0 0", color: "#4F5D6B" }}>
+                      Código de socio: <strong>{dashboard.data.partner.code}</strong>
+                    </p>
+                  </div>
                   <button
                     type="button"
-                    onClick={() => logout.mutate(undefined, { onSuccess: () => void meQuery.refetch() })}
-                    style={{ border: "1px solid #162433", background: "transparent", padding: "0.55rem 1rem", cursor: "pointer" }}
+                    onClick={() => void onLogout()}
+                    style={{ background: "transparent", border: "1px solid rgba(22,36,51,0.3)", padding: "0.6rem 1rem", cursor: "pointer" }}
                   >
-                    {ES_PARTNERS_WATCH.signOutButton}
+                    {ES_PARTNERS_WATCH.signOut}
                   </button>
                 </div>
 
-                <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "1.4rem", display: "grid", gap: "1rem" }}>
+                <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "1.5rem", display: "grid", gap: "0.9rem" }}>
+                  <h3 style={{ margin: 0 }}>Sus enlaces de referido</h3>
                   <div>
-                    <p style={{ fontSize: "0.85rem", fontWeight: 700, margin: "0 0 0.35rem" }}>{ES_PARTNERS_WATCH.spanishReferralLinkLabel}</p>
-                    <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
-                      <code style={{ background: "#FAF8F4", padding: "0.5rem 0.75rem", flex: 1, wordBreak: "break-all" }}>{esReferralUrl}</code>
-                      <button type="button" onClick={() => copyLink("es", esReferralUrl)} style={{ background: "#C49F53", color: "#0B1928", fontWeight: 700, border: 0, padding: "0.5rem 0.9rem", cursor: "pointer" }}>
-                        {copiedKey === "es" ? ES_PARTNERS_WATCH.copiedButton : ES_PARTNERS_WATCH.copyButton}
+                    <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#4F5D6B" }}>Webinar en español</div>
+                    <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginTop: "0.25rem", flexWrap: "wrap" }}>
+                      <code style={{ background: "#FAF8F4", padding: "0.45rem 0.65rem", border: "1px solid rgba(22,36,51,0.12)" }}>{esReferralUrl}</code>
+                      <button type="button" onClick={() => copyLink("es", esReferralUrl)} style={{ padding: "0.45rem 0.85rem", cursor: "pointer" }}>
+                        {copiedKey === "es" ? "Copiado" : "Copiar"}
                       </button>
                     </div>
                   </div>
                   <div>
-                    <p style={{ fontSize: "0.85rem", fontWeight: 700, margin: "0 0 0.35rem" }}>{ES_PARTNERS_WATCH.referralLinkLabel}</p>
-                    <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
-                      <code style={{ background: "#FAF8F4", padding: "0.5rem 0.75rem", flex: 1, wordBreak: "break-all" }}>{enReferralUrl}</code>
-                      <button type="button" onClick={() => copyLink("en", enReferralUrl)} style={{ border: "1px solid #162433", background: "transparent", padding: "0.5rem 0.9rem", cursor: "pointer" }}>
-                        {copiedKey === "en" ? ES_PARTNERS_WATCH.copiedButton : ES_PARTNERS_WATCH.copyButton}
+                    <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#4F5D6B" }}>Webinar en inglés</div>
+                    <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginTop: "0.25rem", flexWrap: "wrap" }}>
+                      <code style={{ background: "#FAF8F4", padding: "0.45rem 0.65rem", border: "1px solid rgba(22,36,51,0.12)" }}>{enReferralUrl}</code>
+                      <button type="button" onClick={() => copyLink("en", enReferralUrl)} style={{ padding: "0.45rem 0.85rem", cursor: "pointer" }}>
+                        {copiedKey === "en" ? "Copiado" : "Copiar"}
                       </button>
                     </div>
                   </div>
-                  <p style={{ color: "#4F5D6B", fontSize: "0.9rem", margin: 0 }}>{ES_PARTNERS_WATCH.commissionNote}</p>
                 </div>
 
-                <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "1.4rem" }}>
-                  <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.5rem", margin: "0 0 0.75rem" }}>
-                    {ES_PARTNERS_WATCH.commissionHeading}
-                  </h3>
-                  {sales.length === 0 ? (
-                    <p style={{ color: "#4F5D6B", margin: 0 }}>{ES_PARTNERS_WATCH.noSalesYet}</p>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
+                  <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "1.25rem" }}>
+                    <div style={{ color: "#4F5D6B", fontSize: "0.85rem" }}>En retención (30 días)</div>
+                    <strong style={{ fontSize: "1.5rem" }}>{formatUsd(dashboard.data.pendingCents)}</strong>
+                  </div>
+                  <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "1.25rem" }}>
+                    <div style={{ color: "#4F5D6B", fontSize: "0.85rem" }}>Disponible para pago</div>
+                    <strong style={{ fontSize: "1.5rem" }}>{formatUsd(dashboard.data.payableCents)}</strong>
+                  </div>
+                </div>
+
+                <p style={{ color: "#4F5D6B", margin: 0 }}>
+                  El pago mensual comienza cuando su saldo disponible es de {dashboard.data.minPayoutLabel} o más.{" "}
+                  {dashboard.data.payoutReady
+                    ? "Su saldo disponible ya alcanza ese mínimo."
+                    : "Su saldo disponible todavía está por debajo de ese mínimo."}
+                </p>
+
+                <div>
+                  <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.65rem" }}>Sus comisiones</h3>
+                  {dashboard.data.commissions.length === 0 ? (
+                    <p style={{ color: "#4F5D6B" }}>Todavía no hay comisiones registradas.</p>
                   ) : (
-                    <div style={{ overflowX: "auto" }}>
-                      <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
-                        <thead>
-                          <tr>
-                            <th style={{ textAlign: "left", padding: "0.5rem", borderBottom: "1px solid rgba(22,36,51,0.2)" }}>{ES_PARTNERS_WATCH.colDate}</th>
-                            <th style={{ textAlign: "left", padding: "0.5rem", borderBottom: "1px solid rgba(22,36,51,0.2)" }}>{ES_PARTNERS_WATCH.colTier}</th>
-                            <th style={{ textAlign: "left", padding: "0.5rem", borderBottom: "1px solid rgba(22,36,51,0.2)" }}>{ES_PARTNERS_WATCH.colAmount}</th>
-                            <th style={{ textAlign: "left", padding: "0.5rem", borderBottom: "1px solid rgba(22,36,51,0.2)" }}>{ES_PARTNERS_WATCH.colCommission}</th>
-                            <th style={{ textAlign: "left", padding: "0.5rem", borderBottom: "1px solid rgba(22,36,51,0.2)" }}>{ES_PARTNERS_WATCH.colStatus}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {sales.map((s, idx) => (
-                            <tr key={s.id ?? idx}>
-                              <td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(22,36,51,0.1)" }}>{s.createdAt ?? ""}</td>
-                              <td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(22,36,51,0.1)" }}>{s.tier ?? ""}</td>
-                              <td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(22,36,51,0.1)" }}>{typeof s.grossCents === "number" ? formatUsd(s.grossCents) : ""}</td>
-                              <td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(22,36,51,0.1)" }}>{typeof s.commissionCents === "number" ? formatUsd(s.commissionCents) : ""}</td>
-                              <td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(22,36,51,0.1)" }}>{s.status ?? ""}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                    <div style={{ display: "grid", gap: "0.75rem" }}>
+                      {dashboard.data.commissions.map((row) => (
+                        <div key={row.id} style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "1rem" }}>
+                          <strong>{offerLabelEs(row.offer)}</strong>
+                          <p style={{ margin: "0.35rem 0 0", color: "#4F5D6B" }}>Venta: {row.createdAt.slice(0, 10)}</p>
+                          <p style={{ margin: "0.25rem 0 0" }}>Comisión: <strong>{formatUsd(row.commissionCents)}</strong></p>
+                          {(row.bonusCommissionCents ?? 0) > 0 && (
+                            <p style={{ margin: "0.25rem 0 0", color: "#4F5D6B" }}>
+                              Fija {formatUsd(row.fixedCommissionCents ?? row.commissionCents - (row.bonusCommissionCents ?? 0))} + bono {formatUsd(row.bonusCommissionCents ?? 0)}
+                            </p>
+                          )}
+                          <p style={{ margin: "0.25rem 0 0" }}>Estado: {statusLabelEs(row.status)}</p>
+                          <p style={{ margin: "0.25rem 0 0" }}>Fecha de liberación: {row.releaseAt.slice(0, 10)}</p>
+                        </div>
+                      ))}
                     </div>
                   )}
                 </div>
+
+                {leaderboard.data && leaderboard.data.rows.length > 0 && (
+                  <div>
+                    <h3 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.65rem" }}>Tabla de socios</h3>
+                    <div style={{ display: "grid", gap: "0.5rem" }}>
+                      {leaderboard.data.rows.map((entry, i) => (
+                        <div key={entry.code + i} style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.12)", padding: "0.75rem 1rem", display: "flex", justifyContent: "space-between" }}>
+                          <span>#{i + 1} {entry.displayName}</span>
+                          <span>{entry.salesCount} ventas · {formatUsd(entry.totalCommissionCents)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
+            ) : me.data.role === "admin" && admin.data ? (
+              <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "1.5rem" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <h2 style={{ margin: 0 }}>Vista de administración</h2>
+                  <button type="button" onClick={() => void onLogout()} style={{ padding: "0.5rem 0.9rem", cursor: "pointer" }}>
+                    {ES_PARTNERS_WATCH.signOut}
+                  </button>
+                </div>
+                <p style={{ color: "#4F5D6B" }}>
+                  Sesión de administrador activa. Para gestionar comisiones hechas por nosotros o revisar la lista completa, utilice también{" "}
+                  <a href="/partners/watch" style={{ color: "#1A5C6B", fontWeight: 700 }}>/partners/watch</a>.
+                </p>
+              </div>
+            ) : (
+              <p style={{ color: "#4F5D6B" }}>Cargando su información de socio…</p>
             )}
           </div>
         </section>

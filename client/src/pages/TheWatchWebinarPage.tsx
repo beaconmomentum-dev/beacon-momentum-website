@@ -194,7 +194,7 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
     <main id="main-content" style={{ minHeight: "100vh", background: C.deep, color: C.cream, fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
       <header style={{ borderBottom: `1px solid ${C.line}`, background: "rgba(7,21,35,0.96)" }}>
         <div className="container" style={{ minHeight: "76px", display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap", paddingTop: "0.5rem", paddingBottom: "0.5rem" }}>
-          <BeaconRouteLockup descriptor={es ? ES_WEBINAR.lockupDescriptor : "The Watch · Webinar"} href="/the-watch" textColor={C.cream} mutedColor={C.mist} compact />
+          <BeaconRouteLockup descriptor={es ? ES_WEBINAR.lockupDescriptor : "The Watch · Webinar"} href={es ? "/es/the-watch" : "/the-watch"} textColor={C.cream} mutedColor={C.mist} compact />
           {spanishEnabled && (
             <div style={{ marginLeft: "auto" }}>
               <WatchLanguageSwitch lang={lang} page="webinar" partnerCode={partnerCode} />

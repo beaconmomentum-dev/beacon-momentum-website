@@ -483,11 +483,11 @@ function WatchWebinarCheckoutContent({
               support@beaconmomentum.com
             </a>{" "}
             before initiating a chargeback. Full policies:{" "}
-            <Link href="/refund" style={{ color: C.alert }}>
+            <Link href={es ? "/es/refund" : "/refund"} style={{ color: C.alert }}>
               Refund and Cancellation Policy
             </Link>{" "}
             (last updated December 1, 2026) and{" "}
-            <Link href="/terms" style={{ color: C.alert }}>
+            <Link href={es ? "/es/terms" : "/terms"} style={{ color: C.alert }}>
               Terms of Service
             </Link>
             .

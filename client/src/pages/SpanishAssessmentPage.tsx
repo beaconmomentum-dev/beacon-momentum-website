@@ -1,19 +1,22 @@
 /**
  * Staged Spanish Pathfinder Assessment (/es/assessment).
- * Mirrors the 5-question Pathfinder Assessment in neutral Latin American
- * Spanish using formal "usted". Gated by WATCH_WEBINAR_SPANISH_ENABLED.
+ * Matches Assessment.tsx behavior: 5 questions, pillar scoring, sessionStorage
+ * persistence (bm_pathfinder_progress), email capture via submitPathfinderResult,
+ * and share link copy. Formal "usted", gated by WATCH_WEBINAR_SPANISH_ENABLED.
  */
-import { useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import NotFound from "@/pages/NotFound";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useDocumentLanguage, useWatchSpanishEnabled } from "@/lib/watchLanguage";
+import { submitPathfinderResult } from "@/lib/ghl";
 import { WATCH_WEBINAR_ES_METADATA } from "@shared/watchWebinarSpanish";
 import { ES_ASSESSMENT } from "@shared/spanishPublicCopy";
 
-const PILLAR_ORDER = ["life", "work", "venture", "systems", "labs"] as const;
+const STORAGE_KEY = "bm_pathfinder_progress_es";
+
 const PILLAR_LABELS: Record<string, string> = {
   life: "Beacon Life",
   work: "Beacon Work",
@@ -53,12 +56,36 @@ export default function SpanishAssessmentPage() {
   const [step, setStep] = useState<"intro" | "quiz" | "result">("intro");
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
+  const [result, setResult] = useState<string | null>(null);
+  const [firstName, setFirstName] = useState("");
+  const [email, setEmail] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [sendErr, setSendErr] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as { step?: "intro" | "quiz" | "result"; currentQ?: number; answers?: string[]; result?: string | null };
+      if (saved.step) setStep(saved.step);
+      if (typeof saved.currentQ === "number") setCurrentQ(saved.currentQ);
+      if (Array.isArray(saved.answers)) setAnswers(saved.answers);
+      if (saved.result) setResult(saved.result);
+    } catch { /* ignore storage errors */ }
+  }, []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, currentQ, answers, result }));
+    } catch { /* ignore storage errors */ }
+  }, [step, currentQ, answers, result]);
 
   if (!enabled) return <NotFound />;
 
   const total = ES_ASSESSMENT.questions.length;
   const question = ES_ASSESSMENT.questions[currentQ];
-  const scored = step === "result" ? scorePillar(answers) : null;
 
   function choose(value: string) {
     const next = [...answers];
@@ -67,23 +94,68 @@ export default function SpanishAssessmentPage() {
     if (currentQ + 1 < total) {
       setCurrentQ(currentQ + 1);
     } else {
+      const scored = scorePillar(next);
+      setResult(scored.primary);
       setStep("result");
     }
   }
+
+  function restart() {
+    setStep("intro");
+    setCurrentQ(0);
+    setAnswers([]);
+    setResult(null);
+    setSent(false);
+    setSendErr("");
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+  }
+
+  async function onCapture(e: FormEvent) {
+    e.preventDefault();
+    if (!email.trim() || !result) return;
+    setSending(true);
+    setSendErr("");
+    try {
+      await submitPathfinderResult({
+        email: email.trim(),
+        firstName: firstName.trim() || undefined,
+        pillar: result,
+        answers,
+      });
+      setSent(true);
+    } catch {
+      setSendErr("No pudimos guardar su resultado en este momento. Puede escribir a support@beaconmomentum.com.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  function shareResult() {
+    if (!result || typeof window === "undefined") return;
+    const shareUrl = window.location.origin + "/path/" + result;
+    if (navigator.clipboard) {
+      void navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  }
+
+  const pillarCopy = result ? ES_ASSESSMENT.pillars[result as keyof typeof ES_ASSESSMENT.pillars] : null;
+  const pillarColor = result ? PILLAR_COLORS[result] ?? "#1A5C6B" : "#1A5C6B";
 
   return (
     <div lang="es" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#FAF8F4", color: "#162433" }}>
       <SharedNav lang="es" />
       <main id="main-content" style={{ flex: 1 }}>
         <section style={{ background: "#0B1928", color: "#F5F0E8", padding: "3.5rem 0 3rem" }}>
-          <div className="container" style={{ maxWidth: "820px", padding: "0 1.25rem" }}>
+          <div className="container" style={{ maxWidth: "760px", padding: "0 1.25rem" }}>
             <p style={{ color: "#C49F53", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>
               {ES_ASSESSMENT.eyebrow}
             </p>
-            <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.2rem, 4.5vw, 3.2rem)", margin: "0.5rem 0 0.85rem" }}>
+            <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.1rem, 4.2vw, 3.2rem)", margin: "0.5rem 0 0.85rem" }}>
               {ES_ASSESSMENT.title}
             </h1>
-            <p style={{ color: "rgba(245,243,236,0.82)", fontSize: "1.05rem", lineHeight: 1.7, margin: 0 }}>
+            <p style={{ color: "rgba(245,243,236,0.82)", fontSize: "1.02rem", lineHeight: 1.7, margin: 0 }}>
               {ES_ASSESSMENT.lead}
             </p>
           </div>
@@ -93,6 +165,9 @@ export default function SpanishAssessmentPage() {
           <div className="container" style={{ maxWidth: "760px", padding: "0 1.25rem" }}>
             {step === "intro" && (
               <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "2rem" }}>
+                <p style={{ color: "#4F5D6B", lineHeight: 1.7, marginTop: 0 }}>
+                  Cinco preguntas breves, sin cuenta obligatoria. Al finalizar verá cuál de los cinco pilares de Beacon Momentum se ajusta mejor a su momento actual.
+                </p>
                 <button
                   type="button"
                   onClick={() => setStep("quiz")}
@@ -123,7 +198,7 @@ export default function SpanishAssessmentPage() {
                       style={{
                         textAlign: "left",
                         padding: "1rem 1.15rem",
-                        background: "#FAF8F4",
+                        background: answers[currentQ] === opt.value ? "#F3EBDC" : "#FAF8F4",
                         border: "1px solid rgba(22,36,51,0.18)",
                         color: "#162433",
                         fontSize: "0.96rem",
@@ -139,60 +214,79 @@ export default function SpanishAssessmentPage() {
                   <button
                     type="button"
                     onClick={() => setCurrentQ(currentQ - 1)}
-                    style={{ marginTop: "1.25rem", background: "transparent", border: 0, color: "#4F5D6B", textDecoration: "underline", cursor: "pointer" }}
+                    style={{ marginTop: "1.25rem", background: "transparent", border: 0, color: "#1A5C6B", fontWeight: 700, cursor: "pointer" }}
                   >
-                    ← {ES_ASSESSMENT.backButton}
+                    ← Pregunta anterior
                   </button>
                 )}
               </div>
             )}
 
-            {step === "result" && scored && (
-              <div style={{ background: "#fff", border: "1px solid rgba(22,36,51,0.14)", padding: "2rem" }}>
-                <p style={{ color: PILLAR_COLORS[scored.primary], fontSize: "0.8rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em" }}>
-                  {ES_ASSESSMENT.resultEyebrow}
-                </p>
-                <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "2.2rem", margin: "0.4rem 0 0.75rem" }}>
-                  {PILLAR_LABELS[scored.primary]}
-                </h2>
-                <p style={{ fontWeight: 600, marginBottom: "0.75rem" }}>{ES_ASSESSMENT.pillarTaglines[scored.primary]}</p>
-                <p style={{ color: "#4F5D6B", lineHeight: 1.7, marginBottom: "1.5rem" }}>
-                  {ES_ASSESSMENT.pillarDescriptions[scored.primary]}
-                </p>
-
-                <h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "0.75rem" }}>{ES_ASSESSMENT.breakdownHeading}</h3>
-                <div style={{ display: "grid", gap: "0.65rem", marginBottom: "1.75rem" }}>
-                  {PILLAR_ORDER.map((pillar) => {
-                    const count = scored.breakdown[pillar] ?? 0;
-                    const pct = Math.round((count / total) * 100);
-                    return (
-                      <div key={pillar}>
-                        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem", marginBottom: "0.2rem" }}>
-                          <span>{PILLAR_LABELS[pillar]}</span>
-                          <span>{pct}%</span>
-                        </div>
-                        <div style={{ height: "8px", background: "#E8E4DC" }}>
-                          <div style={{ width: pct + "%", height: "100%", background: PILLAR_COLORS[pillar] }} />
-                        </div>
-                      </div>
-                    );
-                  })}
+            {step === "result" && result && pillarCopy && (
+              <div style={{ background: "#fff", border: "2px solid " + pillarColor, padding: "2rem", display: "grid", gap: "1.25rem" }}>
+                <div>
+                  <p style={{ color: pillarColor, fontSize: "0.8rem", fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", margin: 0 }}>
+                    {ES_ASSESSMENT.resultLabel}
+                  </p>
+                  <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "2.2rem", margin: "0.4rem 0 0.5rem" }}>
+                    {PILLAR_LABELS[result]} — {pillarCopy.tagline}
+                  </h2>
+                  <p style={{ color: "#2C2416", lineHeight: 1.7, margin: 0 }}>{pillarCopy.summary}</p>
                 </div>
 
-                <h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "0.75rem" }}>{ES_ASSESSMENT.nextStepsHeading}</h3>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", alignItems: "center" }}>
-                  <Link href="/es/the-watch" style={{ background: "#C49F53", color: "#0B1928", fontWeight: 800, padding: "0.85rem 1.25rem", textDecoration: "none" }}>
-                    {ES_ASSESSMENT.watchCta}
-                  </Link>
-                  <Link href="/es/the-watch/webinar" style={{ border: "1px solid #162433", color: "#162433", fontWeight: 600, padding: "0.8rem 1.2rem", textDecoration: "none" }}>
+                {!sent ? (
+                  <form onSubmit={onCapture} style={{ background: "#FAF8F4", padding: "1.25rem", border: "1px solid rgba(22,36,51,0.12)", display: "grid", gap: "0.75rem" }}>
+                    <h3 style={{ margin: 0, fontSize: "1.05rem" }}>Reciba su resumen por correo (opcional)</h3>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
+                      <input
+                        type="text"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        placeholder="Nombre (opcional)"
+                        style={{ padding: "0.7rem", border: "1px solid rgba(22,36,51,0.2)" }}
+                      />
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Correo electrónico"
+                        style={{ padding: "0.7rem", border: "1px solid rgba(22,36,51,0.2)" }}
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={sending}
+                      style={{ background: pillarColor, color: "#fff", fontWeight: 700, padding: "0.75rem 1.15rem", border: 0, cursor: "pointer", justifySelf: "start" }}
+                    >
+                      {sending ? "Guardando…" : "Enviar mi resultado"}
+                    </button>
+                    {sendErr && <p role="alert" style={{ color: "#9B2C2C", margin: 0 }}>{sendErr}</p>}
+                  </form>
+                ) : (
+                  <p role="status" style={{ color: "#1E5E4F", fontWeight: 700, margin: 0 }}>
+                    Resultado guardado. Gracias por completar el Pathfinder Assessment.
+                  </p>
+                )}
+
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+                  <Link
+                    href="/es/the-watch/webinar"
+                    style={{ background: "#C49F53", color: "#0B1928", fontWeight: 800, padding: "0.85rem 1.25rem", textDecoration: "none" }}
+                  >
                     {ES_ASSESSMENT.webinarCta}
                   </Link>
-                  <button
-                    type="button"
-                    onClick={() => { setAnswers([]); setCurrentQ(0); setStep("intro"); }}
-                    style={{ background: "transparent", border: 0, color: "#4F5D6B", textDecoration: "underline", cursor: "pointer" }}
+                  <Link
+                    href="/es/the-watch"
+                    style={{ border: "1px solid #162433", color: "#162433", fontWeight: 700, padding: "0.85rem 1.25rem", textDecoration: "none" }}
                   >
-                    {ES_ASSESSMENT.restartButton}
+                    {ES_ASSESSMENT.watchCta}
+                  </Link>
+                  <button type="button" onClick={shareResult} style={{ background: "transparent", border: "1px solid rgba(22,36,51,0.25)", padding: "0.8rem 1rem", cursor: "pointer" }}>
+                    {copied ? "Enlace copiado" : "Compartir resultado"}
+                  </button>
+                  <button type="button" onClick={restart} style={{ background: "transparent", border: 0, color: "#4F5D6B", cursor: "pointer", textDecoration: "underline" }}>
+                    {ES_ASSESSMENT.retakeButton}
                   </button>
                 </div>
               </div>
