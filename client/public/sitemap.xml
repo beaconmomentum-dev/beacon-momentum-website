@@ -231,6 +231,21 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://beaconmomentum.com/signal/a-forecast-is-not-a-finish-line</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://beaconmomentum.com/signal/a-small-honest-start</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://beaconmomentum.com/signal/ai-advertising-agent-measurement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://beaconmomentum.com/signal/ai-capability-needs-a-home</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -304,6 +319,11 @@
   <url>
     <loc>https://beaconmomentum.com/signal/can-this-agent-do-it-or-may-it-do-it</loc>
     <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://beaconmomentum.com/signal/claude-meetings-a-permission-system-not-a-notetaker</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -435,6 +455,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://beaconmomentum.com/signal/purpose-and-judgment-in-the-ai-era</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://beaconmomentum.com/signal/quiet-advantage-of-a-system-you-can-explain</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -469,6 +494,21 @@
   <url>
     <loc>https://beaconmomentum.com/signal/starship-flight-15-catch-is-a-milestone-not-a-cost-curve</loc>
     <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://beaconmomentum.com/signal/start-with-what-you-already-know</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://beaconmomentum.com/signal/starting-over-without-losing-yourself</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://beaconmomentum.com/signal/staying-in-charge-reading-set</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -766,6 +806,11 @@
   <url>
     <loc>https://beaconmomentum.com/signal/what-anthropic-ai-safety-incidents-actually-show</loc>
     <lastmod>2026-10-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://beaconmomentum.com/signal/what-still-holds-year-end</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
