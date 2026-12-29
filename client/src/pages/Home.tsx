@@ -5,7 +5,7 @@ import SharedNav from "@/components/SharedNav";
 import LightSongs from "@/components/LightSongs";
 import HomeEmailCapture from "@/components/HomeEmailCapture";
 import FrontDoorLadder from "@/components/FrontDoorLadder";
-import SpanishCommunityCommitment, { SpanishSignpost } from "@/components/SpanishCommunityCommitment";
+import SpanishCommunityCommitment, { BilingualHeroLine } from "@/components/SpanishCommunityCommitment";
 import { SPANISH_COMMUNITY_COPY } from "@shared/spanishCommunityCopy";
 import { watchRateAt } from "@shared/watchRate";
 
@@ -100,10 +100,7 @@ export default function Home() {
                 <p className="home-hero-copy">
                   Built for veterans, people coming home, neurodivergent families, and anyone who wants a steadier way through work, technology, and change.
                 </p>
-                <p className="home-hero-copy">
-                  Beacon is committed to serving this community in English and in Spanish.
-                </p>
-                <SpanishSignpost tone="dark" />
+                <BilingualHeroLine tone="dark">{SPANISH_COMMUNITY_COPY.homepageHero}</BilingualHeroLine>
                 <div className="home-hero-actions">
                   <PrimaryLink href="/home-lab-webinar">Save your seat for the free Jan 14 webinar</PrimaryLink>
                   <a className="home-text-link" href="#free-brief">Get the free weekly Beacon Brief <ArrowRight size={15} /></a>

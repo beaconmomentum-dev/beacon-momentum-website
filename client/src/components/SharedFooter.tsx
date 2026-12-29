@@ -196,9 +196,8 @@ export default function SharedFooter() {
             maxWidth: "560px",
             marginTop: "0.75rem",
           }}>
-            Beacon is committed to serving its community in English and in Spanish.{" "}
-            <a href={SPANISH_COMMUNITY_HOME_HREF} lang="es" style={{ color: "#FAF8F4", textDecoration: "underline", textUnderlineOffset: "0.2rem" }}>
-              {SPANISH_COMMUNITY_COPY.footerSpanish}
+            <a href={SPANISH_COMMUNITY_HOME_HREF} style={{ color: "rgba(250,248,244,0.72)", textDecoration: "underline", textUnderlineOffset: "0.2rem" }}>
+              {SPANISH_COMMUNITY_COPY.footerLine}
             </a>
           </p>
           <Link href="/how-beacon-works" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", marginTop: "0.9rem", color: "var(--beacon-amber-light)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textDecoration: "underline", textUnderlineOffset: "0.25rem", textTransform: "uppercase" }}>

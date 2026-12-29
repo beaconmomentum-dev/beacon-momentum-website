@@ -1,12 +1,11 @@
 import { Link } from "wouter";
 import {
   SPANISH_COMMUNITY_COPY,
-  SPANISH_COMMUNITY_HOME_HREF,
   SPANISH_COMMUNITY_HOME_ID,
 } from "@shared/spanishCommunityCopy";
 
 type Tone = "light" | "dark" | "webinar";
-type Variant = "full" | "watch" | "webinar" | "about" | "signpost";
+type Variant = "full" | "watch" | "webinar" | "about";
 
 const TONES: Record<
   Tone,
@@ -41,31 +40,26 @@ const TONES: Record<
   },
 };
 
-export function SpanishSignpost({
+export function BilingualHeroLine({
+  children,
   tone = "dark",
-  href = SPANISH_COMMUNITY_HOME_HREF,
 }: {
+  children: string;
   tone?: Tone;
-  href?: string;
 }) {
   const colors = TONES[tone];
   return (
-    <a
-      href={href}
+    <p
       style={{
-        borderBottom: `1px solid ${colors.border}`,
         color: colors.muted,
-        display: "inline-block",
-        fontSize: "0.95rem",
+        fontSize: "0.98rem",
         lineHeight: 1.65,
         margin: "1.15rem 0 0",
         maxWidth: "640px",
-        paddingBottom: "0.15rem",
-        textDecoration: "none",
       }}
     >
-      <span lang="es">{SPANISH_COMMUNITY_COPY.spanishSignpost}</span>
-    </a>
+      {children}
+    </p>
   );
 }
 
@@ -73,29 +67,78 @@ export default function SpanishCommunityCommitment({
   tone = "light",
   variant = "full",
   id = SPANISH_COMMUNITY_HOME_ID,
+  offerHref,
+  offerLabel,
 }: {
   tone?: Tone;
   variant?: Variant;
   id?: string;
+  offerHref?: string;
+  offerLabel?: string;
 }) {
   const colors = TONES[tone];
+  const eyebrow =
+    variant === "watch"
+      ? SPANISH_COMMUNITY_COPY.watchEyebrow
+      : variant === "about"
+        ? SPANISH_COMMUNITY_COPY.aboutEyebrow
+        : SPANISH_COMMUNITY_COPY.homepageEyebrow;
+  const title =
+    variant === "watch"
+      ? SPANISH_COMMUNITY_COPY.watchTitle
+      : variant === "about"
+        ? SPANISH_COMMUNITY_COPY.aboutTitle
+        : SPANISH_COMMUNITY_COPY.homepageTitle;
   const englishBody =
     variant === "watch"
-      ? SPANISH_COMMUNITY_COPY.englishWatch
+      ? SPANISH_COMMUNITY_COPY.watchEnglish
       : variant === "webinar"
-        ? SPANISH_COMMUNITY_COPY.englishWebinar
+        ? SPANISH_COMMUNITY_COPY.webinarEnglish
         : variant === "about"
-          ? SPANISH_COMMUNITY_COPY.englishAbout
-          : SPANISH_COMMUNITY_COPY.englishLead;
+          ? SPANISH_COMMUNITY_COPY.aboutEnglish
+          : SPANISH_COMMUNITY_COPY.homepageEnglish;
   const spanishBody =
     variant === "watch"
-      ? `${SPANISH_COMMUNITY_COPY.spanishSignpost} ${SPANISH_COMMUNITY_COPY.spanishWatch}`
+      ? SPANISH_COMMUNITY_COPY.watchSpanish
       : variant === "webinar"
-        ? `${SPANISH_COMMUNITY_COPY.spanishSignpost} ${SPANISH_COMMUNITY_COPY.spanishWebinar}`
-        : SPANISH_COMMUNITY_COPY.spanishSignpost;
+        ? SPANISH_COMMUNITY_COPY.webinarSpanish
+        : variant === "about"
+          ? SPANISH_COMMUNITY_COPY.aboutSpanish
+          : SPANISH_COMMUNITY_COPY.homepageSpanish;
+  const status =
+    variant === "watch"
+      ? SPANISH_COMMUNITY_COPY.watchStatus
+      : variant === "full"
+        ? SPANISH_COMMUNITY_COPY.homepageStatus
+        : null;
+  const statusSpanish =
+    variant === "watch"
+      ? SPANISH_COMMUNITY_COPY.watchStatusSpanish
+      : variant === "full"
+        ? SPANISH_COMMUNITY_COPY.homepageStatusSpanish
+        : null;
 
-  if (variant === "signpost") {
-    return <SpanishSignpost tone={tone} />;
+  if (variant === "webinar") {
+    return (
+      <aside
+        aria-label="English and Spanish welcome"
+        data-spanish-community="webinar"
+        id={id}
+        style={{
+          borderTop: `1px solid ${colors.border}`,
+          color: colors.color,
+          marginTop: "1.75rem",
+          paddingTop: "1.15rem",
+        }}
+      >
+        <p style={{ color: colors.muted, fontSize: "0.95rem", lineHeight: 1.65, margin: 0 }}>
+          {englishBody}
+        </p>
+        <p lang="es" style={{ color: colors.color, fontSize: "0.95rem", lineHeight: 1.65, margin: "0.55rem 0 0" }}>
+          {spanishBody}
+        </p>
+      </aside>
+    );
   }
 
   return (
@@ -105,14 +148,12 @@ export default function SpanishCommunityCommitment({
       id={id}
       style={{
         background: colors.background,
-        border: variant === "webinar" ? `1px solid ${colors.border}` : undefined,
-        borderTop: variant === "webinar" ? undefined : `1px solid ${colors.border}`,
+        borderTop: `1px solid ${colors.border}`,
         color: colors.color,
-        marginTop: variant === "webinar" ? "1.35rem" : undefined,
-        padding: variant === "webinar" ? "1.35rem 1.25rem" : "clamp(3.5rem, 8vw, 6.5rem) 0",
+        padding: "clamp(3.5rem, 8vw, 6.5rem) 0",
       }}
     >
-      <div className={variant === "webinar" ? undefined : "container"} style={variant === "webinar" ? { maxWidth: "860px", margin: "0 auto" } : undefined}>
+      <div className="container">
         <p
           style={{
             color: colors.accent,
@@ -124,20 +165,20 @@ export default function SpanishCommunityCommitment({
             textTransform: "uppercase",
           }}
         >
-          {SPANISH_COMMUNITY_COPY.eyebrow}
+          {eyebrow}
         </p>
         <h2
           id={`${id}-heading`}
           style={{
             fontFamily: "var(--beacon-display)",
-            fontSize: variant === "webinar" ? "clamp(1.45rem, 3vw, 1.9rem)" : "clamp(2.1rem, 4.4vw, 3.6rem)",
+            fontSize: "clamp(2.1rem, 4.4vw, 3.6rem)",
             fontWeight: 600,
             lineHeight: 1.08,
             margin: "0.9rem 0 0",
             maxWidth: "780px",
           }}
         >
-          {SPANISH_COMMUNITY_COPY.title}
+          {title}
         </h2>
         <p style={{ color: colors.muted, fontSize: "1.05rem", lineHeight: 1.75, margin: "1.2rem 0 0", maxWidth: "720px" }}>
           {englishBody}
@@ -145,18 +186,30 @@ export default function SpanishCommunityCommitment({
         <p lang="es" style={{ color: colors.color, fontSize: "1.02rem", lineHeight: 1.75, margin: "1rem 0 0", maxWidth: "720px" }}>
           {spanishBody}
         </p>
-        {variant !== "webinar" && variant !== "full" && (
-          <p style={{ margin: "1.15rem 0 0" }}>
+        {status && (
+          <p style={{ color: colors.muted, fontSize: "0.98rem", lineHeight: 1.7, margin: "1rem 0 0", maxWidth: "720px" }}>
+            {status}{" "}
+            <span lang="es">{statusSpanish}</span>
+          </p>
+        )}
+        {offerHref && offerLabel && (
+          <p style={{ margin: "1.35rem 0 0" }}>
             <Link
-              href={SPANISH_COMMUNITY_HOME_HREF}
+              href={offerHref}
               style={{
-                borderBottom: `1px solid ${colors.border}`,
-                color: colors.color,
-                fontSize: "0.9rem",
+                background: colors.accent,
+                color: tone === "light" ? "#F5F3EC" : "#162433",
+                display: "inline-block",
+                fontFamily: "var(--beacon-ui)",
+                fontSize: "0.76rem",
+                fontWeight: 800,
+                letterSpacing: "0.06em",
+                padding: "0.9rem 1.15rem",
                 textDecoration: "none",
+                textTransform: "uppercase",
               }}
             >
-              See the English and Spanish commitment
+              {offerLabel}
             </Link>
           </p>
         )}

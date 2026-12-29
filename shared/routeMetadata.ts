@@ -20,7 +20,7 @@ export interface RouteMetadata {
 const DEFAULT_METADATA: RouteMetadata = {
   title: "We Keep the Light. You Steer.",
   description:
-    "Start with The Watch, Beacon Momentum's annual member practice for building clearer work, useful capacity, and human judgment kept visible in an AI-shaped world. Beacon is committed to serving its community in English and Spanish.",
+    "Start with The Watch, Beacon Momentum's annual member practice for building clearer work, useful capacity, and human judgment kept visible in an AI-shaped world. Practical AI for the whole community, including Spanish-speaking families.",
   image: DEFAULT_SOCIAL_IMAGE,
 };
 
@@ -29,7 +29,7 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/about": {
     title: "About Beacon Momentum",
     description:
-      "Learn how Beacon Momentum helps people and organizations make a clearer next move with AI—through useful practice, plain language, and human judgment. Beacon is committed to serving its community in English and Spanish.",
+      "Learn how Beacon Momentum helps people and organizations make a clearer next move with AI—through useful practice, plain language, and human judgment. Language should not be the barrier to getting started.",
   },
   "/ai-workflow-release-readiness-kit": {
     title: "AI Workflow Release Readiness Kit",
@@ -489,7 +489,7 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/the-watch": {
     title: "The Watch: Annual AI Skills Membership",
     description:
-      "The Watch is Beacon Momentum's annual AI skills membership for adults in transition: practical AI classes, field guides, and a yearly practice. Founding-year rate $497 through December 31, 2026. Beacon is committed to serving its community in English and Spanish.",
+      "The Watch is Beacon Momentum's annual AI skills membership for adults in transition: practical AI classes, field guides, and a yearly practice. Founding-year rate $497 through December 31, 2026. Built for the whole community, including Spanish-speaking families.",
   },
   "/the-watch/checkout": {
     title: "The Watch Secure Enrollment",
@@ -501,7 +501,7 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/the-watch/webinar": {
     title: "The Watch Webinar",
     description:
-      "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. Beacon is committed to serving its community in English and Spanish.",
+      "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. A Spanish webinar is coming.",
   },
   "/partners/watch": {
     title: "Watch webinar partner earnings",

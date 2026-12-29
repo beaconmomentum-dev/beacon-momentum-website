@@ -41,7 +41,7 @@ const APPROVED_THUMBNAIL = "/images/the-watch-webinar/what-do-you-do-now-1280x72
 export default function TheWatchWebinarPage() {
   usePageMeta({
     title: "The Watch Webinar",
-    description: "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. Beacon is committed to serving its community in English and Spanish.",
+    description: "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. A Spanish webinar is coming.",
     url: "/the-watch/webinar",
   });
 
@@ -160,7 +160,6 @@ export default function TheWatchWebinarPage() {
         <p style={{ margin: "1rem 0 0", color: C.mist, fontSize: "1.08rem", lineHeight: 1.7 }}>
           Become a Watch member at $997 for the year.
         </p>
-        <SpanishCommunityCommitment id="webinar-english-and-spanish" tone="webinar" variant="webinar" />
         {partnerName && (
           <p style={{ margin: "0.85rem 0 0", color: C.amber, lineHeight: 1.6 }}>{partnerIntroductionLine(partnerName)}</p>
         )}
@@ -233,6 +232,7 @@ export default function TheWatchWebinarPage() {
         <p style={{ fontWeight: 700, margin: "1.75rem 0 0.75rem" }}>{WATCH_WEBINAR_PAYMENT_LINE}</p>
         <p style={{ color: C.mist, fontSize: "0.92rem", lineHeight: 1.6 }}>{WATCH_WEBINAR_ANNUAL_LINE}</p>
         <p style={{ color: C.mist, fontSize: "0.92rem", lineHeight: 1.6 }}>{WATCH_WEBINAR_FOLLOW_THROUGH_LINE}</p>
+        <SpanishCommunityCommitment id="webinar-english-and-spanish" tone="webinar" variant="webinar" />
       </article>
       <SharedFooter />
     </main>

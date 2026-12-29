@@ -40,7 +40,7 @@ describe("Watch webinar routes and copy", () => {
     expect(metadata).toContain(`"/the-watch/webinar": {
     title: "The Watch Webinar",
     description:
-      "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. Beacon is committed to serving its community in English and Spanish.",
+      "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. A Spanish webinar is coming.",
   }`);
     expect(metadata).toContain(`"/the-watch/webinar-checkout": {
     title: "The Watch Webinar Enrollment",
