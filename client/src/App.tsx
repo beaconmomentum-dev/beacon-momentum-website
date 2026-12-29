@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { installPartnerRefTracking } from "@/lib/partnerRef";
 import { Route, Switch, useLocation, useParams } from "wouter";
 import { useRouteMetadata } from "@/hooks/usePageMeta";
+import { useWatchSpanishEnabled } from "@/lib/watchLanguage";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import CookieConsent from "./components/CookieConsent";
@@ -181,6 +182,13 @@ function RouteLoading() {
 }
 
 function Router() {
+  const [location] = useLocation();
+  const spanishEnabled = useWatchSpanishEnabled();
+  const path = location.toLowerCase();
+  if (!spanishEnabled && (path === "/es" || path.startsWith("/es/"))) {
+    return <NotFound />;
+  }
+
   return (
     <Switch>
       <Route path="/" component={Home} />
