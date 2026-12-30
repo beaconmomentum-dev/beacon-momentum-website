@@ -5,11 +5,10 @@ import { getRouteMetadata, renderRouteMetadata } from "../../shared/routeMetadat
 import { spanishRenderedRobots, withSpanishSitemapEntry } from "../../shared/watchWebinarSpanish";
 
 const index = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
-const publicPages = ["/es/about", "/es/contact", "/es/assessment", "/es/field-guides"];
+const publicPages = ["/es", "/es/the-watch", "/es/home-lab-pack", "/es/privacy", "/es/terms", "/es/refund", "/es/about", "/es/contact", "/es/assessment", "/es/field-guides"];
 const privatePages = [
   "/es/the-watch/checkout",
   "/es/the-watch/confirmation",
-  "/es/home-lab-pack",
   "/es/home-lab-pack/confirmation",
   "/es/home-lab-webinar/worksheet",
   "/es/partners/watch",
@@ -39,14 +38,14 @@ describe("Spanish page robots", () => {
       expect(spanishRenderedRobots(route + "/")).toBe(expected);
     }
     for (const route of publicPages) {
-      expect(getRouteMetadata(route.slice(3)).robots ?? index).toBe(index);
+      expect(getRouteMetadata(route === "/es" ? "/" : route.slice(3)).robots ?? index).toBe(index);
     }
   });
 
   it("leaves other routes unchanged and disabled Spanish routes unindexed", () => {
     vi.stubEnv("WATCH_WEBINAR_SPANISH_ENABLED", "1");
     browser(true);
-    for (const route of ["/", "/about", "/partners/watch", "/the-watch/checkout", "/es", "/es/privacy",
+    for (const route of ["/", "/about", "/partners/watch", "/the-watch/checkout", "/es/unknown-page",
       "/es/the-watch/webinar", "/es/the-watch/webinar-checkout", "/es/unknown"]) {
       expect(spanishRenderedRobots(route)).toBeUndefined();
     }
@@ -75,5 +74,31 @@ describe("Spanish page robots", () => {
     expect(added).toContain("<loc>https://beaconmomentum.com/es/about</loc>");
     expect(added).not.toContain("/es/contact");
     expect(added.split("/es/the-watch/webinar<")).toHaveLength(2);
+  });
+
+  it("links public English and Spanish pages to each other only when Spanish is enabled", () => {
+    vi.stubEnv("WATCH_WEBINAR_SPANISH_ENABLED", "1");
+    const pairs = [
+      ["/", "/es"],
+      ["/the-watch", "/es/the-watch"],
+      ["/home-lab-pack", "/es/home-lab-pack"],
+      ["/privacy", "/es/privacy"],
+      ["/terms", "/es/terms"],
+      ["/refund", "/es/refund"],
+    ];
+    for (const [en, es] of pairs) {
+      for (const route of [en, es]) {
+        const html = renderRouteMetadata(template, route);
+        expect(html).toContain('hreflang="en" href="https://beaconmomentum.com' + en + '"');
+        expect(html).toContain('hreflang="es" href="https://beaconmomentum.com' + es + '"');
+        expect(html).toContain('hreflang="x-default" href="https://beaconmomentum.com' + en + '"');
+        expect(html.split("hreflang=")).toHaveLength(4);
+      }
+      expect(renderRouteMetadata(template, en, undefined, { spanishEnabled: false })).not.toContain("hreflang");
+    }
+    for (const route of [...privatePages, "/the-watch/checkout"]) {
+      expect(renderRouteMetadata(template, route)).toContain('name="robots" content="noindex, follow"');
+      expect(renderRouteMetadata(template, route)).not.toContain("hreflang");
+    }
   });
 });

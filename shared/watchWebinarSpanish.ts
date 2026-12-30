@@ -111,13 +111,13 @@ export const WATCH_WEBINAR_ES_METADATA = {
     title: "Beacon Momentum en español",
     description:
       "Empiece con The Watch, la práctica anual de habilidades de IA de Beacon Momentum para conservar su criterio propio.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   theWatch: {
     title: "The Watch — Membresía anual",
     description:
       "Conozca The Watch: clases en video con kits iniciales, guías de campo, Pathfinder Assessment, The Dock, Harbor Hour y The Keeper's Log.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   about: {
     title: "Acerca de Beacon Momentum",
@@ -147,7 +147,7 @@ export const WATCH_WEBINAR_ES_METADATA = {
     title: "DIY Home Lab y construir agentes de forma segura",
     description:
       "Conozca las mejoras opcionales del webinar de The Watch: DIY Home Lab y construir agentes de forma segura.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   homeLabWorksheet: {
     title: "Hoja de trabajo del DIY Home Lab",
@@ -182,18 +182,18 @@ export const WATCH_WEBINAR_ES_METADATA = {
   privacy: {
     title: "Aviso de privacidad",
     description: "Cómo Beacon Momentum recopila, usa y protege su información personal.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   terms: {
     title: "Términos de uso",
     description: "Términos de uso del sitio web y los servicios de Beacon Momentum.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   refund: {
     title: "Política de reembolsos y cancelación",
     description:
       "Política de reembolsos, cancelación, renovación y ayuda con pagos de la membresía anual de The Watch.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
 } as const;
 
@@ -253,6 +253,11 @@ export function watchSpanishMetadataFor(pathname: string) {
 }
 
 const SPANISH_ROBOTS_ALIGNED_ROUTES = [
+  "/es",
+  "/es/the-watch",
+  "/es/privacy",
+  "/es/terms",
+  "/es/refund",
   "/es/about",
   "/es/contact",
   "/es/assessment",
@@ -296,9 +301,10 @@ export function withSpanishSitemapEntry(xml: string): string {
   if (!xml.includes("<loc>https://beaconmomentum.com/es/the-watch/webinar</loc>")) {
     entries += WATCH_SITEMAP_ES_ENTRY;
   }
-  for (const en of ["/about", "/contact", "/assessment", "/field-guides"]) {
+  for (const en of ["/", "/the-watch", "/home-lab-pack", "/about", "/contact", "/assessment", "/field-guides", "/privacy", "/terms", "/refund"]) {
     const english = `<loc>https://beaconmomentum.com${en}</loc>`;
-    const spanish = `<loc>https://beaconmomentum.com/es${en}</loc>`;
+    const spanishPath = en === "/" ? "/es" : "/es" + en;
+    const spanish = `<loc>https://beaconmomentum.com${spanishPath}</loc>`;
     if (!xml.includes(english) || xml.includes(spanish)) continue;
     const block = Array.from(xml.matchAll(/<url>([\s\S]*?)<\/url>/g)).find((match) => match[1].includes(english));
     const changefreq = block?.[1].match(/<changefreq>(.*?)<\/changefreq>/)?.[1] ?? "monthly";

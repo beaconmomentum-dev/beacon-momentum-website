@@ -66,6 +66,29 @@ describe("Spanish Watch webinar staging flag", () => {
     expect(WATCH_HREFLANG_LINKS.map((link) => link.hreflang)).toEqual(["en", "es", "x-default"]);
   });
 
+  it("indexes public Spanish pages and keeps checkout, confirmation, worksheet and partner pages unindexed", () => {
+    process.env.WATCH_WEBINAR_SPANISH_ENABLED = "1";
+    const index = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
+    const sitemap = withSpanishSitemapEntry(source("client/public/sitemap.xml"));
+    for (const route of ["/es", "/es/the-watch", "/es/home-lab-pack", "/es/privacy", "/es/terms", "/es/refund"]) {
+      expect(watchSpanishMetadataFor(route)?.robots).toBe(index);
+      expect(renderRouteMetadata(template, route)).toContain('name="robots" content="' + index + '"');
+      expect(sitemap.split("<loc>https://beaconmomentum.com" + route + "</loc>")).toHaveLength(2);
+    }
+    for (const route of [
+      "/es/the-watch/checkout",
+      "/es/the-watch/confirmation",
+      "/es/the-watch/webinar-checkout",
+      "/es/the-watch/webinar-confirmation",
+      "/es/home-lab-pack/confirmation",
+      "/es/home-lab-webinar/worksheet",
+      "/es/partners/watch",
+    ]) {
+      expect(renderRouteMetadata(template, route)).toContain('name="robots" content="noindex, follow"');
+      expect(sitemap).not.toContain("<loc>https://beaconmomentum.com" + route + "</loc>");
+    }
+  });
+
   it("adds the Spanish webinar page to the sitemap but never the Spanish checkout", () => {
     const xml = source("client/public/sitemap.xml");
     const next = withSpanishSitemapEntry(xml);
@@ -219,7 +242,7 @@ describe("Staged bilingual public path and partner email", () => {
     ];
     for (const route of routes) {
       expect(isWatchSpanishRoute(route)).toBe(true);
-      const indexable = ["/es/about", "/es/contact", "/es/assessment", "/es/field-guides"].includes(route);
+      const indexable = ["/es", "/es/the-watch", "/es/home-lab-pack", "/es/about", "/es/contact", "/es/assessment", "/es/field-guides"].includes(route);
       expect(watchSpanishMetadataFor(route)?.robots).toBe(
         indexable ? "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" : "noindex, follow",
       );
