@@ -4,8 +4,8 @@
  * Spanish address form matches the staged Watch webinar copy: Mexican /
  * Latin American Spanish, plain and warm, "usted" throughout.
  *
- * Accuracy: Spanish classes and a Spanish webinar are coming. Do not claim
- * they are available now.
+ * Accuracy (updated Dec 30, 2026): the Spanish Watch webinar is ready at
+ * /es/the-watch/webinar, and three Watch classes are available in Spanish.
  */
 
 export const SPANISH_COMMUNITY_HOME_ID = "english-and-spanish";
@@ -23,8 +23,11 @@ export const SPANISH_COMMUNITY_COPY = {
     "Beacon is built so more people can learn practical AI skills and keep their own judgment close. That includes Spanish-speaking families. Opening this work in both languages is part of what sets Beacon apart.",
   homepageSpanish:
     "Si habla español, este espacio también es para usted. El idioma no debería impedirle empezar.",
-  homepageStatus: "Spanish classes and a Spanish Watch webinar are coming.",
-  homepageStatusSpanish: "Pronto habrá clases y un webinar de The Watch en español.",
+  homepageStatus: "The Spanish Watch webinar is ready, and three Watch classes are available in Spanish.",
+  homepageStatusSpanish: "El webinar de The Watch en español ya está disponible, y tres clases de The Watch están disponibles en español.",
+  homepageStatusLink: "Watch the Spanish webinar",
+  homepageStatusLinkSpanish: "Vea el webinar en español",
+  spanishWebinarHref: "/es/the-watch/webinar",
 
   watchHero:
     "A practice for the whole community, including Spanish-speaking families. Si habla español, The Watch también es para usted.",
@@ -36,16 +39,21 @@ export const SPANISH_COMMUNITY_COPY = {
     "The Watch is for the whole community we serve, including Spanish-speaking families. A person should be able to begin without language standing in the way.",
   watchSpanish:
     "Si habla español, este año de práctica también es para usted. El idioma no debería ser la barrera.",
-  watchStatus: "Spanish classes are coming.",
-  watchStatusSpanish: "Pronto habrá clases en español.",
+  watchStatus:
+    "Three Watch classes are available in English and Spanish: AI at Work Without Losing Your Judgment, The Transition Map, and Be Found and Trusted Online.",
+  watchStatusSpanish:
+    "Tres clases de The Watch están disponibles en inglés y en español: AI at Work Without Losing Your Judgment, The Transition Map y Be Found and Trusted Online.",
+  watchStatusLink: "Watch the Spanish webinar",
+  watchStatusLinkSpanish: "Vea el webinar en español",
   watchFaqQuestion: "Can Spanish-speaking members take part?",
   watchFaqAnswer:
     "Yes. The Watch is for the whole community, including Spanish-speaking families.",
 
   webinarEnglish:
-    "Spanish-speaking families are part of the community this webinar is for. A Spanish webinar is coming.",
+    "Spanish-speaking families are part of the community this webinar is for. Watch the Spanish webinar:",
   webinarSpanish:
-    "Si habla español, este webinar también es para usted. Pronto habrá una versión en español.",
+    "Si habla español, este webinar también es para usted. Vea el webinar en español:",
+  webinarLinkLabel: "beaconmomentum.com/es/the-watch/webinar",
 
   aboutEyebrow: "A wider welcome",
   aboutTitle: "Built for the whole community.",

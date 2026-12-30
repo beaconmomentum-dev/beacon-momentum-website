@@ -487,7 +487,7 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/storm-navigators-guide": {
     title: "The Storm Navigator’s Guide",
     description:
-      "A Beacon Momentum field guide in preparation for people taking stock, finding a steadier bearing, and choosing one useful next step through change.",
+      "The Storm Navigator’s Guide, Volume 1 of the Porch Light Library by Digital Grandpa: a practical companion for taking stock and choosing one useful next step through change.",
     image: `${BEACON_SITE_URL}/images/owned/storm-navigators-guide-cover.webp`,
   },
   "/terms": {
