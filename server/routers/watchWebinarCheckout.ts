@@ -10,6 +10,7 @@ import { TRPCError } from "@trpc/server";
 import Stripe from "stripe";
 import { z } from "zod/v4";
 import { ENV } from "../_core/env";
+import { isWatchWebinarSpanishEnabled } from "@shared/publicRoutes";
 import { publicProcedure, router } from "../_core/trpc";
 import {
   publicWatchWebinarMediaUrl,
@@ -161,6 +162,10 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
       videoUrl: publicWatchWebinarMediaUrl(config.videoUrl),
       thumbnailUrl: publicWatchWebinarMediaUrl(config.thumbnailUrl),
       captionsUrl: publicWatchWebinarMediaUrl(config.captionsUrl),
+      // Spanish slot. Studio is producing the Spanish video; empty until set.
+      spanishVideoUrl: publicWatchWebinarMediaUrl(ENV.watchWebinarSpanishVideoUrl),
+      spanishCaptionsUrl: publicWatchWebinarMediaUrl(ENV.watchWebinarSpanishCaptionsUrl),
+      spanishEnabled: isWatchWebinarSpanishEnabled(),
     })),
 
     createEnrollment: publicProcedure
@@ -172,6 +177,7 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
           termsAccepted: z.literal(true),
           checkoutAttemptId: z.string().uuid(),
           refCode: z.string().trim().max(64).optional(),
+          lang: z.enum(["en", "es"]).optional(),
         }),
       )
       .mutation(async ({ input, ctx }) => {
@@ -207,22 +213,26 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
             existing && !existing.deleted
               ? await stripe.customers.update(existing.id, {
                   name: input.name,
+                  ...(input.lang ? { preferred_locales: [input.lang] } : {}),
                   metadata: {
                     beacon_offering: OFFERING_KEY,
                     watch_webinar_tier: input.tier,
                     billing_mode: config.mode,
                     enrollment_source: config.enrollmentSource,
+                    ...(input.lang ? { preferred_language: input.lang } : {}),
                     ...referralMetadata,
                   },
                 })
               : await stripe.customers.create({
                   email: input.email,
                   name: input.name,
+                  ...(input.lang ? { preferred_locales: [input.lang] } : {}),
                   metadata: {
                     beacon_offering: OFFERING_KEY,
                     watch_webinar_tier: input.tier,
                     billing_mode: config.mode,
                     enrollment_source: config.enrollmentSource,
+                    ...(input.lang ? { preferred_language: input.lang } : {}),
                     ...referralMetadata,
                   },
                 });
@@ -246,6 +256,7 @@ export function createWatchWebinarCheckoutRouter(config: WatchWebinarCheckoutCon
                 watch_webinar_tier: input.tier,
                 billing_mode: config.mode,
                 enrollment_source: config.enrollmentSource,
+                ...(input.lang ? { preferred_language: input.lang } : {}),
                 ...referralMetadata,
               },
               expand: ["latest_invoice.confirmation_secret"],

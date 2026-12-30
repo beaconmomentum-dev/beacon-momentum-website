@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { installPartnerRefTracking } from "@/lib/partnerRef";
 import { Route, Switch, useLocation, useParams } from "wouter";
 import { useRouteMetadata } from "@/hooks/usePageMeta";
+import { useWatchSpanishEnabled } from "@/lib/watchLanguage";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import CookieConsent from "./components/CookieConsent";
@@ -38,6 +39,21 @@ const TheWatchPage = lazy(() => import("@/pages/TheWatchPage"));
 const TheWatchCheckoutPage = lazy(() => import("@/pages/TheWatchCheckoutPage"));
 const TheWatchWebinarPage = lazy(() => import("@/pages/TheWatchWebinarPage"));
 const TheWatchWebinarCheckoutPage = lazy(() => import("@/pages/TheWatchWebinarCheckoutPage"));
+const SpanishPrivacyPage = lazy(() =>
+  import("@/pages/WatchSpanishLegalPages").then((m) => ({ default: m.SpanishPrivacyPage })),
+);
+const SpanishTermsPage = lazy(() =>
+  import("@/pages/WatchSpanishLegalPages").then((m) => ({ default: m.SpanishTermsPage })),
+);
+const SpanishRefundPage = lazy(() =>
+  import("@/pages/WatchSpanishLegalPages").then((m) => ({ default: m.SpanishRefundPage })),
+);
+const SpanishHomePage = lazy(() =>
+  import("@/pages/SpanishPublicPages").then((m) => ({ default: m.SpanishHomePage })),
+);
+const SpanishTheWatchPage = lazy(() =>
+  import("@/pages/SpanishPublicPages").then((m) => ({ default: m.SpanishTheWatchPage })),
+);
 const TheWatchWebinarConfirmationPage = lazy(
   () => import("@/pages/TheWatchWebinarConfirmationPage"),
 );
@@ -166,6 +182,13 @@ function RouteLoading() {
 }
 
 function Router() {
+  const [location] = useLocation();
+  const spanishEnabled = useWatchSpanishEnabled();
+  const path = location.toLowerCase();
+  if (!spanishEnabled && (path === "/es" || path.startsWith("/es/"))) {
+    return <NotFound />;
+  }
+
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -214,6 +237,25 @@ function Router() {
       />
       <Route path="/the-watch/checkout" component={TheWatchCheckoutPage} />
       <Route path="/the-watch/webinar" component={TheWatchWebinarPage} />
+      {/* Spanish Watch webinar funnel (staged behind WATCH_WEBINAR_SPANISH_ENABLED). */}
+      <Route path="/es" component={SpanishHomePage} />
+      <Route path="/es/the-watch" component={SpanishTheWatchPage} />
+          <Route path="/es/the-watch/checkout" component={TheWatchCheckoutPage} />
+          <Route path="/es/the-watch/confirmation" component={TheWatchConfirmationPage} />
+      <Route path="/es/about" component={AboutPage} />
+      <Route path="/es/contact" component={ContactPage} />
+      <Route path="/es/assessment" component={Assessment} />
+      <Route path="/es/field-guides" component={FieldGuidesPage} />
+      <Route path="/es/home-lab-pack" component={HomeLabPackPage} />
+      <Route path="/es/home-lab-pack/confirmation" component={HomeLabPackConfirmationPage} />
+      <Route path="/es/home-lab-webinar/worksheet" component={HomeLabWorksheetPage} />
+      <Route path="/es/partners/watch" component={WatchAffiliatePortalPage} />
+      <Route path="/es/the-watch/webinar" component={TheWatchWebinarPage} />
+      <Route path="/es/the-watch/webinar-checkout" component={TheWatchWebinarCheckoutPage} />
+      <Route path="/es/the-watch/webinar-confirmation" component={TheWatchWebinarConfirmationPage} />
+      <Route path="/es/privacy" component={SpanishPrivacyPage} />
+      <Route path="/es/terms" component={SpanishTermsPage} />
+      <Route path="/es/refund" component={SpanishRefundPage} />
       <Route path="/partners/watch" component={WatchAffiliatePortalPage} />
       <Route path="/the-watch/webinar-checkout" component={TheWatchWebinarCheckoutPage} />
       <Route path="/the-watch/webinar-confirmation" component={TheWatchWebinarConfirmationPage} />

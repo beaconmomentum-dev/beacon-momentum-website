@@ -5,7 +5,8 @@ import { nanoid } from "nanoid";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { renderRouteMetadata } from "@shared/routeMetadata";
-import { isNotFoundDocumentRoute } from "@shared/publicRoutes";
+import { isNotFoundDocumentRoute, isWatchWebinarSpanishEnabled } from "@shared/publicRoutes";
+import { withSpanishSitemapEntry } from "@shared/watchWebinarSpanish";
 import { crawlerFallbackHtml } from "@shared/pageStructuredData";
 import viteConfig from "../../vite.config";
 
@@ -60,6 +61,7 @@ export async function setupVite(app: Express, server: Server) {
     appType: "custom",
   });
 
+  registerSpanishSitemapRoute(app, path.resolve(import.meta.dirname, "../..", "client", "public"));
   app.use(vite.middlewares);
   app.use("*", async (req, res, next) => {
     const url = req.originalUrl;
@@ -93,6 +95,7 @@ export function serveStatic(app: Express) {
   }
 
   // Prevent the static middleware from serving index.html before route metadata can be injected.
+  registerSpanishSitemapRoute(app, distPath);
   app.use(express.static(distPath, { index: false }));
 
   app.get("*", (req, res) => {
@@ -121,6 +124,25 @@ export function serveStatic(app: Express) {
     } catch (error) {
       console.error("Could not render route metadata:", error);
       res.status(500).send("Internal Server Error");
+    }
+  });
+}
+
+/**
+ * Adds the Spanish webinar page to /sitemap.xml only while the Spanish staging
+ * flag is on. With the flag off, the static sitemap is served unchanged.
+ */
+function registerSpanishSitemapRoute(app: Express, publicDir: string) {
+  app.get("/sitemap.xml", (_req, res, next) => {
+    if (!isWatchWebinarSpanishEnabled()) {
+      next();
+      return;
+    }
+    try {
+      const xml = fs.readFileSync(path.join(publicDir, "sitemap.xml"), "utf-8");
+      res.type("application/xml").send(withSpanishSitemapEntry(xml));
+    } catch {
+      next();
     }
   });
 }

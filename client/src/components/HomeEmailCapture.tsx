@@ -10,7 +10,8 @@ type Status = "idle" | "sending" | "success" | "error";
  * (/api/trpc/capture.submit, event newsletter_signup) that the Signal
  * "Join the Brief" form uses.
  */
-export default function HomeEmailCapture() {
+export default function HomeEmailCapture({ lang = "en" }: { lang?: "en" | "es" } = {}) {
+  const es = lang === "es";
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
@@ -31,20 +32,20 @@ export default function HomeEmailCapture() {
     <section aria-labelledby="home-email-capture-heading" className="home-email-capture" id="free-brief">
       <div className="container home-email-capture-grid">
         <div>
-          <p className="home-eyebrow">Free · The Beacon Brief</p>
-          <h2 id="home-email-capture-heading">Get one useful note a week, in plain language.</h2>
+          <p className="home-eyebrow">{es ? "Gratis · The Beacon Brief" : "Free · The Beacon Brief"}</p>
+          <h2 id="home-email-capture-heading">{es ? "Reciba una nota útil por semana, en lenguaje claro." : "Get one useful note a week, in plain language."}</h2>
           <p className="home-email-capture-copy">
-            The Beacon Brief is a free weekly email: the most useful public Signal writing, what I am learning in my home lab, and one practical thing you can try. Written or approved by me, every word. Unsubscribe anytime.
+            {es ? "The Beacon Brief es un correo semanal gratuito: lo más útil de The Signal, lo que estoy aprendiendo en mi laboratorio en casa y un paso práctico que usted puede probar. Escrito o aprobado por mí, palabra por palabra. Puede cancelar su suscripción cuando quiera." : "The Beacon Brief is a free weekly email: the most useful public Signal writing, what I am learning in my home lab, and one practical thing you can try. Written or approved by me, every word. Unsubscribe anytime."}
           </p>
         </div>
         <div className="home-email-capture-form-wrap">
           {status === "success" ? (
             <p className="home-email-capture-success" role="status">
-              Thank you. Your email reached me, and you are on the list for the free Beacon Brief.
+              {es ? "Gracias. Su correo me llegó y ya está en la lista de The Beacon Brief gratuito." : "Thank you. Your email reached me, and you are on the list for the free Beacon Brief."}
             </p>
           ) : (
             <form className="home-email-capture-form" onSubmit={onSubmit}>
-              <label htmlFor="home-email-capture-input">Email address</label>
+              <label htmlFor="home-email-capture-input">{es ? "Correo electrónico" : "Email address"}</label>
               <div className="home-email-capture-row">
                 <input
                   autoComplete="email"
@@ -52,25 +53,25 @@ export default function HomeEmailCapture() {
                   inputMode="email"
                   name="email"
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
+                  placeholder={es ? "usted@ejemplo.com" : "you@example.com"}
                   required
                   type="email"
                   value={email}
                 />
                 <button disabled={status === "sending"} type="submit">
-                  {status === "sending" ? "Sending…" : "Send me the Brief"}
+                  {status === "sending" ? (es ? "Enviando…" : "Sending…") : (es ? "Enviarme el Brief" : "Send me the Brief")}
                   <ArrowRight aria-hidden="true" size={15} />
                 </button>
               </div>
               {status === "error" && (
                 <p className="home-email-capture-error" role="alert">
-                  That did not go through. Please try again in a few minutes, or write to support@beaconmomentum.com.
+                  {es ? "No pudimos enviar su solicitud. Intente de nuevo en unos minutos o escriba a support@beaconmomentum.com." : "That did not go through. Please try again in a few minutes, or write to support@beaconmomentum.com."}
                 </p>
               )}
             </form>
           )}
           <p className="home-email-capture-fine">
-            Free. No spam. See the <Link href="/privacy">privacy policy</Link>.
+            {es ? <>Gratis. Sin correo basura. Consulte la <Link href="/es/privacy">política de privacidad</Link>.</> : <>Free. No spam. See the <Link href="/privacy">privacy policy</Link>.</>}
           </p>
         </div>
       </div>

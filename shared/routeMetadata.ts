@@ -1,7 +1,15 @@
 import { BRIEFING_DOWNLOADS } from "./briefingDownloads";
 import { watchRateAt } from "./watchRate";
 import { getFieldNote, getSignalArticle } from "./seoCatalog";
-import { isNotFoundDocumentRoute } from "./publicRoutes";
+import { isNotFoundDocumentRoute, isWatchWebinarSpanishEnabled } from "./publicRoutes";
+import {
+  isWatchSpanishRoute,
+  isWatchWebinarLanguagePairPath,
+  watchSpanishMetadataFor,
+  WATCH_HREFLANG_LINKS,
+  WATCH_WEBINAR_ES_PATH,
+  WATCH_WEBINAR_SPANISH_META_NAME,
+} from "./watchWebinarSpanish";
 import { pageStructuredDataScripts } from "./pageStructuredData";
 
 export const BEACON_SITE_URL = "https://beaconmomentum.com";
@@ -697,6 +705,10 @@ export function getRouteMetadata(pathname: string): RouteMetadata {
   if (isNotFoundDocumentRoute(path) && !path.startsWith("/_ops/")) {
     return { ...NOT_FOUND_METADATA };
   }
+  if (isWatchSpanishRoute(path)) {
+    const spanish = watchSpanishMetadataFor(path);
+    if (spanish) return { ...DEFAULT_METADATA, ...spanish };
+  }
   return {
     ...DEFAULT_METADATA,
     ...(ROUTE_METADATA[path] ?? fallbackMetadata(path)),
@@ -767,6 +779,7 @@ export function renderRouteMetadata(
   template: string,
   pathname: string,
   now?: number,
+  options?: { spanishEnabled?: boolean },
 ): string {
   const path = normalizePath(pathname);
   const metadata = getRouteMetadata(path);
@@ -850,9 +863,39 @@ export function renderRouteMetadata(
       `<link rel="canonical" href="${canonical}" />`,
     );
   }
+  html = applyWatchSpanishHead(html, path, options?.spanishEnabled ?? isWatchWebinarSpanishEnabled());
   const extraSchema = pageStructuredDataScripts(path, now);
   if (extraSchema) {
     html = html.replace("</head>", `    ${extraSchema}\n  </head>`);
   }
   return applyWatchOfferStructuredData(html, now);
 }
+
+/**
+ * Spanish Watch webinar staging flag. When the flag is off, only the flag
+ * marker is absent and the HTML is unchanged. When on, the
+ * Spanish pages declare lang="es", and the English and Spanish webinar pages
+ * carry hreflang en, es, and x-default.
+ */
+function applyWatchSpanishHead(html: string, path: string, enabled: boolean): string {
+  const marker = `<meta name="${WATCH_WEBINAR_SPANISH_META_NAME}" content="${enabled ? "on" : "off"}" />`;
+  if (!enabled) return html;
+  let out = html.replace(/<meta name="beacon-watch-spanish" content="[^"]*"\s*\/>\s*/i, "");
+  out = out.replace("</head>", `  ${marker}\n  </head>`);
+  if (isWatchSpanishRoute(path)) {
+    out = out.replace(/<html lang="en">/i, '<html lang="es">');
+    out = out.replace(
+      /<meta property="og:locale" content="[^"]*"\s*\/>/i,
+      '<meta property="og:locale" content="es_MX" />',
+    );
+  }
+  if (isWatchWebinarLanguagePairPath(path)) {
+    const links = WATCH_HREFLANG_LINKS.map(
+      (link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`,
+    ).join("\n    ");
+    out = out.replace("</head>", `    ${links}\n  </head>`);
+  }
+  return out;
+}
+
+export { WATCH_WEBINAR_ES_PATH };

@@ -167,6 +167,7 @@ function registerWatchWebhook(app: Express, config: WatchWebhookConfig) {
             stripeCustomerId: customer.id,
             stripeSubscriptionId: subscription.id,
             purchaseTier,
+            preferredLanguage: (subscription.metadata?.preferred_language === "es" || customer.metadata?.preferred_language === "es") ? "es" : "en",
             notificationStatus: "active",
           });
           if (purchaseTier) {

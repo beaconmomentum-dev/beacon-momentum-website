@@ -3,7 +3,11 @@
  */
 import { loadStripe } from "@stripe/stripe-js";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
+import NotFound from "@/pages/NotFound";
+import { useDocumentLanguage, useWatchSpanishEnabled, watchPathsFor } from "@/lib/watchLanguage";
+import { ES_CONFIRMATION } from "@shared/watchWebinarSpanishCopy";
+import type { WatchLanguage } from "@shared/watchWebinarSpanish";
 import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import { trpc } from "@/lib/trpc";
 
@@ -19,6 +23,18 @@ const C = {
 type ConfirmationState = "loading" | "succeeded" | "processing" | "unavailable" | "failed";
 
 export function WatchWebinarConfirmation({ testMode = false }: { testMode?: boolean }) {
+  const [location] = useLocation();
+  const spanishEnabled = useWatchSpanishEnabled();
+  const isSpanishRoute = location.replace(/\/+$/, "") === "/es/the-watch/webinar-confirmation";
+  const lang: WatchLanguage = spanishEnabled && isSpanishRoute && !testMode ? "es" : "en";
+  useDocumentLanguage(lang);
+  if (isSpanishRoute && !spanishEnabled) return <NotFound />;
+  return <WatchWebinarConfirmationContent testMode={testMode} lang={lang} />;
+}
+
+function WatchWebinarConfirmationContent({ testMode, lang }: { testMode: boolean; lang: WatchLanguage }) {
+  const es = lang === "es";
+  const paths = watchPathsFor(lang);
   const config = testMode
     ? trpc.watchWebinarTestCheckout.publicConfig.useQuery(undefined, { retry: false, refetchOnWindowFocus: false })
     : trpc.watchWebinarCheckout.publicConfig.useQuery(undefined, { retry: false, refetchOnWindowFocus: false });
@@ -27,7 +43,7 @@ export function WatchWebinarConfirmation({ testMode = false }: { testMode?: bool
     () => (config.data?.publishableKey ? loadStripe(config.data.publishableKey) : null),
     [config.data?.publishableKey],
   );
-  const checkoutPath = testMode ? "/_ops/the-watch/webinar-test-checkout" : "/the-watch/webinar-checkout";
+  const checkoutPath = testMode ? "/_ops/the-watch/webinar-test-checkout" : paths.checkout;
 
   useEffect(() => {
     async function verify() {
@@ -70,7 +86,7 @@ export function WatchWebinarConfirmation({ testMode = false }: { testMode?: bool
     void verify();
   }, [config.data?.publishableKey, config.isLoading, stripePromise]);
 
-  const copy =
+  const englishCopy =
     state === "succeeded"
       ? {
           title: "Your payment is confirmed.",
@@ -91,12 +107,22 @@ export function WatchWebinarConfirmation({ testMode = false }: { testMode?: bool
               body: "We cannot verify a payment from this browser session. Please check the email used at checkout or contact Beacon support with your receipt details.",
             };
 
+  const spanishCopy =
+    state === "succeeded"
+      ? { title: ES_CONFIRMATION.succeededTitle, body: ES_CONFIRMATION.succeededBody }
+      : state === "processing"
+        ? { title: ES_CONFIRMATION.processingTitle, body: ES_CONFIRMATION.processingBody }
+        : state === "failed"
+          ? { title: ES_CONFIRMATION.failedTitle, body: ES_CONFIRMATION.failedBody }
+          : { title: ES_CONFIRMATION.unavailableTitle, body: ES_CONFIRMATION.unavailableBody };
+  const copy = es ? spanishCopy : englishCopy;
+
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "radial-gradient(circle at 78% 15%, rgba(212,169,77,0.14), transparent 25%), #071523", color: C.cream, fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
       <main id="main-content" style={{ flex: "1 1 auto", display: "grid", placeItems: "center", padding: "2rem" }}>
         <section style={{ maxWidth: "720px", width: "100%", background: C.water, border: `1px solid ${C.line}`, padding: "clamp(1.75rem, 5vw, 4rem)", boxShadow: "0 28px 100px rgba(0,0,0,0.35)" }}>
           <p style={{ margin: 0, color: C.amber, textTransform: "uppercase", letterSpacing: "0.16em", fontWeight: 800, fontSize: "0.72rem" }}>
-            The Watch · Webinar enrollment status
+            {es ? ES_CONFIRMATION.eyebrow : "The Watch · Webinar enrollment status"}
           </p>
           <h1 style={{ margin: "1rem 0 0", fontFamily: "Georgia, serif", fontWeight: 500, fontSize: "clamp(2.25rem, 5vw, 4rem)", letterSpacing: "-0.04em", lineHeight: 1.04 }}>
             {copy.title}
@@ -108,14 +134,14 @@ export function WatchWebinarConfirmation({ testMode = false }: { testMode?: bool
                 href={checkoutPath}
                 style={{ background: C.amber, color: C.deep, padding: "0.9rem 1.15rem", textDecoration: "none", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", fontSize: "0.76rem" }}
               >
-                Return to webinar enrollment
+                {es ? ES_CONFIRMATION.returnToCheckout : "Return to webinar enrollment"}
               </Link>
             )}
-            <Link href="/the-watch/webinar" style={{ border: `1px solid ${C.line}`, color: C.cream, padding: "0.9rem 1.15rem", textDecoration: "none", fontWeight: 700, fontSize: "0.8rem" }}>
-              Return to the webinar
+            <Link href={paths.webinar} style={{ border: `1px solid ${C.line}`, color: C.cream, padding: "0.9rem 1.15rem", textDecoration: "none", fontWeight: 700, fontSize: "0.8rem" }}>
+              {es ? ES_CONFIRMATION.returnToWebinar : "Return to the webinar"}
             </Link>
             <a href="mailto:support@beaconmomentum.com" style={{ border: `1px solid ${C.line}`, color: C.cream, padding: "0.9rem 1.15rem", textDecoration: "none", fontWeight: 700, fontSize: "0.8rem" }}>
-              Contact support
+              {es ? ES_CONFIRMATION.contactSupport : "Contact support"}
             </a>
           </div>
         </section>

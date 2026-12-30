@@ -1,5 +1,8 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
+import { isSpanishWatchLocation } from "@shared/watchWebinarSpanish";
+import { ES_CONSENT } from "@shared/watchWebinarSpanishCopy";
+import { isWatchSpanishEnabledInBrowser } from "@/lib/watchLanguage";
 import { toScrollOptions } from "@/lib/consentViewport";
 import {
   getBeaconAnalyticsConsent,
@@ -9,6 +12,10 @@ import {
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
+  const [location] = useLocation();
+  const es =
+    isWatchSpanishEnabledInBrowser() &&
+    isSpanishWatchLocation(location, typeof window !== "undefined" ? window.location.search : "");
 
   useEffect(() => {
     const consent = getBeaconAnalyticsConsent();
@@ -82,7 +89,7 @@ export default function CookieConsent() {
     <div
       className="beacon-consent-banner"
       role="dialog"
-      aria-label="Analytics preference"
+      aria-label={es ? ES_CONSENT.ariaLabel : "Analytics preference"}
       aria-live="polite"
     >
       <style>{`
@@ -122,9 +129,9 @@ export default function CookieConsent() {
           minWidth: "200px",
         }}
       >
-        May Beacon use privacy-respecting, self-hosted analytics to understand
-        which public pages are useful? We do not use advertising pixels,
-        cross-site tracking, or personal profiles. {" "}
+        {es
+          ? ES_CONSENT.body
+          : "May Beacon use privacy-respecting, self-hosted analytics to understand which public pages are useful? We do not use advertising pixels, cross-site tracking, or personal profiles."}{" "}
         <Link
           href="/cookies"
           style={{
@@ -136,7 +143,7 @@ export default function CookieConsent() {
             fontWeight: 400,
           }}
         >
-          Learn how it works
+          {es ? ES_CONSENT.learnMore : "Learn how it works"}
         </Link>
       </p>
 
@@ -160,7 +167,7 @@ export default function CookieConsent() {
             cursor: "pointer",
           }}
         >
-          No thanks
+          {es ? ES_CONSENT.decline : "No thanks"}
         </button>
         <button
           type="button"
@@ -181,7 +188,7 @@ export default function CookieConsent() {
             cursor: "pointer",
           }}
         >
-          Allow analytics
+          {es ? ES_CONSENT.allow : "Allow analytics"}
         </button>
       </div>
     </div>
