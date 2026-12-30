@@ -365,7 +365,6 @@ function sitemapXml(articles, notes) {
     ["https://beaconmomentum.com/start", "monthly", "0.5"],
     ["https://beaconmomentum.com/field-guides", "monthly", "0.6"],
     ["https://beaconmomentum.com/assessment", "monthly", "0.5"],
-    ["https://beaconmomentum.com/practical-ai-skills", "monthly", "0.5"],
     ["https://beaconmomentum.com/privacy", "yearly", "0.3"],
     ["https://beaconmomentum.com/terms", "yearly", "0.3"],
     ["https://beaconmomentum.com/refund", "yearly", "0.3"],
@@ -374,7 +373,6 @@ function sitemapXml(articles, notes) {
     ["https://beaconmomentum.com/digital-grandpa", "monthly", "0.5"],
     ["https://beaconmomentum.com/manifesto", "monthly", "0.4"],
     ["https://beaconmomentum.com/labs/the-model-rumor-is-not-the-model", "monthly", "0.5"],
-    ["https://beaconmomentum.com/ai-workflow-release-readiness-kit", "monthly", "0.5"],
   ];
 
   const urls = [];

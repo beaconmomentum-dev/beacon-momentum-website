@@ -99,13 +99,17 @@ describe("Watch truth pass", () => {
   it("keeps the Watch classes block honest about what is ready", () => {
     const watch = source("client/src/pages/TheWatchPage.tsx");
     expect(watch).toContain("Classes included");
-    expect(watch).toContain("Build Your Own Backtesting Bot: ready now");
-    expect(watch).toContain("Six video classes are part of The Watch. Five are ready now:");
-    expect(watch).toContain("One Week, One Offer: ready now");
+    expect(watch).toContain('<WatchClassEntry classKey="buildYourOwnBacktestingBot" lang="en" />');
+    expect(watch).toContain("Six video classes are part of The Watch. All six are ready now:");
+    expect(watch).toContain('<WatchClassEntry classKey="oneWeekOneOffer" lang="en" />');
     expect(watch).toContain("AI at Work Without Losing Your Judgment: ready now, in English and Spanish");
     expect(watch).toContain("The Transition Map: Starting Over With a Plan: ready now, in English and Spanish");
     expect(watch).toContain("Be Found and Trusted Online: ready now, in English and Spanish");
-    expect(watch).toContain("Your One-Person Operating System: coming in January");
+    expect(watch).toContain('<WatchClassEntry classKey="operatingSystem" lang="en" />');
+    const availability = JSON.parse(source("shared/watchClassAvailability.json"));
+    for (const key of ["buildYourOwnBacktestingBot", "oneWeekOneOffer", "operatingSystem"]) {
+      expect(availability[key]).toEqual({ en: true, es: true });
+    }
     expect(watch).not.toContain("coming December");
     expect(watch).not.toContain("Four more are planned through April");
     expect(watch).not.toMatch(/coming (January|February|March|April)/);

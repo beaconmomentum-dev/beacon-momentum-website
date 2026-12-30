@@ -1,3 +1,4 @@
+import WatchClassEntry from "@/components/WatchClassEntry";
 import { Link } from "wouter";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
@@ -295,15 +296,15 @@ export default function TheWatchPage() {
                   An AI presenter for Beacon classes. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.
                 </p>
                 <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.85rem 0 0" }}>
-                  Six video classes are part of The Watch. Five are ready now:
+                  Six video classes are part of The Watch. All six are ready now:
                 </p>
                 <ul style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.85rem 0 0", paddingLeft: "1.2rem" }}>
-                  <li>Build Your Own Backtesting Bot: ready now</li>
-                  <li>One Week, One Offer: ready now</li>
+                  <WatchClassEntry classKey="buildYourOwnBacktestingBot" lang="en" />
+                  <WatchClassEntry classKey="oneWeekOneOffer" lang="en" />
                   <li>AI at Work Without Losing Your Judgment: ready now, in English and Spanish</li>
                   <li>The Transition Map: Starting Over With a Plan: ready now, in English and Spanish</li>
                   <li>Be Found and Trusted Online: ready now, in English and Spanish</li>
-                  <li>Your One-Person Operating System: coming in January</li>
+                  <WatchClassEntry classKey="operatingSystem" lang="en" />
                 </ul>
               </div>
             </div>

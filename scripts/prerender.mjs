@@ -83,7 +83,6 @@ function getRoutesFromSitemap() {
     "/start",
     "/field-guides",
     "/assessment",
-    "/practical-ai-skills",
     "/manifesto",
     "/pillar/life",
     "/pillar/work",
