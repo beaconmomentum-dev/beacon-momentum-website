@@ -24,6 +24,7 @@ import { trpc } from "@/lib/trpc";
 import {
   captureWatchPartnerRefFromLocation,
   forgetWatchPartnerRef,
+  getWatchPartnerRef,
   readWatchPartnerRefFromLocation,
   rememberWatchPartnerRef,
 } from "@/lib/watchPartnerRef";
@@ -51,6 +52,9 @@ const C = {
 };
 
 const APPROVED_THUMBNAIL = "/images/the-watch-webinar/what-do-you-do-now-1280x720.jpg";
+const SPANISH_POSTER = "/images/the-watch-webinar/que-hace-ahora-1280x720.jpg";
+const SPANISH_OG_IMAGE = "/images/the-watch-webinar/que-hace-ahora-1920x1080.jpg";
+const INDEXABLE_ROBOTS = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
 
 export default function TheWatchWebinarPage() {
   const [location] = useLocation();
@@ -84,6 +88,8 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
           title: WATCH_WEBINAR_ES_METADATA.webinar.title,
           description: WATCH_WEBINAR_ES_METADATA.webinar.description,
           url: paths.webinar,
+          image: SPANISH_OG_IMAGE,
+          robots: INDEXABLE_ROBOTS,
         }
       : {
           title: "The Watch Webinar",
@@ -99,7 +105,9 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
   const englishVideoUrl = config.data?.videoUrl;
   const spanishVideoUrl = (config.data as { spanishVideoUrl?: string | null } | undefined)?.spanishVideoUrl || null;
   const videoUrl = es ? spanishVideoUrl : englishVideoUrl;
-  const thumbnailUrl = config.data?.thumbnailUrl || APPROVED_THUMBNAIL;
+  const thumbnailUrl = es
+    ? SPANISH_POSTER
+    : config.data?.thumbnailUrl || APPROVED_THUMBNAIL;
   // Leave captions off unless a packaged-cut caption file is configured.
   // Draft 5 captions match the unpackaged cut and would need a +5s shift.
   const captionsUrl = es
@@ -107,7 +115,9 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
     : config.data?.captionsUrl;
   const noteReferral = trpc.watchAffiliate.noteReferral.useMutation();
   const [partnerName, setPartnerName] = useState<string | null>(null);
-  const [partnerCode, setPartnerCode] = useState<string | null>(null);
+  const [partnerCode, setPartnerCode] = useState<string | null>(
+    () => getWatchPartnerRef()?.code ?? readWatchPartnerRefFromLocation(),
+  );
 
   useEffect(() => {
     const stored = captureWatchPartnerRefFromLocation() ?? undefined;

@@ -165,6 +165,8 @@ export const WATCH_WEBINAR_ES_METADATA = {
     title: "Webinar de The Watch",
     description:
       "Mire el webinar de Beacon Momentum y después inscríbase en la membresía anual de The Watch, que cuesta $997 por el año.",
+    image: "/images/the-watch-webinar/que-hace-ahora-1920x1080.jpg",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   checkout: {
     title: "Inscripción al webinar de The Watch",

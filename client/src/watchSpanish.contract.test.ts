@@ -62,7 +62,7 @@ describe("Spanish Watch webinar staging flag", () => {
     const checkout = renderRouteMetadata(template, "/es/the-watch/webinar-checkout");
     expect(checkout).toContain('name="robots" content="noindex, follow"');
     expect(checkout).not.toContain("hreflang");
-    expect(getRouteMetadata("/es/the-watch/webinar").robots).toBeUndefined();
+    expect(getRouteMetadata("/es/the-watch/webinar").robots).toBe("index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1");
     expect(WATCH_HREFLANG_LINKS.map((link) => link.hreflang)).toEqual(["en", "es", "x-default"]);
   });
 
