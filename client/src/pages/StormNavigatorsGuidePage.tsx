@@ -65,7 +65,7 @@ export default function StormNavigatorsGuidePage() {
                 </a>
               </div>
               <p style={{ color: "rgba(250,248,244,0.48)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.68rem", letterSpacing: "0.06em", lineHeight: 1.6, margin: "1rem 0 0", maxWidth: "610px" }}>
-                Volume 1 is offered through Digital Grandpa individually for $29.95 digitally, or together with all seven Porch Light Library books in the $175.42 seven-book digital bundle at digitalgrandpa.org/books.html#digital-bundle. This page is an introduction to the work, not a checkout or download page.
+                Volume 1 is offered through Digital Grandpa individually for $29.95 digitally, or together with all seven Porch Light Library books in the seven-book digital bundle for $99 (list value $175.42) at digitalgrandpa.org/books.html#digital-bundle. This page is an introduction to the work, not a checkout or download page.
               </p>
             </div>
 
@@ -125,7 +125,7 @@ export default function StormNavigatorsGuidePage() {
             <div>
               <p style={{ color: "var(--beacon-teal)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.16em", margin: 0, textTransform: "uppercase" }}>An honest boundary</p>
               <h2 style={{ color: "var(--beacon-charcoal)", fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(2.45rem, 4.8vw, 4rem)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1, margin: "0.95rem 0 0" }}>Where to get the book.</h2>
-              <p style={{ color: "var(--beacon-charcoal-mid)", fontFamily: "'Lora', Georgia, serif", fontSize: "0.98rem", lineHeight: 1.85, margin: "1.35rem 0 0" }}>The Storm Navigator’s Guide is Volume 1 of the Porch Light Library by Digital Grandpa. It is sold and delivered by Digital Grandpa, not by this page. Volume 1 is $29.95 digitally, or all seven Porch Light Library books are available together in the $175.42 seven-book digital bundle; the terms are on the Digital Grandpa page before you pay.</p>
+              <p style={{ color: "var(--beacon-charcoal-mid)", fontFamily: "'Lora', Georgia, serif", fontSize: "0.98rem", lineHeight: 1.85, margin: "1.35rem 0 0" }}>The Storm Navigator’s Guide is Volume 1 of the Porch Light Library by Digital Grandpa. It is sold and delivered by Digital Grandpa, not by this page. Volume 1 is $29.95 digitally, or all seven Porch Light Library books are available together in the seven-book digital bundle for $99 (list value $175.42); the terms are on the Digital Grandpa page before you pay.</p>
             </div>
             <aside style={{ background: "var(--beacon-charcoal)", color: "#FAF8F4", padding: "clamp(1.6rem, 3vw, 2.35rem)" }}>
               <ShieldCheck aria-hidden="true" color="var(--beacon-amber-light)" size={25} strokeWidth={1.6} />

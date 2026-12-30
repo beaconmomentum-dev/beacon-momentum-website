@@ -153,7 +153,7 @@ export default function Home() {
             <p style={{ borderTop: "1px solid rgba(22,36,51,.14)", fontSize: "1rem", lineHeight: 1.75, margin: 0, maxWidth: 760, paddingTop: "1.6rem" }}>
               The same road runs through my books. The Porch Light Library by Digital Grandpa is seven books for people between one chapter of life and the next. The{" "}
               <a href="https://digitalgrandpa.org/books.html#digital-bundle" rel="noopener noreferrer" style={{ color: "var(--beacon-charcoal)", fontWeight: 700, textUnderlineOffset: "0.2rem" }} target="_blank">
-                $175.42 seven-book digital bundle
+                seven-book digital bundle for $99 (list value $175.42)
               </a>{" "}
               includes all seven, and each volume is also available individually. The terms are on the Digital Grandpa page before you pay.
             </p>
