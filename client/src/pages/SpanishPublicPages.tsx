@@ -425,14 +425,14 @@ export function SpanishHomePage() {
                   <h3>{card.title}</h3>
                   <p>{card.body}</p>
                   <span>
-                    Leer en The Signal <ArrowRight size={15} />
+                    Leer en The Signal (en inglés) <ArrowRight size={15} />
                   </span>
                 </Link>
               ))}
             </div>
             <Link className="home-signal-all" href="/signal">
               <BookOpen size={17} />
-              Ver todos los artículos de The Signal <ArrowRight size={16} />
+              Ver todos los artículos de The Signal (en inglés) <ArrowRight size={16} />
             </Link>
           </div>
         </section>

@@ -245,7 +245,7 @@ export default function SharedFooter({ lang }: { lang?: "en" | "es" } = {}) {
             marginTop: "0.75rem",
           }}>
             {es
-              ? "La práctica de Bob Burr para personas y organizaciones en transición: use la IA donde ayuda y mantenga su propio criterio."
+              ? "La práctica de Bob Burr para personas y organizaciones en transición: utilice la IA donde sea útil y mantenga su propio criterio."
               : "Bob Burr’s practice for people and organizations in transition: use AI where it helps, and keep your own judgment."}
           </p>
           <p style={{

@@ -333,7 +333,7 @@ export const ES_REFUND: LegalDocument = {
     { kind: "h2", text: "2. Membresía anual de The Watch" },
     {
       kind: "p",
-      text: "The Watch es una membresía anual sin prueba gratis. The Watch cuesta $997 por el año. Los miembros fundadores conservan su renovación de $497 mientras sigan activos y al corriente en sus pagos. Un pago exitoso compra el acceso por el año en curso. Salvo que la ley aplicable lo exija o que Beacon Momentum indique otra cosa por escrito para una oferta específica, los pagos de la membresía anual no son reembolsables después de completarse el pago.",
+      text: "The Watch es una membresía anual sin prueba gratuita. The Watch cuesta $997 al año. Los miembros fundadores conservan su renovación de $497 mientras sigan activos y al corriente en sus pagos. Un pago exitoso compra el acceso por el año en curso. Salvo que la ley aplicable lo exija o que Beacon Momentum indique otra cosa por escrito para una oferta específica, los pagos de la membresía anual no son reembolsables después de completarse el pago.",
     },
     { kind: "h2", text: "3. Cancelación y renovación futura" },
     {

@@ -34,7 +34,7 @@ export const ES_NAV = {
 
 export const ES_FOOTER_EXTRAS = {
   summary:
-    "La práctica de Bob Burr para personas y organizaciones en transición: use la IA donde ayuda y conserve su propio criterio.",
+    "La práctica de Bob Burr para personas y organizaciones en transición: utilice la IA donde sea útil y conserve su propio criterio.",
   howBeaconWorks: "Cómo funciona Beacon",
   exploreHeading: "Explorar",
   legalHeading: "Políticas",
@@ -119,7 +119,7 @@ export const ES_THE_WATCH = {
   assessmentLink: "O empiece con la Pathfinder Assessment",
   pricingEyebrow: "Membresía anual clara",
   pricingNote:
-    "Tarifa anual vigente en beaconmomentum.com. El webinar de The Watch ofrece la membresía anual en $997 por el año, con mejoras opcionales únicas.",
+    "Tarifa anual vigente en beaconmomentum.com. El webinar de The Watch ofrece la membresía anual en $997 al año, con mejoras opcionales únicas.",
   includedEyebrow: "Qué incluye su año en The Watch",
   includedTitle: "Todo abierto desde el primer día, sin contenido por entregas.",
   includedItems: [
@@ -151,7 +151,7 @@ export const ES_THE_WATCH = {
   upgradesEyebrow: "Mejoras opcionales del webinar",
   upgradesTitle: "Si quiere construir un laboratorio en casa o agentes",
   upgradesBody:
-    "En la inscripción del webinar de The Watch puede elegir la membresía anual ($997 por el año), agregar el DIY Home Lab ($1,497 en total), o agregar el DIY Home Lab y construir agentes de forma segura ($1,997 en total). La construcción hecha por nosotros empieza en $2,497 con la membresía y se define con usted después de unirse.",
+    "En la inscripción del webinar de The Watch puede elegir la membresía anual ($997 al año), agregar el DIY Home Lab ($1,497 en total), o agregar el DIY Home Lab y construir agentes de forma segura ($1,997 en total). La construcción hecha por nosotros empieza en $2,497 con la membresía y se define con usted después de unirse.",
   upgradesCta: "Revisar el DIY Home Lab y la hoja de trabajo",
   faqTitle: "Preguntas frecuentes sobre The Watch",
   faq: [
@@ -375,7 +375,7 @@ export const ES_HOME_LAB_UPGRADES = {
       body: "Todo lo del DIY Home Lab, más el laboratorio práctico sobre construir agentes de forma segura: permisos mínimos, revisión humana antes de acciones externas y pruebas reproducibles.",
     },
     {
-      name: "Construcción hecha por nosotros (Done-for-you)",
+      name: "Construcción hecha por nosotros",
       price: "Desde $2,497 con la membresía de The Watch",
       body: "No se cobra en el formulario del webinar. Únase primero a The Watch y luego definimos el alcance y la construcción con usted.",
     },

@@ -186,7 +186,7 @@ export default function TheWatchCheckoutPage() {
             <p style={{ maxWidth: "650px", margin: "1.5rem 0 0", color: C.mist, fontSize: "1.08rem", lineHeight: 1.75 }}>
               {isEsRoute
                 ? WATCH_RATE.founding
-                  ? "Esta es una inscripción anual del Año Fundador administrada directamente por Beacon Momentum. La tarifa de Año Fundador es de $497 por el año hasta el 31 de diciembre de 2026; a partir del 1 de enero de 2027 es de $997. Su tarifa de $497 se mantiene con renovaciones pagadas sin interrupción."
+                  ? "Esta es una inscripción anual del Año Fundador administrada directamente por Beacon Momentum. La tarifa de Año Fundador es de $497 al año hasta el 31 de diciembre de 2026; a partir del 1 de enero de 2027 es de $997. Su tarifa de $497 se mantiene con renovaciones pagadas sin interrupción."
                   : "Esta es una inscripción anual administrada directamente por Beacon Momentum. La tarifa anual de The Watch es de $997 por año."
                 : WATCH_RATE.founding
                   ? `This is a Beacon-controlled Founding Year annual enrollment. ${WATCH_RATE.rateLine} Your $497 rate stays with uninterrupted, paid renewals.`
@@ -203,7 +203,7 @@ export default function TheWatchCheckoutPage() {
               <strong style={{ color: C.cream, fontSize: "2.7rem", letterSpacing: "-0.05em" }}>{WATCH_RATE.price}</strong>
               <span style={{ color: C.mist }}>{isEsRoute ? "/ año" : "/ year"}</span>
             </div>
-            <p style={{ margin: "0.65rem 0 1.5rem", color: C.mist, fontSize: "0.9rem", lineHeight: 1.65 }}>{isEsRoute ? (WATCH_RATE.founding ? "Sin prueba gratuita. Una sola membresía anual. Tarifa de Año Fundador: $497 por el año hasta el 31 de diciembre de 2026; desde el 1 de enero de 2027 es de $997. Las etapas ganadas no son compras aparte." : "Sin prueba gratuita. Una sola membresía anual de $997 por año. Las etapas ganadas no son compras aparte.") : `No free trial. One annual membership. ${WATCH_RATE.rateLine} Earned stages are not separate purchases.`}</p>
+            <p style={{ margin: "0.65rem 0 1.5rem", color: C.mist, fontSize: "0.9rem", lineHeight: 1.65 }}>{isEsRoute ? (WATCH_RATE.founding ? "Sin prueba gratuita. Una sola membresía anual. Tarifa de Año Fundador: $497 al año hasta el 31 de diciembre de 2026; desde el 1 de enero de 2027 es de $997. Las etapas ganadas no son compras aparte." : "Sin prueba gratuita. Una sola membresía anual de $997 por año. Las etapas ganadas no son compras aparte.") : `No free trial. One annual membership. ${WATCH_RATE.rateLine} Earned stages are not separate purchases.`}</p>
 
             {!checkout && (
               <form onSubmit={beginPayment} style={{ display: "grid", gap: "1rem" }}>

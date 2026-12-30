@@ -31,7 +31,7 @@ function offerLabel(offer: string, es: boolean) {
   if (offer === "watch_only") return es ? "Membresía The Watch" : "Watch membership";
   if (offer === "watch_diy_lab") return "DIY Home Lab";
   if (offer === "watch_diy_lab_agents") return es ? "DIY Home Lab + agentes" : "DIY Home Lab + agents";
-  if (offer === "done_for_you") return es ? "Hecho para usted (Done-for-you)" : "Done-for-you";
+  if (offer === "done_for_you") return es ? "Hecho para usted" : "Done-for-you";
   return offer;
 }
 
@@ -315,7 +315,7 @@ export default function WatchAffiliatePortalPage() {
             <h2>{es ? "Comisiones de administración" : "Admin commissions"}</h2>
             <p style={{ color: C.mist }}>
               {es
-                ? "El servicio hecho para usted (Done-for-you) no se vende en el pago del seminario web. Si un pago posterior hecho para usted no se puede vincular automáticamente, asócielo aquí."
+                ? "El servicio hecho para usted no se vende en el pago del seminario web. Si un pago posterior hecho para usted no se puede vincular automáticamente, asócielo aquí."
                 : "Done-for-you is not sold on the webinar checkout. If a later done-for-you payment cannot be tied automatically, attach it here."}
             </p>
             <form onSubmit={(event) => void attachDfy(event)} style={{ display: "grid", gap: "0.75rem", marginBottom: "1.25rem" }}>
