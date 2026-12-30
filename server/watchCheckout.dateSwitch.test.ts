@@ -50,12 +50,13 @@ const input = { email: "member@example.com", name: "Member", termsAccepted: true
 describe("Watch checkout: January 1, 2027 date switch", () => {
   beforeEach(() => { created.length = 0; });
 
-  it("sells the $497 founding price before midnight ET on January 1, 2027", async () => {
+  it("sells the $997 standard price now (even before January 1, 2027)", async () => {
     const cfg = await caller(BEFORE).publicConfig();
-    expect(cfg).toMatchObject({ ready: true, priceLabel: "$497 USD / year", rateTier: "FOUNDING_497", founding: true });
+    expect(cfg).toMatchObject({ ready: true, priceLabel: "$997 USD / year", rateTier: "STANDARD_997", founding: false });
     await caller(BEFORE).createSubscription(input);
-    expect(created[0].items).toEqual([{ price: "price_founding" }]);
-    expect(created[0].metadata).toMatchObject({ beacon_offering: "the_watch_founding_year_2026", rate_tier: "FOUNDING_497", founding_year: "2026" });
+    expect(created[0].items).toEqual([{ price: "price_standard" }]);
+    expect(created[0].metadata).toMatchObject({ beacon_offering: "the_watch_founding_year_2026", rate_tier: "STANDARD_997" });
+    expect(created[0].metadata).not.toHaveProperty("founding_year");
   });
 
   it("sells the $997 standard price from midnight ET on January 1, 2027", async () => {
@@ -69,12 +70,12 @@ describe("Watch checkout: January 1, 2027 date switch", () => {
 
   it("refuses to sell when the configured price does not match today's rate", async () => {
     await expect(caller(AFTER, { standardPriceId: "price_founding" }).createSubscription(input)).rejects.toThrow(/not configured/);
-    await expect(caller(BEFORE, { foundingPriceId: "price_standard" }).createSubscription(input)).rejects.toThrow(/not configured/);
+    await expect(caller(BEFORE, { standardPriceId: "price_founding" }).createSubscription(input)).rejects.toThrow(/not configured/);
     expect(created).toHaveLength(0);
   });
 
   it("is not ready after the switch if no $997 price is configured", async () => {
     expect((await caller(AFTER, { standardPriceId: "" }).publicConfig()).ready).toBe(false);
-    expect((await caller(BEFORE, { standardPriceId: "" }).publicConfig()).ready).toBe(true);
+    expect((await caller(BEFORE, { standardPriceId: "" }).publicConfig()).ready).toBe(false);
   });
 });

@@ -240,12 +240,12 @@ export default function TheWatchCheckoutPage() {
           {(isEsRoute
             ? [
                 ["Emisor", "Los pagos se realizan a Beacon Momentum LLC."],
-                ["Renovación", "Los miembros del Año Fundador renuevan automáticamente a $497/año mientras permanezcan activos y al corriente de pago, salvo que cancelen antes de la renovación. Las inscripciones nuevas a partir del 1 de enero de 2027 son de $997/año."],
+                ["Renovación", "Las inscripciones nuevas son de $997/año y se renuevan automáticamente salvo que usted cancele antes de la renovación. Los miembros del Año Fundador conservan su renovación de $497/año mientras permanezcan activos y al corriente de pago."],
                 ["Límites de compra", "Esta compra no es una inversión, préstamo, participación accionaria, reparto de ingresos, promesa de rendimiento financiero, donación benéfica ni deducción fiscal."],
               ]
             : [
                 ["Issuer", "Payments are made to Beacon Momentum LLC."],
-                ["Renewal", "Founding Year members renew automatically at $497/year while continuously active and paid, unless they cancel before renewal. New enrollment is $997/year from January 1, 2027."],
+                ["Renewal", "New enrollment is $997/year and renews automatically unless you cancel before renewal. Founding Year members keep their $497/year renewal while continuously active and paid."],
                 ["Purchase boundary", "This purchase is not an investment, loan, equity interest, revenue-share interest, promise of financial return, charitable contribution, or tax-deductible donation."],
               ]
           ).map(([label, copy]) => (

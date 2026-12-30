@@ -68,7 +68,8 @@ describe("SEO and AI-discovery fixes", () => {
     expect(home).not.toContain('"@type": "Product"');
     expect(home).not.toContain('"priceValidUntil": "2026-12-31"');
     expect(watch).toContain('"@type":"Service"');
-    expect(watch).toContain('"price":"497"');
+    expect(watch).toContain('"price":"997"');
+    expect(watch).not.toContain('"price":"497"');
     expect(watchWebinar).toContain('content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"');
     expect(watchWebinar).not.toContain("noindex");
     expect(watchWebinarCheckout).toContain('content="noindex, follow"');
