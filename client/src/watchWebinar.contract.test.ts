@@ -99,7 +99,7 @@ describe("Watch webinar routes and copy", () => {
     expect(checkout).toContain("PaymentElement");
     expect(checkout).toContain('wallets: { applePay: "auto", googlePay: "auto", link: "never" }');
     expect(checkout).not.toContain("checkout.stripe.com");
-    expect(source("client/src/pages/TheWatchCheckoutPage.tsx")).not.toContain('link: "never"');
+    expect(source("client/src/pages/TheWatchCheckoutPage.tsx")).toContain('wallets: { applePay: "auto", googlePay: "auto", link: "never" }');
   });
 
   it("plays a configured packaged video URL and keeps the file out of the repo", () => {

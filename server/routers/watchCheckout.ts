@@ -178,7 +178,12 @@ export function createWatchCheckoutRouter(config: WatchCheckoutConfig) {
             collection_method: "charge_automatically",
             items: [{ price: priceId }],
             payment_behavior: "default_incomplete",
-            payment_settings: { save_default_payment_method: "on_subscription" },
+            payment_settings: {
+              save_default_payment_method: "on_subscription",
+              // Card only. Apple Pay and Google Pay appear as card wallets.
+              // Klarna, Afterpay, Affirm, Cash App, Link, and bank methods are excluded.
+              payment_method_types: ["card"],
+            },
             metadata: {
               // Keep this key: Beacon Community fulfils on-site enrollments by it (both rates).
               beacon_offering: OFFERING_KEY,

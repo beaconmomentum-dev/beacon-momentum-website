@@ -189,10 +189,24 @@ export default function WatchAffiliatePortalPage() {
               {es ? "Correo electrónico de socio" : "Partner email"}
               <input
                 type="email"
+                className="watch-partner-email-input"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 required
-                style={{ display: "block", width: "100%", marginTop: 8, minHeight: 44, padding: "0 0.75rem" }}
+                placeholder={es ? "socio@ejemplo.com" : "partner@example.com"}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  boxSizing: "border-box",
+                  marginTop: 8,
+                  minHeight: 44,
+                  padding: "0 0.75rem",
+                  background: C.deep,
+                  color: C.cream,
+                  border: "1px solid rgba(247,241,229,0.34)",
+                  borderRadius: 4,
+                  fontSize: "0.95rem",
+                }}
               />
             </label>
             <button type="submit" disabled={requestLogin.isPending} style={{ minHeight: 44, background: C.amber, color: C.deep, border: 0, padding: "0 1rem", fontWeight: 800 }}>
@@ -339,6 +353,7 @@ export default function WatchAffiliatePortalPage() {
           </Link>
         </p>
       </article>
+<style>{".watch-partner-email-input::placeholder { color: rgba(247,241,229,0.45); } .watch-partner-email-input:focus, .watch-partner-email-input:focus-visible { outline: none; border-color: #D4A94D !important; box-shadow: 0 0 0 2px rgba(212,169,77,0.35); }"}</style>
       <SharedFooter />
     </main>
   );

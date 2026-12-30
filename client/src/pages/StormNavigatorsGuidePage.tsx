@@ -57,7 +57,7 @@ export default function StormNavigatorsGuidePage() {
                 The Storm Navigator’s Guide is Volume 1 of the Porch Light Library, written by Bob Burr as Digital Grandpa and published by Beacon Momentum LLC, a Wyoming company. Made at our lab in Cheshire, Massachusetts. It is a practical companion for people facing a difficult change, carrying an unfinished question, or trying to find one responsible next move. It is not a promise of a particular outcome. It is a place to begin looking again.
               </p>
               <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "0.85rem", marginTop: "2rem" }}>
-                <a href="https://digitalgrandpa.org/founding-year" className="storm-book-primary-action" style={{ alignItems: "center", background: "#D8A94A", color: "#061A29", display: "inline-flex", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.74rem", fontWeight: 800, gap: "0.5rem", letterSpacing: "0.08em", padding: "0.95rem 1.1rem", textDecoration: "none", textTransform: "uppercase" }}>
+                <a href="https://digitalgrandpa.org/books.html#digital-bundle" className="storm-book-primary-action" style={{ alignItems: "center", background: "#D8A94A", color: "#061A29", display: "inline-flex", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.74rem", fontWeight: 800, gap: "0.5rem", letterSpacing: "0.08em", padding: "0.95rem 1.1rem", textDecoration: "none", textTransform: "uppercase" }}>
                   Get the book at Digital Grandpa <ArrowRight size={15} />
                 </a>
                 <a href="#the-guide" className="storm-book-secondary-action" style={{ alignItems: "center", border: "1px solid rgba(250,248,244,0.4)", color: "#FAF8F4", display: "inline-flex", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.74rem", fontWeight: 700, gap: "0.5rem", letterSpacing: "0.08em", padding: "0.95rem 1.1rem", textDecoration: "none", textTransform: "uppercase" }}>
@@ -65,7 +65,7 @@ export default function StormNavigatorsGuidePage() {
                 </a>
               </div>
               <p style={{ color: "rgba(250,248,244,0.48)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.68rem", letterSpacing: "0.06em", lineHeight: 1.6, margin: "1rem 0 0", maxWidth: "610px" }}>
-                The book is offered through Digital Grandpa in the Porch Light Library founding-year package at digitalgrandpa.org/founding-year. This page is an introduction to the work, not a checkout or download page.
+                Volume 1 is offered through Digital Grandpa individually for $29.95 digitally, or together with all seven Porch Light Library books in the $175.42 seven-book digital bundle at digitalgrandpa.org/books.html#digital-bundle. This page is an introduction to the work, not a checkout or download page.
               </p>
             </div>
 
