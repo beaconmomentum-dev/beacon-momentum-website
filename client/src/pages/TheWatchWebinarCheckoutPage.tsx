@@ -20,7 +20,7 @@ import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { captureWatchPartnerRefFromLocation } from "@/lib/watchPartnerRef";
+import { captureWatchPartnerRefFromLocation, getWatchPartnerRef } from "@/lib/watchPartnerRef";
 import {
   trackWatchWebinarFunnelEvent,
   WATCH_WEBINAR_FUNNEL_EVENTS,
@@ -218,6 +218,12 @@ function WatchWebinarCheckoutContent({
 }) {
   const es = lang === "es";
   const paths = watchPathsFor(lang);
+  const [partnerCode, setPartnerCode] = useState<string | null>(
+    () => getWatchPartnerRef()?.code ?? null,
+  );
+  useEffect(() => {
+    setPartnerCode(getWatchPartnerRef()?.code ?? null);
+  }, []);
   usePageMeta(es ? {
     title: WATCH_WEBINAR_ES_METADATA.checkout.title,
     description: WATCH_WEBINAR_ES_METADATA.checkout.description,
@@ -319,7 +325,7 @@ function WatchWebinarCheckoutContent({
           <BeaconRouteLockup descriptor={es ? ES_CHECKOUT.lockupDescriptor : "The Watch · Webinar enrollment"} href={paths.webinar} textColor={C.cream} mutedColor={C.mist} compact />
           {spanishEnabled && (
             <div style={{ marginLeft: "auto" }}>
-              <WatchLanguageSwitch lang={lang} page="checkout" />
+              <WatchLanguageSwitch lang={lang} page="checkout" partnerCode={partnerCode} />
             </div>
           )}
         </div>
