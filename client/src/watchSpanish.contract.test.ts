@@ -219,7 +219,10 @@ describe("Staged bilingual public path and partner email", () => {
     ];
     for (const route of routes) {
       expect(isWatchSpanishRoute(route)).toBe(true);
-      expect(watchSpanishMetadataFor(route)?.robots).toBe("noindex, follow");
+      const indexable = ["/es/about", "/es/contact", "/es/assessment", "/es/field-guides"].includes(route);
+      expect(watchSpanishMetadataFor(route)?.robots).toBe(
+        indexable ? "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" : "noindex, follow",
+      );
     }
   });
 
