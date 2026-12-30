@@ -23,15 +23,22 @@ describe("Spanish community commitment copy", () => {
     expect(copy).not.toMatch(/\btú\b/i);
     expect(copy).not.toMatch(/\bti\b/);
     expect(copy).not.toMatch(/hablas|impedirte/);
-    expect(copy).toContain("are coming");
+    expect(copy).not.toMatch(/are coming|is coming|Pronto habrá/i);
+    expect(SPANISH_COMMUNITY_COPY.homepageStatus).toContain("The Spanish Watch webinar is ready");
+    expect(SPANISH_COMMUNITY_COPY.spanishWebinarHref).toBe("/es/the-watch/webinar");
     expect(copy).not.toMatch(/not published yet/i);
     expect(copy).not.toMatch(/recording on this page is in English/i);
     expect(copy).not.toMatch(/Beacon is committed to serving/i);
     expect(copy).not.toMatch(/now available in Spanish/i);
-    expect(copy).not.toMatch(/watch the Spanish webinar/i);
     expect(source("client/src/pages/TheWatchWebinarPage.tsx")).not.toContain("/es/the-watch/webinar");
     expect(source("client/src/pages/Home.tsx")).not.toContain("/es/the-watch/webinar");
     expect(source("client/src/pages/TheWatchPage.tsx")).not.toContain("See the English and Spanish commitment");
+  });
+
+  it("links the Spanish welcome blocks to the Spanish webinar", () => {
+    const block = source("client/src/components/SpanishCommunityCommitment.tsx");
+    expect(block).toContain("SPANISH_COMMUNITY_COPY.spanishWebinarHref");
+    expect(block).toContain("SPANISH_COMMUNITY_COPY.webinarLinkLabel");
   });
 
   it("keeps the webinar welcome below the join action and the page indexable", () => {

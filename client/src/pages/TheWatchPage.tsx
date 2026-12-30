@@ -294,13 +294,17 @@ export default function TheWatchPage() {
                 <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.75rem 0 0" }}>
                   An AI presenter for Beacon classes. Lessons are written and reviewed at Beacon's lab in Cheshire, Massachusetts.
                 </p>
+                <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.85rem 0 0" }}>
+                  Six video classes are part of The Watch. Five are ready now:
+                </p>
                 <ul style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.85rem 0 0", paddingLeft: "1.2rem" }}>
                   <li>Build Your Own Backtesting Bot: ready now</li>
-                  <li>One Week, One Offer: coming December</li>
+                  <li>One Week, One Offer: ready now</li>
+                  <li>AI at Work Without Losing Your Judgment: ready now, in English and Spanish</li>
+                  <li>The Transition Map: Starting Over With a Plan: ready now, in English and Spanish</li>
+                  <li>Be Found and Trusted Online: ready now, in English and Spanish</li>
+                  <li>Your One-Person Operating System: coming in January</li>
                 </ul>
-                <p style={{ color: "rgba(22,36,51,0.7)", fontSize: "0.95rem", lineHeight: 1.7, margin: "0.85rem 0 0" }}>
-                  Four more are planned through April. We will tell you when each is ready.
-                </p>
               </div>
             </div>
           </div>

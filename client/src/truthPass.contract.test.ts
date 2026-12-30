@@ -100,8 +100,14 @@ describe("Watch truth pass", () => {
     const watch = source("client/src/pages/TheWatchPage.tsx");
     expect(watch).toContain("Classes included");
     expect(watch).toContain("Build Your Own Backtesting Bot: ready now");
-    expect(watch).toContain("One Week, One Offer: coming December");
-    expect(watch).toContain("Four more are planned through April. We will tell you when each is ready.");
+    expect(watch).toContain("Six video classes are part of The Watch. Five are ready now:");
+    expect(watch).toContain("One Week, One Offer: ready now");
+    expect(watch).toContain("AI at Work Without Losing Your Judgment: ready now, in English and Spanish");
+    expect(watch).toContain("The Transition Map: Starting Over With a Plan: ready now, in English and Spanish");
+    expect(watch).toContain("Be Found and Trusted Online: ready now, in English and Spanish");
+    expect(watch).toContain("Your One-Person Operating System: coming in January");
+    expect(watch).not.toContain("coming December");
+    expect(watch).not.toContain("Four more are planned through April");
     expect(watch).not.toMatch(/coming (January|February|March|April)/);
     expect(watch).toContain(
       "Bob answers on video, as his AI avatar with his own cloned voice. He approves every word.",

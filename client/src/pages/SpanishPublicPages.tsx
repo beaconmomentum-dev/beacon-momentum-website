@@ -741,15 +741,16 @@ export function SpanishTheWatchPage() {
               <div style={{ marginTop: "2.5rem" }}>
                 <WatchFieldLabel>Clases incluidas</WatchFieldLabel>
                 <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "1rem 0 0" }}>
-                  Dos clases ya están programadas en el camino de The Watch:
+                  Seis clases en video forman parte de The Watch. Cinco ya están listas:
                 </p>
                 <ul style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.85rem 0 0", paddingLeft: "1.2rem" }}>
-                  <li>Build Your Own Backtesting Bot: disponible ahora</li>
-                  <li>One Week, One Offer: disponible en diciembre</li>
+                  <li>Build Your Own Backtesting Bot: disponible ahora (en inglés)</li>
+                  <li>One Week, One Offer: disponible ahora (en inglés)</li>
+                  <li>AI at Work Without Losing Your Judgment: disponible ahora, en inglés y en español</li>
+                  <li>The Transition Map: Starting Over With a Plan: disponible ahora, en inglés y en español</li>
+                  <li>Be Found and Trusted Online: disponible ahora, en inglés y en español</li>
+                  <li>Your One-Person Operating System: disponible en enero</li>
                 </ul>
-                <p style={{ color: "rgba(22,36,51,0.7)", fontSize: "0.95rem", lineHeight: 1.7, margin: "0.85rem 0 0" }}>
-                  Hay cuatro más planeadas hasta abril. Le avisaremos cuando cada una esté lista.
-                </p>
               </div>
             </div>
           </div>

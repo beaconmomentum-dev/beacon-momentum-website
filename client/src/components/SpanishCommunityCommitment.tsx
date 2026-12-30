@@ -111,6 +111,14 @@ export default function SpanishCommunityCommitment({
       : variant === "full"
         ? SPANISH_COMMUNITY_COPY.homepageStatus
         : null;
+  const statusLink =
+    variant === "watch"
+      ? SPANISH_COMMUNITY_COPY.watchStatusLink
+      : SPANISH_COMMUNITY_COPY.homepageStatusLink;
+  const statusLinkSpanish =
+    variant === "watch"
+      ? SPANISH_COMMUNITY_COPY.watchStatusLinkSpanish
+      : SPANISH_COMMUNITY_COPY.homepageStatusLinkSpanish;
   const statusSpanish =
     variant === "watch"
       ? SPANISH_COMMUNITY_COPY.watchStatusSpanish
@@ -132,10 +140,16 @@ export default function SpanishCommunityCommitment({
         }}
       >
         <p style={{ color: colors.muted, fontSize: "0.95rem", lineHeight: 1.65, margin: 0 }}>
-          {englishBody}
+          {englishBody}{" "}
+          <Link href={SPANISH_COMMUNITY_COPY.spanishWebinarHref} style={{ color: colors.accent, textDecoration: "underline" }}>
+            {SPANISH_COMMUNITY_COPY.webinarLinkLabel}
+          </Link>
         </p>
         <p lang="es" style={{ color: colors.color, fontSize: "0.95rem", lineHeight: 1.65, margin: "0.55rem 0 0" }}>
-          {spanishBody}
+          {spanishBody}{" "}
+          <Link href={SPANISH_COMMUNITY_COPY.spanishWebinarHref} lang="es" style={{ color: colors.accent, textDecoration: "underline" }}>
+            {SPANISH_COMMUNITY_COPY.webinarLinkLabel}
+          </Link>
         </p>
       </aside>
     );
@@ -189,7 +203,17 @@ export default function SpanishCommunityCommitment({
         {status && (
           <p style={{ color: colors.muted, fontSize: "0.98rem", lineHeight: 1.7, margin: "1rem 0 0", maxWidth: "720px" }}>
             {status}{" "}
-            <span lang="es">{statusSpanish}</span>
+            <span lang="es">{statusSpanish}</span>{" "}
+            <Link href={SPANISH_COMMUNITY_COPY.spanishWebinarHref} style={{ color: colors.accent, textDecoration: "underline" }}>
+              {statusLink}
+            </Link>{" "}
+            <span lang="es">
+              (
+              <Link href={SPANISH_COMMUNITY_COPY.spanishWebinarHref} lang="es" style={{ color: colors.accent, textDecoration: "underline" }}>
+                {statusLinkSpanish}
+              </Link>
+              )
+            </span>
           </p>
         )}
         {offerHref && offerLabel && (
