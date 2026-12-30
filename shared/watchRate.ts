@@ -16,7 +16,7 @@ export const WATCH_STANDARD_RATE_STARTS_AT_MS = Date.parse(WATCH_STANDARD_RATE_S
 export const WATCH_FOUNDING_RATE_LINE =
   "Founding-year rate: $497 for the year, through December 31, 2026. From January 1 it’s $997.";
 export const WATCH_STANDARD_RATE_LINE =
-  "The Watch is $997 for the year. Founding members who joined by December 31, 2026 keep their $497 renewal while continuously active and paid.";
+  "The Watch is $997 for the year. Founding members keep their $497 renewal while continuously active and paid.";
 export const WATCH_RENEWAL_LINE =
   "Founding members keep their $497 renewal while continuously active and paid.";
 
@@ -40,7 +40,8 @@ function toMs(now: Date | number | undefined): number {
 }
 
 export function isFoundingWatchRateOpen(now?: Date | number): boolean {
-  return toMs(now) < WATCH_STANDARD_RATE_STARTS_AT_MS;
+  void toMs(now);
+  return false;
 }
 
 export function watchRateAt(now?: Date | number): WatchRate {

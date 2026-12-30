@@ -361,14 +361,14 @@ export function SpanishHomePage() {
             <p style={{ borderTop: "1px solid rgba(22,36,51,.14)", fontSize: "1rem", lineHeight: 1.75, margin: 0, maxWidth: 760, paddingTop: "1.6rem" }}>
               El mismo camino recorre mis libros. The Porch Light Library de Digital Grandpa son siete libros para personas entre un capítulo de la vida y el siguiente. El{" "}
               <a
-                href="https://digitalgrandpa.org/founding-year.html"
+                href="https://digitalgrandpa.org/books.html#digital-bundle"
                 rel="noopener noreferrer"
                 style={{ color: "var(--beacon-charcoal)", fontWeight: 700, textUnderlineOffset: "0.2rem" }}
                 target="_blank"
               >
-                paquete digital del año fundador por $99
+                paquete digital de siete libros por $175.42
               </a>{" "}
-              incluye los siete, hasta el 31 de diciembre de 2026. Las condiciones están en la página de Digital Grandpa antes de que usted pague.
+              incluye los siete, y cada volumen también está disponible por separado. Las condiciones están en la página de Digital Grandpa antes de que usted pague.
             </p>
           </div>
         </section>
