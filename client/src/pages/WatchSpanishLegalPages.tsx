@@ -33,10 +33,10 @@ function linkify(text: string) {
   );
 }
 
-function SpanishLegalPage({ doc, meta }: { doc: LegalDocument; meta: { title: string; description: string } }) {
+function SpanishLegalPage({ doc, meta }: { doc: LegalDocument; meta: { title: string; description: string; robots: string } }) {
   const enabled = useWatchSpanishEnabled();
   useDocumentLanguage(enabled ? "es" : "en");
-  usePageMeta({ title: meta.title, description: meta.description, url: doc.path, robots: "noindex, follow" });
+  usePageMeta({ title: meta.title, description: meta.description, url: doc.path, robots: enabled ? meta.robots : "noindex, follow" });
   if (!enabled) return <NotFound />;
   return (
     <div lang="es" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>

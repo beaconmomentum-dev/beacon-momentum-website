@@ -6,6 +6,7 @@ import { isNotFoundDocumentRoute, isWatchWebinarSpanishEnabled } from "./publicR
 import {
   isWatchSpanishRoute,
   isWatchWebinarLanguagePairPath,
+  WATCH_SPANISH_ROUTE_PAIRS,
   watchSpanishMetadataFor,
   WATCH_HREFLANG_LINKS,
   WATCH_WEBINAR_ES_PATH,
@@ -865,7 +866,7 @@ export function renderRouteMetadata(
 /**
  * Spanish Watch webinar staging flag. When the flag is off, only the flag
  * marker is absent and the HTML is unchanged. When on, the
- * Spanish pages declare lang="es", and the English and Spanish webinar pages
+ * Spanish pages declare lang="es", and the English and Spanish public pages
  * carry hreflang en, es, and x-default.
  */
 function applyWatchSpanishHead(html: string, path: string, enabled: boolean): string {
@@ -880,8 +881,22 @@ function applyWatchSpanishHead(html: string, path: string, enabled: boolean): st
       '<meta property="og:locale" content="es_MX" />',
     );
   }
-  if (isWatchWebinarLanguagePairPath(path)) {
-    const links = WATCH_HREFLANG_LINKS.map(
+  const publicPair = WATCH_SPANISH_ROUTE_PAIRS.find(
+    (pair) =>
+      (pair.en === path || pair.es === path) &&
+      ["/es", "/es/the-watch", "/es/home-lab-pack", "/es/privacy", "/es/terms", "/es/refund"].includes(pair.es),
+  );
+  const alternateLinks: ReadonlyArray<{ hreflang: string; href: string }> = isWatchWebinarLanguagePairPath(path)
+    ? WATCH_HREFLANG_LINKS
+    : publicPair
+      ? [
+          { hreflang: "en", href: getCanonicalUrl(publicPair.en) },
+          { hreflang: "es", href: getCanonicalUrl(publicPair.es) },
+          { hreflang: "x-default", href: getCanonicalUrl(publicPair.en) },
+        ]
+      : [];
+  if (alternateLinks.length > 0) {
+    const links = alternateLinks.map(
       (link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`,
     ).join("\n    ");
     out = out.replace("</head>", `    ${links}\n  </head>`);
