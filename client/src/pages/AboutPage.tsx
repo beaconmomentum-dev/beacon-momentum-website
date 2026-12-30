@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
 import LightSongs from "@/components/LightSongs";
+import SpanishCommunityCommitment from "@/components/SpanishCommunityCommitment";
 
 const commitments = [
   {
@@ -117,6 +118,8 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <SpanishCommunityCommitment id="about-english-and-spanish" tone="light" variant="about" />
 
         <section className="about-paths">
           <div className="container about-split">

@@ -8,6 +8,7 @@
 import { Link } from "wouter";
 import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import { BEACON_BUSINESS_LINE } from "@shared/businessIdentity";
+import { SPANISH_COMMUNITY_COPY, SPANISH_COMMUNITY_HOME_HREF } from "@shared/spanishCommunityCopy";
 
 const COMPANY_LINE = BEACON_BUSINESS_LINE;
 const COMPANY_NAME = "Beacon Momentum LLC";
@@ -186,6 +187,18 @@ export default function SharedFooter() {
             marginTop: "0.75rem",
           }}>
             Bob Burr’s practice for people and organizations in transition: use AI where it helps, and keep your own judgment.
+          </p>
+          <p style={{
+            fontFamily: "'Lora', Georgia, serif",
+            fontWeight: 400, fontSize: "0.95rem",
+            color: "rgba(250,248,244,0.72)",
+            lineHeight: 1.6,
+            maxWidth: "560px",
+            marginTop: "0.75rem",
+          }}>
+            <a href={SPANISH_COMMUNITY_HOME_HREF} style={{ color: "rgba(250,248,244,0.72)", textDecoration: "underline", textUnderlineOffset: "0.2rem" }}>
+              {SPANISH_COMMUNITY_COPY.footerLine}
+            </a>
           </p>
           <Link href="/how-beacon-works" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", marginTop: "0.9rem", color: "var(--beacon-amber-light)", fontFamily: "'Outfit', system-ui, sans-serif", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textDecoration: "underline", textUnderlineOffset: "0.25rem", textTransform: "uppercase" }}>
             See how Beacon works
