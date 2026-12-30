@@ -14,6 +14,7 @@
  *   final-es/the-watch-webinar-es.mp4). timeline.json puts slide 77 at
  *   3460.92-3498.76 s and slide 100 at 4409.96-4421.28 s; frame comparison
  *   confirms both cuts.
+ * Corrected Spanish recording bf48e4b4 adds 3.96 seconds before both slides.
  * Positions are percentages of the 1920x1080 frame, measured from the painted
  * link pixels.
  */
@@ -98,8 +99,8 @@ export const ES_WEBINAR_OVERLAYS: WebinarOverlayCue[] = [
   {
     id: "es-slide-77-watch",
     slide: 77,
-    start: 3460.92,
-    end: 3498.76,
+    start: 3464.88,
+    end: 3502.72,
     links: [
       {
         id: "es-watch",
@@ -116,8 +117,8 @@ export const ES_WEBINAR_OVERLAYS: WebinarOverlayCue[] = [
   {
     id: "es-slide-100-privacy-signin",
     slide: 100,
-    start: 4409.96,
-    end: 4421.28,
+    start: 4413.92,
+    end: 4425.24,
     links: [
       {
         id: "es-privacy",

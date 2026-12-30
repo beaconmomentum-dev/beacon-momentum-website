@@ -59,7 +59,42 @@ export default function WebinarPlayerWithOverlays({
   return (
     <div ref={wrapRef} style={{ position: "relative" }} data-webinar-player={lang}>
       {children}
-      {cue && (
+      {cue && lang === "es" && (
+        <nav
+          aria-label="Enlaces que aparecen en el video"
+          lang="es"
+          data-testid="webinar-overlays"
+          data-cue={cue.id}
+          data-video={videoBox ? videoBox.width + "x" + videoBox.height : undefined}
+          style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem" }}
+        >
+          {cue.links.map((link) => (
+            <a
+              key={link.id}
+              href={link.href}
+              aria-label={link.label}
+              className="webinar-overlay-link webinar-overlay-link-below"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: "44px",
+                maxWidth: "100%",
+                padding: "0.5rem 0.75rem",
+                border: "1px solid rgba(212,169,77,0.6)",
+                borderRadius: "4px",
+                color: "#D4A94D",
+                textDecoration: "underline",
+                overflowWrap: "anywhere",
+                outlineOffset: "2px",
+                fontSize: "0.9rem",
+              }}
+            >
+              {link.text}
+            </a>
+          ))}
+        </nav>
+      )}
+      {cue && lang !== "es" && (
         <div style={layerStyle} data-testid="webinar-overlays" data-cue={cue.id} data-video={videoBox ? `${videoBox.width}x${videoBox.height}` : undefined}>
           <nav
             aria-label={lang === "es" ? "Enlaces que aparecen en el video" : "Links shown in the video"}

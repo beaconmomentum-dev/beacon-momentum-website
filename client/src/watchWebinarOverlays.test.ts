@@ -22,8 +22,8 @@ describe("Watch webinar clickable overlays", () => {
 
   it("uses the Spanish slide times from the Spanish timeline, which differ from English", () => {
     expect(ES_WEBINAR_OVERLAYS.map((c) => [c.slide, c.start, c.end])).toEqual([
-      [77, 3460.92, 3498.76],
-      [100, 4409.96, 4421.28],
+      [77, 3464.88, 3502.72],
+      [100, 4413.92, 4425.24],
     ]);
     expect(ES_WEBINAR_OVERLAYS[0].start).not.toBe(EN_WEBINAR_OVERLAYS[0].start);
   });

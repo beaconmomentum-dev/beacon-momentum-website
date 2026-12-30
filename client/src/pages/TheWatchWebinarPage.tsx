@@ -56,6 +56,13 @@ const SPANISH_POSTER = "/images/the-watch-webinar/que-hace-ahora-1280x720.jpg";
 const SPANISH_OG_IMAGE = "/images/the-watch-webinar/que-hace-ahora-1920x1080.jpg";
 const INDEXABLE_ROBOTS = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
 
+// Cache-bust the corrected December 30 Spanish recording and its captions.
+function versionSpanishMedia(url: string): string {
+  if (url.endsWith("/media/webinar/the-watch-webinar-es.mp4")) return url + "?v=bf48e4b4";
+  if (url.endsWith("/media/webinar/the-watch-webinar-es.vtt")) return url + "?v=1df5030e";
+  return url;
+}
+
 export default function TheWatchWebinarPage() {
   const [location] = useLocation();
   const spanishEnabled = useWatchSpanishEnabled();
@@ -103,7 +110,9 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
     refetchOnWindowFocus: false,
   });
   const englishVideoUrl = config.data?.videoUrl;
-  const spanishVideoUrl = (config.data as { spanishVideoUrl?: string | null } | undefined)?.spanishVideoUrl || null;
+  const configuredSpanishVideoUrl = (config.data as { spanishVideoUrl?: string | null } | undefined)?.spanishVideoUrl || null;
+  const spanishVideoUrl = configuredSpanishVideoUrl ? versionSpanishMedia(configuredSpanishVideoUrl) : null;
+  const configuredSpanishCaptionsUrl = (config.data as { spanishCaptionsUrl?: string | null } | undefined)?.spanishCaptionsUrl || undefined;
   const videoUrl = es ? spanishVideoUrl : englishVideoUrl;
   const thumbnailUrl = es
     ? SPANISH_POSTER
@@ -111,7 +120,7 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
   // Leave captions off unless a packaged-cut caption file is configured.
   // Draft 5 captions match the unpackaged cut and would need a +5s shift.
   const captionsUrl = es
-    ? (config.data as { spanishCaptionsUrl?: string | null } | undefined)?.spanishCaptionsUrl || undefined
+    ? (configuredSpanishCaptionsUrl ? versionSpanishMedia(configuredSpanishCaptionsUrl) : undefined)
     : config.data?.captionsUrl;
   const noteReferral = trpc.watchAffiliate.noteReferral.useMutation();
   const [partnerName, setPartnerName] = useState<string | null>(null);
@@ -263,7 +272,7 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
               }}
             >
               <source src={videoUrl} type={videoUrl.toLowerCase().includes(".mp4") ? "video/mp4" : undefined} />
-              {captionsUrl && <track kind="captions" srcLang={es ? "es" : "en"} label={es ? ES_WEBINAR.captionsLabel : "English"} src={captionsUrl} default />}
+              {!es && captionsUrl && <track kind="captions" srcLang={es ? "es" : "en"} label={es ? ES_WEBINAR.captionsLabel : "English"} src={captionsUrl} default />}
               {es ? ES_WEBINAR.videoUnsupported : "Your browser does not support embedded video."}{" "}
               <a href={videoUrl} style={{ color: C.amber }}>
                 {es ? ES_WEBINAR.openRecording : "Open the webinar recording"}
@@ -278,6 +287,19 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
                 style={{ width: "100%", display: "block", background: "#000" }}
               />
             </div>
+          )}
+          {es && spanishVideoUrl && captionsUrl && (
+            <p style={{ margin: "0.75rem 0 0", fontSize: "0.9rem", lineHeight: 1.6 }}>
+              <a
+                href={captionsUrl}
+                download="the-watch-webinar-es.vtt"
+                type="text/vtt"
+                hrefLang="es"
+                style={{ color: C.amber, display: "inline-flex", alignItems: "center", minHeight: "44px", textDecoration: "underline" }}
+              >
+                Descargar transcripción del webinar (VTT)
+              </a>
+            </p>
           )}
         </div>
 
