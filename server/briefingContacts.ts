@@ -2,6 +2,8 @@ import { createHmac, randomUUID } from "node:crypto";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import {
+  BRIEFING_UPDATES_TAG,
+  isBriefingSlug,
   tagsForBriefing,
   type BriefingSlug,
 } from "../shared/briefingDownloads";
@@ -12,11 +14,14 @@ export const BRIEFING_CONTACTS_LOG_PATH =
 
 const HUB_TIMEOUT_MS = 8_000;
 
+export type BriefingContactSlug = BriefingSlug | (string & {});
+
 export type BriefingContactInput = {
   email: string;
   firstName?: string;
-  slug: BriefingSlug;
+  slug: BriefingContactSlug;
   updatesAllowed: boolean;
+  tags?: string[];
 };
 
 export type BriefingRequestLine = {
@@ -25,7 +30,7 @@ export type BriefingRequestLine = {
   receivedAt: string;
   email: string;
   firstName: string | null;
-  slug: BriefingSlug;
+  slug: BriefingContactSlug;
   updatesAllowed: boolean;
   tags: string[];
   syncStatus: "pending";
@@ -41,7 +46,7 @@ export type BriefingSyncLine = {
 export type HubIntakeBody = {
   email: string;
   first_name: string | null;
-  slug: BriefingSlug;
+  slug: BriefingContactSlug;
   updates_allowed: boolean;
 };
 
@@ -114,7 +119,14 @@ export async function recordBriefingContact(
     firstName: input.firstName ?? null,
     slug: input.slug,
     updatesAllowed: input.updatesAllowed,
-    tags: tagsForBriefing(input.slug, input.updatesAllowed),
+    tags:
+      input.tags ??
+      (isBriefingSlug(input.slug)
+        ? tagsForBriefing(input.slug, input.updatesAllowed)
+        : [
+            `download-${input.slug}`,
+            ...(input.updatesAllowed ? [BRIEFING_UPDATES_TAG] : []),
+          ]),
     syncStatus: "pending",
   };
   await appendBriefingLine(line, logPath);

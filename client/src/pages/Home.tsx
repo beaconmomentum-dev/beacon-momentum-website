@@ -5,6 +5,8 @@ import SharedNav from "@/components/SharedNav";
 import LightSongs from "@/components/LightSongs";
 import HomeEmailCapture from "@/components/HomeEmailCapture";
 import FrontDoorLadder from "@/components/FrontDoorLadder";
+import SpanishCommunityCommitment, { BilingualHeroLine } from "@/components/SpanishCommunityCommitment";
+import { SPANISH_COMMUNITY_COPY } from "@shared/spanishCommunityCopy";
 import { watchRateAt } from "@shared/watchRate";
 
 /** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
@@ -27,6 +29,11 @@ const watchBenefits = [
     number: "03",
     title: "A human pace",
     body: "A member environment built for thoughtful progress, not constant urgency, performative productivity, or pressure to be visible.",
+  },
+  {
+    number: "04",
+    title: SPANISH_COMMUNITY_COPY.homepageBenefitTitle,
+    body: SPANISH_COMMUNITY_COPY.homepageBenefitBody,
   },
 ];
 
@@ -93,6 +100,7 @@ export default function Home() {
                 <p className="home-hero-copy">
                   Built for veterans, people coming home, neurodivergent families, and anyone who wants a steadier way through work, technology, and change.
                 </p>
+                <BilingualHeroLine tone="dark">{SPANISH_COMMUNITY_COPY.homepageHero}</BilingualHeroLine>
                 <div className="home-hero-actions">
                   <PrimaryLink href="/home-lab-webinar">Save your seat for the free Jan 14 webinar</PrimaryLink>
                   <a className="home-text-link" href="#free-brief">Get the free weekly Beacon Brief <ArrowRight size={15} /></a>
@@ -174,6 +182,8 @@ export default function Home() {
         </section>
 
         <FrontDoorLadder />
+
+        <SpanishCommunityCommitment tone="light" variant="full" />
 
         <section className="home-signal">
           <div className="container">

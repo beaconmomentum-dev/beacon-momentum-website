@@ -1,10 +1,14 @@
-import { NO_AI_SLOP } from "@shared/homeLabCopy";
+import { useLocation } from "wouter";
+import { ES_NO_AI_SLOP, NO_AI_SLOP } from "@shared/homeLabCopy";
 
 /** Red prohibition mark with the words "AI slop" behind it, beside Bob's statement. */
-export default function NoAiSlopStatement() {
+export default function NoAiSlopStatement({ lang }: { lang?: "en" | "es" } = {}) {
+  const [location] = useLocation();
+  const es = lang === "es" || (lang !== "en" && (location === "/es" || location.startsWith("/es/")));
+
   return (
     <aside
-      aria-label="No AI slop"
+      aria-label={es ? "Sin contenido basura de IA" : "No AI slop"}
       data-testid="no-ai-slop"
       className="no-ai-slop"
       style={{
@@ -27,9 +31,12 @@ export default function NoAiSlopStatement() {
         <line x1="22" y1="66" x2="66" y2="22" stroke="#C4382D" strokeWidth="6" strokeLinecap="round" />
       </svg>
       <p style={{ margin: 0, lineHeight: 1.6, color: "#F7F1E5" }}>
-        <strong>No AI slop.</strong> {NO_AI_SLOP.lead.replace(/^No AI slop\.\s*/, "")} — {NO_AI_SLOP.signature}
+        <strong>{es ? ES_NO_AI_SLOP.heading : "No AI slop."}</strong>{" "}
+        {es ? ES_NO_AI_SLOP.lead : NO_AI_SLOP.lead.replace(/^No AI slop\.\s*/, "")} — {es ? ES_NO_AI_SLOP.signature : NO_AI_SLOP.signature}
       </p>
-      <p style={{ margin: 0, lineHeight: 1.6, color: "rgba(247,241,229,0.86)" }}>{NO_AI_SLOP.avatar}</p>
+      <p style={{ margin: 0, lineHeight: 1.6, color: "rgba(247,241,229,0.86)" }}>
+        {es ? ES_NO_AI_SLOP.avatar : NO_AI_SLOP.avatar}
+      </p>
     </aside>
   );
 }

@@ -1,6 +1,8 @@
+import * as spanishPublicCopy from "../../shared/spanishPublicCopy";
+import { buildWatchAffiliateLoginMail } from "../../server/watchAffiliate/mail";
 import * as spanishCopy from "../../shared/watchWebinarSpanishCopy";
 import * as spanishLegal from "../../shared/watchSpanishLegal";
-import { WATCH_WEBINAR_ES_METADATA } from "../../shared/watchWebinarSpanish";
+import { WATCH_WEBINAR_ES_METADATA, watchSpanishMetadataFor } from "../../shared/watchWebinarSpanish";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -139,6 +141,9 @@ describe("Spanish address form and terminology", () => {
   )?.[1] ?? "";
   const all = [
     ...collect(spanishCopy),
+    ...collect(spanishPublicCopy),
+    spanishPublicCopy.ES_ASSESSMENT.questionOf(1, 5),
+    spanishPublicCopy.ES_PARTNER_EMAIL.text("https://beaconmomentum.com/es/partners/watch?token=abc"),
     ...collect(spanishLegal),
     ...collect(WATCH_WEBINAR_ES_METADATA),
     spanishCopy.ES_WEBINAR.partnerIntro("Ana"),
@@ -163,7 +168,7 @@ describe("Spanish address form and terminology", () => {
     /\bsi compras\b/iu, /\bcuando compras\b/iu, /\bsi cancelas\b/iu,
     /^(?:guarda|usa|incluye|ten|sigue|completa|crea)\b/iu,
     /[.!?]\s+(?:guarda|usa|incluye|ten|sigue|completa|crea|revisa|elige|agrega)\b/iu,
-    /\b\p{L}+(?:aste|iste)\b/iu,
+    /\b(?!existe\b|consiste\b|insiste\b|persiste\b|resiste\b|asiste\b|triste\b)\p{L}+(?:aste|iste)\b/iu,
   ];
   function informal(text: string): string[] {
     const words = (text.toLocaleLowerCase("es").match(/\p{L}+/gu) ?? []).filter((w) => tuWords.has(w));
@@ -196,5 +201,36 @@ describe("Spanish address form and terminology", () => {
     expect(checkoutLines).toContain(spanishCopy.ES_WEBINAR.dfy);
     expect(checkoutLines).toContain(spanishCopy.ES_WEBINAR.annualLine);
     expect(checkoutLines).toContain(spanishCopy.ES_WEBINAR.followThroughLine);
+  });
+});
+
+describe("Staged bilingual public path and partner email", () => {
+  it("registers all staged /es public path routes and keeps them flag-gated", () => {
+    const routes = [
+      "/es",
+      "/es/the-watch",
+      "/es/about",
+      "/es/contact",
+      "/es/assessment",
+      "/es/field-guides",
+      "/es/home-lab-pack",
+      "/es/home-lab-webinar/worksheet",
+      "/es/partners/watch",
+    ];
+    for (const route of routes) {
+      expect(isWatchSpanishRoute(route)).toBe(true);
+      expect(watchSpanishMetadataFor(route)?.robots).toBe("noindex, follow");
+    }
+  });
+
+  it("builds formal usted Spanish partner sign-in emails when lang is es", () => {
+    const mail = buildWatchAffiliateLoginMail({
+      email: "socio@ejemplo.com",
+      loginUrl: "https://beaconmomentum.com/es/partners/watch?token=test123",
+      lang: "es",
+    });
+    expect(mail.subject).toContain("Su enlace");
+    expect(mail.text).toContain("usted");
+    expect(mail.text).toContain("/es/partners/watch?token=test123");
   });
 });

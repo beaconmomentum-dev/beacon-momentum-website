@@ -41,6 +41,36 @@ const STEPS: { step: string; label: string; title: string; body: string; links: 
   },
 ];
 
+
+const STEPS_ES: { step: string; label: string; title: string; body: string; links: LadderLink[] }[] = [
+  {
+    step: "Paso 1",
+    label: "Entrada gratuita",
+    title: "Empiece gratis",
+    body: "Conozca cómo trabaja Beacon antes de gastar un solo dólar.",
+    links: [
+      { label: "Reciba The Beacon Brief semanal gratuito", href: "#free-brief", note: "Una nota útil por semana, en lenguaje claro. Cancele cuando quiera." },
+    ],
+  },
+  {
+    step: "Paso 2",
+    label: "Entrada de bajo costo",
+    title: "Full Signal Check de $49",
+    body: "Una revisión por escrito de cómo aparece su negocio y qué conviene atender primero. De Beacon Labs, por escrito y sin llamadas de ventas.",
+    links: [{ label: "Ver el Full Signal Check de $49", href: "https://beaconlabs.ai/signal-check/full", external: true }],
+  },
+  {
+    step: "Paso 3",
+    label: "Opciones principales",
+    title: "Profundice cuando esté listo",
+    body: "Elija la opción que se ajuste al trabajo que tiene por delante. Cada condición aparece en la página antes de pagar.",
+    links: [
+      { label: "The Watch — membresía anual", href: "/es/the-watch" },
+      { label: "Sesión de trabajo de $297", href: "https://beaconlabs.ai/working-session/", external: true },
+    ],
+  },
+];
+
 function LadderAction({ link }: { link: LadderLink }) {
   if (link.external) {
     return <a className="fdl-link" href={link.href} rel="noopener noreferrer" target="_blank">{link.label} <ArrowUpRight aria-hidden="true" size={15} /></a>;
@@ -51,15 +81,17 @@ function LadderAction({ link }: { link: LadderLink }) {
   return <Link className="fdl-link" href={link.href}>{link.label} <ArrowRight aria-hidden="true" size={15} /></Link>;
 }
 
-export default function FrontDoorLadder({ briefHref = "#free-brief", headingLevel = "h2" }: { briefHref?: string; headingLevel?: "h2" | "h3" }) {
+export default function FrontDoorLadder({ briefHref = "#free-brief", headingLevel = "h2", lang = "en" }: { briefHref?: string; headingLevel?: "h2" | "h3"; lang?: "en" | "es" }) {
+  const es = lang === "es";
+  const steps = es ? STEPS_ES : STEPS;
   const Heading = headingLevel;
   return (
     <section aria-labelledby="front-door-ladder-heading" className="front-door-ladder" id="start-here">
       <div className="container">
-        <p className="fdl-eyebrow">Start here · Three steps</p>
-        <Heading className="fdl-heading" id="front-door-ladder-heading">Start free, then go only as far as the work asks.</Heading>
+        <p className="fdl-eyebrow">{es ? "Empiece aquí · Tres pasos" : "Start here · Three steps"}</p>
+        <Heading className="fdl-heading" id="front-door-ladder-heading">{es ? "Empiece gratis y avance solo hasta donde su trabajo se lo pida." : "Start free, then go only as far as the work asks."}</Heading>
         <ol className="fdl-grid">
-          {STEPS.map((s) => (
+          {steps.map((s) => (
             <li className="fdl-card" key={s.step}>
               <p className="fdl-step"><span>{s.step}</span> · {s.label}</p>
               <h3 className="fdl-title">{s.title}</h3>

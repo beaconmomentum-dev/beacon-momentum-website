@@ -119,3 +119,43 @@ export const ORDERS_CLOSED_MESSAGE =
 
 export const REGISTRATION_CLOSED_MESSAGE =
   "Registration isn't open right now. Write to support@beaconmomentum.com and I'll save you a seat.";
+
+
+export const ES_NO_AI_SLOP = {
+  heading: "Sin contenido basura de IA.",
+  lead:
+    "Soy un emprendedor independiente que trabaja desde un laboratorio doméstico en la ladera de una montaña. Uso la IA para apoyar la producción, pero el contenido es 100% genuino. Mi rostro es mío. Mi voz es mía y apruebo cada palabra.",
+  avatar:
+    "Cuando me ve en video, es mi propio rostro como avatar digital, con una versión digital de mi propia voz, diciendo palabras que yo escribí y aprobé.",
+  signature: "Bob Burr",
+} as const;
+
+export const ES_HOME_LAB_TERMS = [
+  "Vendedor: Beacon Momentum LLC (empresa de Wyoming). Se cobra una sola vez, en dólares estadounidenses.",
+  "Reembolso: 14 días desde la compra del paquete, reembolso completo, escribiendo a support@beaconmomentum.com. Como The Watch está incluido dentro del paquete, un reembolso del paquete también finaliza ese acceso a The Watch.",
+  "The Watch: se incluye únicamente porque usted eligió el paquete. No se renueva automáticamente a menos que usted elija esa opción por separado.",
+  "Nada premarcado. No se agrega ningún otro producto, membresía ni título de Digital Grandpa en el pago.",
+  "Solo con fines educativos. No constituye asesoría financiera, legal, fiscal ni de seguridad. No se prometen ingresos ni resultados.",
+  "Divulgación de socios: si un socio le presentó esta oferta, puede ganar una comisión a través de Trusted Internet Marketing, una marca de Beacon. Esto no cambia su precio.",
+  "Ventana de la oferta: abierta hasta el jueves 28 de enero de 2027 a las 11:59 p. m. ET. Sin temporizadores de cuenta regresiva.",
+] as const;
+
+export const ES_HOME_LAB_WATCH_TERMS =
+  "The Watch es la membresía anual de Beacon, con sus propios términos en beaconmomentum.com/es/the-watch. Está incluida en un paquete únicamente cuando usted elige ese paquete. No se renueva automáticamente a menos que usted elija esa opción por separado. Nada en esta página agrega The Watch por sí solo, y nada viene premarcado.";
+
+export const ES_LAB_READINESS_PROMPTS = [
+  { title: "Nombre el trabajo", prompt: "¿Cuál es la única tarea concreta con la que desea que este laboratorio le ayude?" },
+  { title: "Dimensione bien el equipo", prompt: "¿Cuál es la configuración más pequeña que puede realizar ese trabajo?" },
+  {
+    title: "Primero en local, modelos de frontera con propósito",
+    prompt: "¿Qué permanece en su propia máquina y qué rentaría con un propósito definido?",
+  },
+  { title: "Verifique antes de entregar", prompt: "¿Cómo verificará el trabajo antes de que otra persona dependa de él?" },
+  {
+    title: "Sea dueño de su método",
+    prompt: "¿Qué seguirá haciendo de la misma manera la próxima semana, manteniendo su propio criterio al mando?",
+  },
+] as const;
+
+export const ES_ORDERS_CLOSED_MESSAGE =
+  "El Home-Lab Pack acepta pedidos a partir del jueves 14 de enero de 2027 a las 7:00 p. m. ET y permanece abierto hasta el 28 de enero de 2027. No se ofrece junto con la tarifa actual de The Watch.";
