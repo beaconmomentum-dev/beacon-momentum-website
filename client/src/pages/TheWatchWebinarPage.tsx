@@ -14,7 +14,8 @@ import {
   ES_WEBINAR,
   ES_WEBINAR_FAQ,
 } from "@shared/watchWebinarSpanishCopy";
-import { WATCH_WEBINAR_ES_METADATA, type WatchLanguage } from "@shared/watchWebinarSpanish";
+import { WATCH_WEBINAR_ES_METADATA,
+  WATCH_WEBINAR_ES_PATH, type WatchLanguage } from "@shared/watchWebinarSpanish";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { usePageMeta } from "@/hooks/usePageMeta";
