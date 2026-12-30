@@ -366,7 +366,7 @@ export function SpanishHomePage() {
                 style={{ color: "var(--beacon-charcoal)", fontWeight: 700, textUnderlineOffset: "0.2rem" }}
                 target="_blank"
               >
-                paquete digital de siete libros por $175.42
+                paquete digital de siete libros por $99 (valor de lista: $175.42)
               </a>{" "}
               incluye los siete, y cada volumen también está disponible por separado. Las condiciones están en la página de Digital Grandpa antes de que usted pague.
             </p>
