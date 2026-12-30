@@ -47,7 +47,7 @@ describe("Spanish community commitment copy", () => {
     expect(metadata).toContain(`"/the-watch/webinar": {
     title: "The Watch Webinar",
     description:
-      "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. A Spanish webinar is coming.",
+      WATCH_WEBINAR_EN_DESCRIPTION,
   }`);
   });
 });

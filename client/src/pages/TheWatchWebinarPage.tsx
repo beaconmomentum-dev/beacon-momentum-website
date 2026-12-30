@@ -16,6 +16,7 @@ import {
 } from "@shared/watchWebinarSpanishCopy";
 import { WATCH_WEBINAR_ES_METADATA,
   WATCH_WEBINAR_ES_PATH, type WatchLanguage } from "@shared/watchWebinarSpanish";
+import { WATCH_WEBINAR_EN_DESCRIPTION } from "@shared/watchWebinarMetadata";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -38,6 +39,7 @@ import {
   WATCH_WEBINAR_PAYMENT_LINE,
 } from "@shared/watchWebinarOffer";
 import SpanishCommunityCommitment from "@/components/SpanishCommunityCommitment";
+import WebinarPlayerWithOverlays from "@/components/WebinarPlayerWithOverlays";
 
 const C = {
   deep: "#071523",
@@ -85,7 +87,7 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
         }
       : {
           title: "The Watch Webinar",
-          description: "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. A Spanish webinar is coming.",
+          description: WATCH_WEBINAR_EN_DESCRIPTION,
           url: "/the-watch/webinar",
         },
   );
@@ -231,6 +233,7 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
               trackWatchWebinarFunnelEvent(WATCH_WEBINAR_FUNNEL_EVENTS.videoComplete);
             }} />
           ) : videoUrl ? (
+            <WebinarPlayerWithOverlays lang={es ? "es" : "en"}>
             <video
               controls
               playsInline
@@ -256,6 +259,7 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
                 {es ? ES_WEBINAR.openRecording : "Open the webinar recording"}
               </a>
             </video>
+            </WebinarPlayerWithOverlays>
           ) : (
             <div>
               <img
