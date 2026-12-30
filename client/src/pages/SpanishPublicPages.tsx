@@ -1,3 +1,4 @@
+import WatchClassEntry from "@/components/WatchClassEntry";
 /**
  * Staged Spanish public pages for Beacon Momentum (/es, /es/the-watch,
  * /es/about, /es/contact, /es/field-guides, /es/home-lab-pack,
@@ -741,15 +742,15 @@ export function SpanishTheWatchPage() {
               <div style={{ marginTop: "2.5rem" }}>
                 <WatchFieldLabel>Clases incluidas</WatchFieldLabel>
                 <p style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "1rem 0 0" }}>
-                  Seis clases en video forman parte de The Watch. Cinco ya están listas:
+                  Seis clases en video forman parte de The Watch. Las seis ya están listas:
                 </p>
                 <ul style={{ color: "rgba(22,36,51,0.78)", fontSize: "1rem", lineHeight: 1.7, margin: "0.85rem 0 0", paddingLeft: "1.2rem" }}>
-                  <li>Build Your Own Backtesting Bot: disponible ahora (en inglés)</li>
-                  <li>One Week, One Offer: disponible ahora (en inglés)</li>
+                  <WatchClassEntry classKey="buildYourOwnBacktestingBot" lang="es" />
+                  <WatchClassEntry classKey="oneWeekOneOffer" lang="es" />
                   <li>AI at Work Without Losing Your Judgment: disponible ahora, en inglés y en español</li>
                   <li>The Transition Map: Starting Over With a Plan: disponible ahora, en inglés y en español</li>
                   <li>Be Found and Trusted Online: disponible ahora, en inglés y en español</li>
-                  <li>Your One-Person Operating System: disponible en enero</li>
+                  <WatchClassEntry classKey="operatingSystem" lang="es" />
                 </ul>
               </div>
             </div>

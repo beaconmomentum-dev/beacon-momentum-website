@@ -40,11 +40,6 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description:
       "Learn how Beacon Momentum helps people and organizations make a clearer next move with AI—through useful practice, plain language, and human judgment. Language should not be the barrier to getting started.",
   },
-  "/ai-workflow-release-readiness-kit": {
-    title: "AI Workflow Release Readiness Kit",
-    description:
-      "A self-guided field-test kit for defining the boundaries, acceptance checks, evidence, and recovery path of one recurring AI workflow.",
-  },
   "/cookies": {
     title: "Cookie Policy",
     description:
@@ -578,11 +573,6 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     title: "Beacon Pathfinder Assessment",
     description:
       "A career transition self assessment from Beacon Momentum. Find a clearer path and a practical next step.",
-  },
-  "/practical-ai-skills": {
-    title: "Practical AI Skills",
-    description:
-      "Practical AI skills for adults: learn to check AI output, keep human judgment visible, and choose a useful next step.",
   },
   "/manifesto": {
     title: "Manifesto",

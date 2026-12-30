@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { lazy, Suspense, useEffect } from "react";
 import { installPartnerRefTracking } from "@/lib/partnerRef";
-import { Route, Switch, useLocation, useParams } from "wouter";
+import { Redirect, Route, Switch, useLocation, useParams } from "wouter";
 import { useRouteMetadata } from "@/hooks/usePageMeta";
 import { useWatchSpanishEnabled } from "@/lib/watchLanguage";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -100,14 +100,8 @@ const DigitalRampUpFieldNotePage = lazy(
 );
 const ManifestoPage = lazy(() => import("@/pages/ManifestoPage"));
 const ManifestoQAPage = lazy(() => import("@/pages/ManifestoQAPage"));
-const PracticalAISkillsPage = lazy(
-  () => import("@/pages/PracticalAISkillsPage"),
-);
 const ModelRumorLiteracyPage = lazy(
   () => import("@/pages/ModelRumorLiteracyPage"),
-);
-const AIWorkflowReleaseReadinessKitPage = lazy(
-  () => import("@/pages/AIWorkflowReleaseReadinessKitPage"),
 );
 const StormNavigatorsGuidePage = lazy(
   () => import("@/pages/StormNavigatorsGuidePage"),
@@ -287,7 +281,8 @@ function Router() {
         path="/digital-grandpa/library"
         component={DigitalGrandpaLibraryPage}
       />
-      <Route path="/practical-ai-skills" component={PracticalAISkillsPage} />
+      <Route path="/practical-ai-skills"><Redirect to="/the-watch" replace /></Route>
+      <Route path="/es/practical-ai-skills"><Redirect to="/es/the-watch" replace /></Route>
       <Route
         path="/labs/the-model-rumor-is-not-the-model"
         component={ModelRumorLiteracyPage}
@@ -296,10 +291,8 @@ function Router() {
         path="/storm-navigators-guide"
         component={StormNavigatorsGuidePage}
       />
-      <Route
-        path="/ai-workflow-release-readiness-kit"
-        component={AIWorkflowReleaseReadinessKitPage}
-      />
+      <Route path="/ai-workflow-release-readiness-kit"><Redirect to="/ReadinessMap" replace /></Route>
+      <Route path="/es/ai-workflow-release-readiness-kit"><Redirect to="/ReadinessMap" replace /></Route>
       <Route path="/start" component={StarterPackPage} />
       <Route path="/ReadinessMap" component={ReadinessMapPage} />
       <Route path="/readiness-map" component={ReadinessMapPage} />

@@ -40,9 +40,9 @@ export const SPANISH_COMMUNITY_COPY = {
   watchSpanish:
     "Si habla español, este año de práctica también es para usted. El idioma no debería ser la barrera.",
   watchStatus:
-    "Three Watch classes are available in English and Spanish: AI at Work Without Losing Your Judgment, The Transition Map, and Be Found and Trusted Online.",
+    "Six Watch classes are available in English and Spanish: Build Your Own Backtesting Bot, One Week, One Offer, Your One-Person Operating System, AI at Work Without Losing Your Judgment, The Transition Map, and Be Found and Trusted Online.",
   watchStatusSpanish:
-    "Tres clases de The Watch están disponibles en inglés y en español: AI at Work Without Losing Your Judgment, The Transition Map y Be Found and Trusted Online.",
+    "Seis clases de The Watch están disponibles en inglés y en español: Build Your Own Backtesting Bot, One Week, One Offer, Your One-Person Operating System, AI at Work Without Losing Your Judgment, The Transition Map y Be Found and Trusted Online.",
   watchStatusLink: "Watch the Spanish webinar",
   watchStatusLinkSpanish: "Vea el webinar en español",
   watchFaqQuestion: "Can Spanish-speaking members take part?",

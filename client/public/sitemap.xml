@@ -145,11 +145,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://beaconmomentum.com/practical-ai-skills</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://beaconmomentum.com/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -187,11 +182,6 @@
   <url>
     <loc>https://beaconmomentum.com/labs/the-model-rumor-is-not-the-model</loc>
     <lastmod>2026-10-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://beaconmomentum.com/ai-workflow-release-readiness-kit</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
