@@ -95,7 +95,7 @@ function PaymentForm({ email, subscriptionId, es }: { email: string; subscriptio
 
   return (
     <form onSubmit={submit} style={{ display: "grid", gap: "1.25rem" }}>
-      <PaymentElement options={{ layout: "tabs" }} />
+      <PaymentElement options={{ layout: "tabs", wallets: { applePay: "auto", googlePay: "auto", link: "never" } }} />
       {error && <p role="alert" style={{ margin: 0, color: "#F4B7A3", lineHeight: 1.55 }}>{error}</p>}
       <button
         type="submit"
