@@ -123,25 +123,25 @@ export const WATCH_WEBINAR_ES_METADATA = {
     title: "Acerca de Beacon Momentum",
     description:
       "Conozca cómo Beacon Momentum y Bob Burr ayudan a personas y organizaciones a avanzar con IA sin perder su propio criterio.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   contact: {
     title: "Contacto — Beacon Momentum",
     description:
       "Escriba al equipo de soporte de Beacon Momentum sobre The Watch, el webinar, facturación o privacidad.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   assessment: {
     title: "Pathfinder Assessment en español",
     description:
       "Responda cinco preguntas directas para identificar en cuál de los cinco caminos de Beacon conviene empezar.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   fieldGuides: {
     title: "Guías de campo — Beacon Momentum",
     description:
       "Resumen en español de los cinco caminos de Beacon Momentum: Life, Work, Venture, Systems y Labs.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   homeLabPack: {
     title: "DIY Home Lab y construir agentes de forma segura",
@@ -203,6 +203,18 @@ export function watchSpanishMetadataFor(pathname: string) {
       return WATCH_WEBINAR_ES_METADATA.home;
     case "/es/the-watch":
       return WATCH_WEBINAR_ES_METADATA.theWatch;
+    case "/es/the-watch/checkout":
+      return {
+        title: "Inscripción segura en The Watch",
+        description: "Complete su inscripción anual segura en The Watch.",
+        robots: "noindex, follow",
+      };
+    case "/es/the-watch/confirmation":
+      return {
+        title: "Confirmación de inscripción en The Watch",
+        description: "Confirmación y siguientes pasos de su inscripción anual a The Watch.",
+        robots: "noindex, follow",
+      };
     case "/es/about":
       return WATCH_WEBINAR_ES_METADATA.about;
     case "/es/contact":
@@ -240,6 +252,30 @@ export function watchSpanishMetadataFor(pathname: string) {
   }
 }
 
+const SPANISH_ROBOTS_ALIGNED_ROUTES = [
+  "/es/about",
+  "/es/contact",
+  "/es/assessment",
+  "/es/field-guides",
+  "/es/the-watch/checkout",
+  "/es/the-watch/confirmation",
+  "/es/home-lab-pack",
+  "/es/home-lab-pack/confirmation",
+  "/es/home-lab-webinar/worksheet",
+  "/es/partners/watch",
+  WATCH_WEBINAR_CONFIRMATION_ES_PATH,
+] as const;
+
+/** Keeps rendered robots consistent with the server for these enabled Spanish pages. */
+export function spanishRenderedRobots(pathname: string): string | undefined {
+  const path = cleanPath(pathname);
+  if (!(SPANISH_ROBOTS_ALIGNED_ROUTES as readonly string[]).includes(path)) return undefined;
+  if (typeof document === "undefined") return undefined;
+  const enabled =
+    document.querySelector(`meta[name="${WATCH_WEBINAR_SPANISH_META_NAME}"]`)?.getAttribute("content") === "on";
+  return enabled ? watchSpanishMetadataFor(path)?.robots : undefined;
+}
+
 export const WATCH_HREFLANG_LINKS = [
   { hreflang: "en", href: "https://beaconmomentum.com/the-watch/webinar" },
   { hreflang: "es", href: "https://beaconmomentum.com/es/the-watch/webinar" },
@@ -254,8 +290,24 @@ export function isWatchWebinarLanguagePairPath(pathname: string): boolean {
 export const WATCH_SITEMAP_ES_ENTRY =
   "  <url>\n    <loc>https://beaconmomentum.com/es/the-watch/webinar</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n";
 
-/** Adds the Spanish webinar page to the sitemap once, only when asked. */
+/** Adds published Spanish pages to the sitemap once, only when asked. */
 export function withSpanishSitemapEntry(xml: string): string {
-  if (xml.includes("<loc>https://beaconmomentum.com/es/the-watch/webinar</loc>")) return xml;
-  return xml.replace("</urlset>", WATCH_SITEMAP_ES_ENTRY + "</urlset>");
+  let entries = "";
+  if (!xml.includes("<loc>https://beaconmomentum.com/es/the-watch/webinar</loc>")) {
+    entries += WATCH_SITEMAP_ES_ENTRY;
+  }
+  for (const en of ["/about", "/contact", "/assessment", "/field-guides"]) {
+    const english = `<loc>https://beaconmomentum.com${en}</loc>`;
+    const spanish = `<loc>https://beaconmomentum.com/es${en}</loc>`;
+    if (!xml.includes(english) || xml.includes(spanish)) continue;
+    const block = Array.from(xml.matchAll(/<url>([\s\S]*?)<\/url>/g)).find((match) => match[1].includes(english));
+    const changefreq = block?.[1].match(/<changefreq>(.*?)<\/changefreq>/)?.[1] ?? "monthly";
+    const priority = block?.[1].match(/<priority>(.*?)<\/priority>/)?.[1];
+    entries +=
+      "  <url>\n    " + spanish + "\n    <changefreq>" + changefreq + "</changefreq>\n" +
+      (priority ? "    <priority>" + priority + "</priority>\n" : "") +
+      "  </url>\n";
+  }
+  if (!entries) return xml;
+  return xml.replace("</urlset>", () => entries + "</urlset>");
 }

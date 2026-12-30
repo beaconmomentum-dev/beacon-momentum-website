@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect } from "react";
+import { spanishRenderedRobots } from "@shared/watchWebinarSpanish";
 import {
   BEACON_SITE_NAME,
   DEFAULT_SOCIAL_IMAGE,
@@ -51,7 +52,10 @@ function applyDocumentMetadata({ title, description, image, url, type = "website
 
   document.title = fullTitle;
   setMeta("description", description, "name");
-  setMeta("robots", robots || fallbackRobots, "name");
+  // The browser receives the runtime Spanish flag through a server-written meta
+  // tag. Without it, shared route lookup treats enabled Spanish pages as unknown.
+  const spanishRobots = spanishRenderedRobots(path);
+  setMeta("robots", spanishRobots || robots || fallbackRobots, "name");
 
   setMeta("og:site_name", BEACON_SITE_NAME);
   setMeta("og:type", type);
