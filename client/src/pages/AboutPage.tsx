@@ -5,6 +5,7 @@ import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
 import LightSongs from "@/components/LightSongs";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import SpanishCommunityCommitment from "@/components/SpanishCommunityCommitment";
 
 const commitmentsEn = [
   {
@@ -230,6 +231,8 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <SpanishCommunityCommitment id="about-english-and-spanish" tone="light" variant="about" />
 
         <section className="about-paths">
           <div className="container about-split">

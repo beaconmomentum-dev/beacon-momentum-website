@@ -6,6 +6,7 @@
 import { Link, useLocation } from "wouter";
 import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import { BEACON_BUSINESS_LINE } from "@shared/businessIdentity";
+import { SPANISH_COMMUNITY_COPY, SPANISH_COMMUNITY_HOME_HREF } from "@shared/spanishCommunityCopy";
 
 const COMPANY_LINE = BEACON_BUSINESS_LINE;
 const COMPANY_NAME = "Beacon Momentum LLC";
@@ -246,6 +247,18 @@ export default function SharedFooter({ lang }: { lang?: "en" | "es" } = {}) {
             {es
               ? "La práctica de Bob Burr para personas y organizaciones en transición: use la IA donde ayuda y mantenga su propio criterio."
               : "Bob Burr’s practice for people and organizations in transition: use AI where it helps, and keep your own judgment."}
+          </p>
+          <p style={{
+            fontFamily: "'Lora', Georgia, serif",
+            fontWeight: 400, fontSize: "0.95rem",
+            color: "rgba(250,248,244,0.72)",
+            lineHeight: 1.6,
+            maxWidth: "560px",
+            marginTop: "0.75rem",
+          }}>
+            <a href={es ? "/es" : SPANISH_COMMUNITY_HOME_HREF} style={{ color: "rgba(250,248,244,0.72)", textDecoration: "underline", textUnderlineOffset: "0.2rem" }}>
+              {SPANISH_COMMUNITY_COPY.footerLine}
+            </a>
           </p>
         </div>
 

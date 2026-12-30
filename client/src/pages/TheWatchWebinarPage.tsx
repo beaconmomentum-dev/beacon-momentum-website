@@ -36,6 +36,7 @@ import {
   WATCH_WEBINAR_FOLLOW_THROUGH_LINE,
   WATCH_WEBINAR_PAYMENT_LINE,
 } from "@shared/watchWebinarOffer";
+import SpanishCommunityCommitment from "@/components/SpanishCommunityCommitment";
 
 const C = {
   deep: "#071523",
@@ -51,7 +52,7 @@ const APPROVED_THUMBNAIL = "/images/the-watch-webinar/what-do-you-do-now-1280x72
 export default function TheWatchWebinarPage() {
   const [location] = useLocation();
   const spanishEnabled = useWatchSpanishEnabled();
-  const isSpanishRoute = location.replace(/\/+$/, "") === "/es/the-watch/webinar";
+  const isSpanishRoute = location.replace(/\/+$/, "") === WATCH_WEBINAR_ES_PATH;
   const lang: WatchLanguage = spanishEnabled && isSpanishRoute ? "es" : "en";
   useDocumentLanguage(lang);
 
@@ -62,7 +63,7 @@ export default function TheWatchWebinarPage() {
     if (params.get("lang") !== "es") return;
     params.delete("lang");
     const query = params.toString();
-    window.location.replace("/es/the-watch/webinar" + (query ? "?" + query : ""));
+    window.location.replace(WATCH_WEBINAR_ES_PATH + (query ? "?" + query : ""));
   }, [spanishEnabled, isSpanishRoute]);
 
   if (isSpanishRoute && !spanishEnabled) {
@@ -83,7 +84,7 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
         }
       : {
           title: "The Watch Webinar",
-          description: "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year.",
+          description: "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. A Spanish webinar is coming.",
           url: "/the-watch/webinar",
         },
   );
@@ -310,6 +311,7 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
           </section>
         )}
         {es && <SpanishPolicyLinks />}
+        {!es && <SpanishCommunityCommitment id="webinar-english-and-spanish" tone="webinar" variant="webinar" />}
       </article>
       <SharedFooter lang={lang} />
     </main>
