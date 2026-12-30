@@ -3,6 +3,7 @@
  * Always $997 annual membership. Optional DIY upgrades are mutually exclusive.
  * Uses the standard annual Watch price only.
  */
+import { WATCH_WEBINAR_RETURN_TIER_KEY } from "@shared/watchWebinarLabLinks";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { loadStripe, type StripeElementsOptions } from "@stripe/stripe-js";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -101,6 +102,12 @@ function PaymentForm({
     }
 
     const returnUrl = `${window.location.origin}${confirmationPath}`;
+    // Remembers which materials to link to if the payment redirects away and back.
+    try {
+      sessionStorage.setItem(WATCH_WEBINAR_RETURN_TIER_KEY, JSON.stringify({ subscriptionId, tier }));
+    } catch {
+      // The confirmation page can also identify the tier from the payment amount.
+    }
     const result = await stripe.confirmPayment({
       elements,
       confirmParams: { return_url: returnUrl, receipt_email: email },

@@ -10,6 +10,7 @@ import { ES_CONFIRMATION } from "@shared/watchWebinarSpanishCopy";
 import type { WatchLanguage } from "@shared/watchWebinarSpanish";
 import NoAiSlopNotice from "@/components/NoAiSlopNotice";
 import { trpc } from "@/lib/trpc";
+import { tierFromConfirmationAmount, watchWebinarLabLinks, WATCH_WEBINAR_RETURN_TIER_KEY } from "@shared/watchWebinarLabLinks";
 
 const C = {
   deep: "#071523",
@@ -39,6 +40,7 @@ function WatchWebinarConfirmationContent({ testMode, lang }: { testMode: boolean
     ? trpc.watchWebinarTestCheckout.publicConfig.useQuery(undefined, { retry: false, refetchOnWindowFocus: false })
     : trpc.watchWebinarCheckout.publicConfig.useQuery(undefined, { retry: false, refetchOnWindowFocus: false });
   const [state, setState] = useState<ConfirmationState>("loading");
+  const [tier, setTier] = useState<string | null>(null);
   const stripePromise = useMemo(
     () => (config.data?.publishableKey ? loadStripe(config.data.publishableKey) : null),
     [config.data?.publishableKey],
@@ -55,7 +57,8 @@ function WatchWebinarConfirmationContent({ testMode, lang }: { testMode: boolean
       }
       if (!returnSecret) {
         const stored = sessionStorage.getItem("watch_webinar_checkout_confirmation");
-        const parsed = stored ? (JSON.parse(stored) as { status?: string }) : null;
+        const parsed = stored ? (JSON.parse(stored) as { status?: string; tier?: string }) : null;
+        setTier(typeof parsed?.tier === "string" ? parsed.tier : null);
         setState(parsed?.status === "succeeded" ? "succeeded" : parsed?.status === "processing" ? "processing" : "unavailable");
         return;
       }
@@ -70,6 +73,15 @@ function WatchWebinarConfirmationContent({ testMode, lang }: { testMode: boolean
         setState("failed");
         return;
       }
+      let returnTier: string | null = null;
+      try {
+        const raw = sessionStorage.getItem(WATCH_WEBINAR_RETURN_TIER_KEY);
+        const saved = raw ? (JSON.parse(raw) as { tier?: string }) : null;
+        returnTier = typeof saved?.tier === "string" ? saved.tier : null;
+      } catch {
+        returnTier = null;
+      }
+      setTier(tierFromConfirmationAmount(result.paymentIntent?.amount, result.paymentIntent?.currency) ?? returnTier);
       setState(
         result.paymentIntent?.status === "succeeded"
           ? "succeeded"
@@ -116,6 +128,7 @@ function WatchWebinarConfirmationContent({ testMode, lang }: { testMode: boolean
           ? { title: ES_CONFIRMATION.failedTitle, body: ES_CONFIRMATION.failedBody }
           : { title: ES_CONFIRMATION.unavailableTitle, body: ES_CONFIRMATION.unavailableBody };
   const copy = es ? spanishCopy : englishCopy;
+  const labLinks = state === "succeeded" || state === "processing" ? watchWebinarLabLinks(tier, es) : [];
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "radial-gradient(circle at 78% 15%, rgba(212,169,77,0.14), transparent 25%), #071523", color: C.cream, fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
@@ -128,6 +141,25 @@ function WatchWebinarConfirmationContent({ testMode, lang }: { testMode: boolean
             {copy.title}
           </h1>
           <p style={{ margin: "1.5rem 0 0", color: C.mist, lineHeight: 1.8, fontSize: "1.02rem" }}>{copy.body}</p>
+          {labLinks.length > 0 && (
+            <div data-testid="buyer-lab-links" style={{ marginTop: "1.75rem", paddingTop: "1.5rem", borderTop: "1px solid " + C.line }}>
+              <h2 style={{ margin: 0, fontFamily: "Georgia, serif", fontWeight: 500, fontSize: "1.5rem" }}>
+                {es ? "Sus laboratorios" : "Your labs"}
+              </h2>
+              <p style={{ margin: "0.75rem 0 1rem", color: C.mist, lineHeight: 1.7 }}>
+                {es
+                  ? "Active primero su acceso con el correo electrónico que le enviaremos. Después inicie sesión en Beacon Community con el correo electrónico que usó para su compra."
+                  : "First activate your access using the email we will send you. Then sign in to Beacon Community with the email you used for your purchase."}
+              </p>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "0.75rem" }}>
+                {labLinks.map((link) => (
+                  <a key={link.href} href={link.href} style={{ background: C.amber, color: C.deep, padding: "0.8rem 1.1rem", textDecoration: "none", fontWeight: 700 }}>
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
           <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "2rem" }}>
             {(state === "failed" || state === "unavailable") && (
               <Link
@@ -144,6 +176,11 @@ function WatchWebinarConfirmationContent({ testMode, lang }: { testMode: boolean
               {es ? ES_CONFIRMATION.contactSupport : "Contact support"}
             </a>
           </div>
+          <p style={{ margin: "1.75rem 0 0", fontSize: "0.85rem" }}>
+            <a href={es ? "/es/privacy" : "/privacy"} style={{ color: C.mist }}>
+              {es ? "Privacidad" : "Privacy"}
+            </a>
+          </p>
         </section>
       </main>
       <div style={{ padding: "0 1.25rem 2rem" }}>
