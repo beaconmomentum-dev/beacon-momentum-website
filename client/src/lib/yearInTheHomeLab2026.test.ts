@@ -104,8 +104,8 @@ describe("2026 home-lab letter", () => {
       "https://beaconmomentum.com/readiness-map",
       "https://beaconmomentum.com/readiness-map",
     ]);
-    expect(hrefs("Porch Light founding-year package")).toEqual([
-      "https://digitalgrandpa.org/founding-year",
+    expect(hrefs("Porch Light digital bundle")).toEqual([
+      "https://digitalgrandpa.org/books.html#digital-bundle",
     ]);
     expect(hrefs("Beacon Labs")).toEqual(["https://beaconlabs.ai/"]);
     expect(hrefs("Beacon Trading")).toEqual(["https://beacontrading.ai/"]);
