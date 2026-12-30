@@ -1,3 +1,4 @@
+import { WATCH_WEBINAR_EN_DESCRIPTION } from "./watchWebinarMetadata";
 import { BRIEFING_DOWNLOADS } from "./briefingDownloads";
 import { watchRateAt } from "./watchRate";
 import { getFieldNote, getSignalArticle } from "./seoCatalog";
@@ -509,7 +510,7 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/the-watch/webinar": {
     title: "The Watch Webinar",
     description:
-      "Watch the approved Beacon Momentum webinar, then enroll in The Watch annual membership at $997 for the year. A Spanish webinar is coming.",
+      WATCH_WEBINAR_EN_DESCRIPTION,
   },
   "/partners/watch": {
     title: "Watch webinar partner earnings",
