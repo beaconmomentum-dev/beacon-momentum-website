@@ -411,6 +411,13 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "If a job has ended, a business has closed, or a long season of your life has come to a finish, you may find yourself asking a question that is hard to say out loud: who am I now?",
     type: "article",
   },
+  "/signal/helping-local-businesses-get-found-online": {
+    title: "Helping Local Businesses Get Found Online",
+    description:
+      "Seven questions for offering or choosing a monthly website service: content approval, fees, control of the site, and how to cancel.",
+    type: "article",
+    image: `${BEACON_SITE_URL}/images/editorial/hero-helping-local-businesses-get-found-online-1200x630.webp`,
+  },
   "/signal/a-small-honest-start": {
     title: "A Small, Honest Start",
     description:

@@ -202,6 +202,7 @@ function Router() {
       <Route path="/path/:pillar" component={PillarSharePage} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/digital-grandpa" component={DigitalGrandpaPage} />
+      <Route path="/signal/watch-brief-digital-landlord"><Redirect to="/signal/helping-local-businesses-get-found-online" replace /></Route>
       <Route path="/signal/:slug" component={BlogArticlePage} />
       <Route path="/signal" component={BlogPage} />
       <Route path="/blog/:slug" component={LegacyBlogArticleRedirect} />
