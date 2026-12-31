@@ -1,4 +1,4 @@
-There is an old form of fraud called check kiting. It works like this. You write a check from an account with insufficient funds and deposit it in another account at a different bank. Before the first bank discovers the check is worthless, you write another check from the second account back to the first. You keep the paper moving. As long as the checks are in transit, both accounts appear solvent. The moment the music stops, the moment one bank clears a check before the next one arrives, the entire structure collapses.
+There is an old form of deception called check kiting. It works like this. You write a check from an account with insufficient funds and deposit it in another account at a different bank. Before the first bank discovers the check is worthless, you write another check from the second account back to the first. You keep the paper moving. As long as the checks are in transit, both accounts appear solvent. The moment the music stops, the moment one bank clears a check before the next one arrives, the entire structure collapses.
 
 It is illegal. People go to prison for it. And it bears an uncomfortable resemblance to the way three trillion dollars in AI investment is currently structured.
 
@@ -14,7 +14,7 @@ This is not illegal. The investments are real. The products are real. The compan
 
 Now, what does this mean if you are building a business?
 
-The lesson is not that AI is a fraud. It is not. The technology is real. The productivity gains are documented. The adoption curve is steeper than anything since the internet. A new academic paper published this month confirms that generative AI increased productivity for most workers regardless of education level or contract type. The IMF projects AI will affect forty percent of global jobs, but new data shows AI-related hiring is outpacing displacement, not the other way around.
+The lesson is not that AI is a scam. It is not. The technology is real. The productivity gains are documented. The adoption curve is steeper than anything since the internet. A new academic paper published this month confirms that generative AI increased productivity for most workers regardless of education level or contract type. The IMF projects AI will affect forty percent of global jobs, but new data shows AI-related hiring is outpacing displacement, not the other way around.
 
 The technology works. The question is whether the financial structure supporting it will hold.
 

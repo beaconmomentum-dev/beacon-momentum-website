@@ -134,7 +134,7 @@ const AUGUST_ARTICLE_DRAFTS = [
     heroImage: "/images/signal-series/02-ai-check-kite-neutral-poster.jpg",
     featured: true,
     body: `<div style="width:100%;background:#0a0a0a;border-radius:2px;overflow:hidden;margin-bottom:1.5rem"><video controls playsinline preload="metadata" poster="/images/signal-series/02-ai-check-kite-neutral-poster.jpg" aria-label="The AI Check Kite — When the Music Stops" style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0a0a0a"><source src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663026807979/EUQjRypMMRNbFwEA.mp4" type="video/mp4">Your browser does not support embedded video. <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310419663026807979/EUQjRypMMRNbFwEA.mp4">Watch the video directly.</a></video></div>
-<p class="beacon-article-lede">On Monday, Forbes published two separate analyses reaching the same conclusion: the financial structure supporting AI investment bears an uncomfortable resemblance to check kiting — an old form of fraud where insufficient funds are juggled between accounts to create the illusion of solvency.</p>
+<p class="beacon-article-lede">On Monday, Forbes published two separate analyses reaching the same conclusion: the financial structure supporting AI investment bears an uncomfortable resemblance to check kiting — an old form of deception where insufficient funds are juggled between accounts to create the illusion of solvency.</p>
 <p>The numbers:</p>
 <ul>
 <li>$600 billion in on-balance-sheet AI infrastructure commitments from Alphabet, Amazon, Meta, and Microsoft</li>
@@ -144,7 +144,7 @@ const AUGUST_ARTICLE_DRAFTS = [
 <li>Nvidia and OpenAI sit at the center of this web</li>
 </ul>
 <p>The revenue to support these commitments does not exist yet.</p>
-<p>I am not telling you AI is a fraud. It is not. The technology works. The productivity gains are real. The adoption curve is steeper than anything since the internet.</p>
+<p>I am not telling you AI is a scam. It is not. The technology works. The productivity gains are real. The adoption curve is steeper than anything since the internet.</p>
 <p>But the financial structure supporting it is fragile. And if you are building a business on top of these platforms, that fragility matters to you more than it matters to the investors writing the checks.</p>
 <p>When the dot-com bubble burst in 2000, the fiber-optic cables stayed in the ground. The internet kept working. The companies that built the cables went bankrupt. Every business wired exclusively to those companies had to scramble.</p>
 <p>The same pattern is forming now.</p>
