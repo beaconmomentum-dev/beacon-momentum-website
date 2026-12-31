@@ -48,6 +48,7 @@ interface ArticleContent {
   date: string;
   featured?: boolean;
   heroImage?: string; // optional hero image shown below the article header
+  heroImageAlt?: string; // optional descriptive alt text; defaults to the article title
   audioSrc?: string; // optional MP3 audio narration for the Listen button
   body: string; // HTML string for article body
   category?: string; // Optional category label
@@ -2897,6 +2898,7 @@ export default function BlogArticlePage() {
     image: article?.heroImage
       ? `https://beaconmomentum.com${article.heroImage}`
       : undefined,
+    imageAlt: article?.heroImageAlt,
     url: article ? `/signal/${article.id}` : "/signal",
     type: article ? "article" : "website",
   });
@@ -3309,7 +3311,7 @@ export default function BlogArticlePage() {
         >
           <img
             src={article.heroImage}
-            alt={article.title}
+            alt={article.heroImageAlt || article.title}
             style={{
               width: "min(100%, 1440px)",
               height: "auto",

@@ -56,6 +56,7 @@ interface Article {
   date?: string;
   featured?: boolean;
   thumbnail?: string; // Optional card thumbnail for The Signal index
+  heroImageAlt?: string; // Optional descriptive alt text; defaults to the article title
   audioSrc?: string; // Optional audio file for Watch Brief audio player
   audioFile?: string; // Alias for audioSrc used in some article definitions
   category?: string; // Optional category label
@@ -1086,7 +1087,7 @@ function ArticleCard({ article, index }: { article: Article; index: number }) {
           >
             <img
               src={article.thumbnail}
-              alt={article.title}
+              alt={article.heroImageAlt || article.title}
               style={{
                 width: "100%",
                 height: "100%",
@@ -1360,7 +1361,7 @@ function FeaturedArticle({ article }: { article: Article }) {
             >
               <img
                 src={article.thumbnail}
-                alt={article.title}
+                alt={article.heroImageAlt || article.title}
                 style={{
                   width: "100%",
                   height: "100%",

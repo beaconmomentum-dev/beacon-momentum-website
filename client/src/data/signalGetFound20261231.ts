@@ -4,8 +4,7 @@
  * Reissue approved by Bob Burr (December 31, 2026), replacing the retired
  * /signal/watch-brief-digital-landlord article, which now 301s here.
  * Hero image supplied by Beacon Studio (checked: no text, logos, or claims).
- * Narration is pending from Beacon Studio; until it is delivered and checked,
- * this page has no Listen button.
+ * Narration supplied by Beacon Studio uses Bob Burr's cloned voice, with captions and transcript.
  * Original publication of the retired article: July 17, 2026 (internal record).
  */
 
@@ -22,12 +21,18 @@ const BASE = {
   pillar: "Work",
   pillarColor: "#1A5C6B",
   featured: true,
+  heroImageAlt:
+    "A local business owner and a helper sit together at a wooden shop counter, reviewing a simple website on a laptop in warm light.",
 } as const;
 
 export const SIGNAL_GET_FOUND_2026_12_31_CONTENT = [
   {
     ...BASE,
     heroImage: HERO,
+    audioSrc: "/audio/signal/helping-local-businesses-get-found-online.mp3",
+    transcriptSrc: "/audio/signal/transcripts/helping-local-businesses-get-found-online.txt",
+    captionSrc: "/audio/signal/captions/helping-local-businesses-get-found-online.vtt",
+    audioDisclosure: "AI-generated narration in a clone of Bob Burr's voice.",
     body: `
 <p><strong>Seven questions to answer in writing, whether you are offering a monthly website service or considering one for your business.</strong></p>
 <p>AI tools can now help prepare a simple website much faster than before. You may be in a season of transition and thinking about offering this kind of help. Or you may own a local business and be considering paying someone to build and care for your website. In both cases, a good arrangement starts with a clear conversation.</p>

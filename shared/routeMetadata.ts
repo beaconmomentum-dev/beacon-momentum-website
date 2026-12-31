@@ -22,6 +22,7 @@ export interface RouteMetadata {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   type?: "website" | "article";
   robots?: string;
 }
@@ -417,6 +418,8 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "Seven questions for offering or choosing a monthly website service: content approval, fees, control of the site, and how to cancel.",
     type: "article",
     image: `${BEACON_SITE_URL}/images/editorial/hero-helping-local-businesses-get-found-online-1200x630.webp`,
+    imageAlt:
+      "A local business owner and a helper sit together at a wooden shop counter, reviewing a simple website on a laptop in warm light.",
   },
   "/signal/a-small-honest-start": {
     title: "A Small, Honest Start",
@@ -835,7 +838,7 @@ export function renderRouteMetadata(
   html = replaceTag(
     html,
     /<meta property="og:image:alt" content="[^"]*"\s*\/>/i,
-    `<meta property="og:image:alt" content="${escapeHtml(title)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(metadata.imageAlt || title)}" />`,
   );
   html = replaceTag(
     html,
