@@ -16,6 +16,8 @@ export interface PageMetaOptions {
   description: string;
   /** Relative or absolute social image URL. */
   image?: string;
+  /** Optional social image alt text. Defaults to the full title. */
+  imageAlt?: string;
   /** Relative canonical path for this page. Defaults to the current pathname. */
   url?: string;
   /** og:type — defaults to website. */
@@ -43,7 +45,7 @@ function toPath(url?: string): string {
   }
 }
 
-function applyDocumentMetadata({ title, description, image, url, type = "website", robots }: PageMetaOptions) {
+function applyDocumentMetadata({ title, description, image, imageAlt, url, type = "website", robots }: PageMetaOptions) {
   const path = toPath(url);
   const fullTitle = getDocumentTitle(title);
   const canonicalUrl = getCanonicalUrl(path);
@@ -64,7 +66,7 @@ function applyDocumentMetadata({ title, description, image, url, type = "website
   setMeta("og:image", socialImage);
   setMeta("og:image:width", "1200");
   setMeta("og:image:height", "630");
-  setMeta("og:image:alt", fullTitle);
+  setMeta("og:image:alt", imageAlt || fullTitle);
   setMeta("og:url", canonicalUrl);
 
   setMeta("twitter:card", "summary_large_image", "name");
@@ -87,6 +89,7 @@ function routeOptions(pathname: string, metadata: RouteMetadata): PageMetaOption
     title: metadata.title,
     description: metadata.description,
     image: metadata.image,
+    imageAlt: metadata.imageAlt,
     url: pathname,
     type: metadata.type,
     robots: metadata.robots,
@@ -107,5 +110,5 @@ export function useRouteMetadata(pathname: string) {
 export function usePageMeta(options: PageMetaOptions) {
   useEffect(() => {
     applyDocumentMetadata(options);
-  }, [options.title, options.description, options.image, options.url, options.type, options.robots]);
+  }, [options.title, options.description, options.image, options.imageAlt, options.url, options.type, options.robots]);
 }
