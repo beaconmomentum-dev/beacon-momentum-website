@@ -245,6 +245,8 @@ function parseArticles() {
         relatedOffer: null,
       };
       article.relatedOffer = relatedOfferFor(article);
+      // Dec 31, 2026 reissue: current four-part Signal pages carry no promotional panel.
+      if (article.id === "helping-local-businesses-get-found-online") article.relatedOffer = null;
       const previous = byId.get(id);
       if (!previous || (article.body && article.body.length > (previous.body || "").length)) {
         byId.set(id, article);

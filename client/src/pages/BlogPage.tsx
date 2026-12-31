@@ -31,6 +31,7 @@ import { SIGNAL_BRIEF_2026_12_21_SUMMARIES } from "@/data/signalBrief20261221";
 import { SIGNAL_YEAR_END_2026_12_22_SUMMARIES } from "@/data/signalYearEnd20261222";
 import { SIGNAL_STARTING_OVER_2026_12_22_SUMMARIES } from "@/data/signalStartingOver20261222";
 import { SIGNAL_SMALL_START_2026_12_22_SUMMARIES } from "@/data/signalSmallStart20261222";
+import { SIGNAL_GET_FOUND_2026_12_31_SUMMARIES } from "@/data/signalGetFound20261231";
 import { SIGNAL_STAYING_IN_CHARGE_2026_12_22_SUMMARIES } from "@/data/signalStayingInCharge20261222";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { applySignalArchiveDates } from "@/data/signalArchiveSchedule";
@@ -61,6 +62,7 @@ interface Article {
 }
 
 const ARTICLES = applySignalArchiveDates([
+  ...SIGNAL_GET_FOUND_2026_12_31_SUMMARIES,
   ...SIGNAL_YEAR_END_2026_12_22_SUMMARIES,
   ...SIGNAL_STARTING_OVER_2026_12_22_SUMMARIES,
   ...SIGNAL_SMALL_START_2026_12_22_SUMMARIES,
@@ -161,19 +163,6 @@ const ARTICLES = applySignalArchiveDates([
     readTime: "6 min read",
     audioSrc: "/audio/watch-brief-nine-to-zero-redistricting.mp3",
     pillar: "signal",
-  },
-  {
-    id: "watch-brief-digital-landlord",
-    thumbnail: "/images/editorial/hero-watch-brief-digital-landlord-16x9.webp",
-    title:
-      "The Digital Landlord: How Renting Websites Generates $19K/Month in Near-Passive Income",
-    excerpt:
-      "One operator fired all his SEO clients, walked away from $108K in annual revenue, and rebuilt the same income stream in three months — this time owning every asset. The model is called Digital Landlord, and the surface area is enormous.",
-    category: "Watch Brief",
-    date: "July 10, 2026",
-    readTime: "5 min read",
-    audioSrc: "/audio/watch-brief-digital-landlord.mp3",
-    pillar: "leverage",
   },
   {
     id: "watch-brief-gpt-5-6-persistence",

@@ -43,6 +43,12 @@ const PRECISE: Record<string, LegacyRule> = {
   "/ai-workflow-release-readiness-kit.html": { status: 301, location: "/ReadinessMap" },
   "/es/ai-workflow-release-readiness-kit": { status: 301, location: "/ReadinessMap" },
   "/es/ai-workflow-release-readiness-kit.html": { status: 301, location: "/ReadinessMap" },
+  // Dec 31, 2026: the "Digital Landlord" Signal was retired and reissued at a new address.
+  // Trailing-slash requests are normalized before lookup, so this covers both forms.
+  "/signal/watch-brief-digital-landlord": {
+    status: 301,
+    location: "/signal/helping-local-businesses-get-found-online",
+  },
   "/login": { status: 404 },
   "/studio": { status: 404 },
   "/mentor-matching": { status: 404 },

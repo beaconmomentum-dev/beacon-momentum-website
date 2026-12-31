@@ -366,6 +366,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://beaconmomentum.com/signal/helping-local-businesses-get-found-online</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://beaconmomentum.com/signal/identity-after-job-loss</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -647,11 +652,6 @@
   </url>
   <url>
     <loc>https://beaconmomentum.com/signal/watch-brief-cream-5-pro</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://beaconmomentum.com/signal/watch-brief-digital-landlord</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

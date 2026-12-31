@@ -34,6 +34,7 @@ import { SIGNAL_YEAR_END_2026_12_22_CONTENT } from "@/data/signalYearEnd20261222
 import { SIGNAL_STARTING_OVER_2026_12_22_CONTENT } from "@/data/signalStartingOver20261222";
 import { SIGNAL_SMALL_START_2026_12_22_CONTENT } from "@/data/signalSmallStart20261222";
 import { SIGNAL_STAYING_IN_CHARGE_2026_12_22_CONTENT } from "@/data/signalStayingInCharge20261222";
+import { SIGNAL_GET_FOUND_2026_12_31_CONTENT } from "@/data/signalGetFound20261231";
 import { applySignalArchiveDates } from "@/data/signalArchiveSchedule";
 
 // ─── Article Content Type ─────────────────────────────────────────────────────
@@ -63,6 +64,7 @@ function publicationDateTime(date: string): string | undefined {
 
 // ─── Full Article Content ─────────────────────────────────────────────────────
 const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
+  ...SIGNAL_GET_FOUND_2026_12_31_CONTENT,
   ...SIGNAL_YEAR_END_2026_12_22_CONTENT,
   ...SIGNAL_STARTING_OVER_2026_12_22_CONTENT,
   ...SIGNAL_SMALL_START_2026_12_22_CONTENT,
@@ -163,35 +165,6 @@ const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
       <p>For every state legislature currently defending its congressional maps in federal court — and there are many — this ruling carries immediate practical significance. Courts across multiple circuits have been permitting challengers to use a state's litigation history, its patterns of appeal, its vigorous legal advocacy, as evidence of discriminatory intent. The Supreme Court just told every one of those courts that approach is constitutionally wrong.</p>
       <p>The deeper signal is structural. When unelected judicial officers can override the decisions of elected representatives, embed those overrides in the administrative machinery of elections, and then argue that the embedment itself justifies keeping the override in place, the accountability chain between voters and their government has been severed. The Supreme Court's emergency intervention was a recognition that this severance, left uncorrected, compounds with every election cycle that passes.</p>
       <p>Nine justices. Zero dissents. The constitutional guardrails held — this time.</p>
-      <p class="beacon-article-closing">The Lighthouse Is Lit. Join Us at The Watch.</p>
-    `,
-  },
-  {
-    id: "watch-brief-digital-landlord",
-    heroImage: "/images/editorial/hero-watch-brief-digital-landlord-16x9.webp",
-    title:
-      "The Digital Landlord: How Renting Websites Generates $19K/Month in Near-Passive Income",
-    category: "Watch Brief",
-    date: "July 10, 2026",
-    readTime: "5 min read",
-    audioFile: "/audio/watch-brief-digital-landlord.mp3",
-    pillar: "leverage",
-    body: `
-      <h2>The Digital Landlord: How Renting Websites Generates $19K/Month in Near-Passive Income</h2>
-      <p>The traditional agency model is broken. You spend years developing high-value skills — SEO, paid ads, conversion rate optimization — only to deploy them on behalf of clients who own the asset, dictate the terms, and can fire you at any moment. You don't own a business; you own a high-stress, hourly job.</p>
-      <p>But a growing cohort of digital operators are realizing they can vertically integrate their skills to build real wealth. They are becoming "Digital Landlords."</p>
-      <h2>The Pivot from Agency to Ownership</h2>
-      <p>Consider the case of Luke Vander. He was running a successful SEO agency, generating over $100,000 a year in revenue. But after receiving a midnight complaint call from a client who was actually getting stellar results, Vander realized the fundamental flaw in his business model: he had no control.</p>
-      <p>His solution was radical. He fired his clients, walked away from $108,000 in annual revenue, and began building his own lead-generation websites in the exact same niches.</p>
-      <p>He built sites for towing in Queens, HVAC, limo services, and pest control. He applied his SEO skills to rank these sites at the top of local search results. Once the sites started generating inbound calls, he didn't fulfill the services himself. He simply rented the websites — and the exclusive rights to the leads they generated — to local business owners for a flat monthly fee.</p>
-      <h2>The Economics of Digital Real Estate</h2>
-      <p>The economics of this model are staggering. Vander currently generates $19,250 a month with net profit margins exceeding 90%. Because the sites are ranked organically, the ongoing maintenance requires only two to three hours a week.</p>
-      <p>This is the ultimate "exit ramp" from the service-provider trap.</p>
-      <p>The surface area for this opportunity is massive. There are tens of thousands of municipalities in the United States and hundreds of local service categories. This creates millions of unique geographic and service combinations (e.g., "Greenville Gutter Cleaning" or "Woodside Towing").</p>
-      <p>The strategy is not to compete in hyper-saturated "red oceans" like Manhattan roofing. The strategy is to find mid-sized cities (60,000 to 400,000 population) where local businesses have zero digital sophistication. You build the asset, rank it against weak competition, and rent the digital storefront to a business owner who desperately needs the revenue but has no idea how to acquire customers online.</p>
-      <h2>The Lesson for the Beacon Community</h2>
-      <p>The Digital Landlord model proves a core thesis of the Beacon Momentum ecosystem: The highest leverage use of a digital skill is never selling it as a service. It is using that skill to build an asset that you own entirely.</p>
-      <p>When you own the asset, you control the cash flow, you dictate the terms, and you decouple your income from your time. That is the definition of leverage.</p>
       <p class="beacon-article-closing">The Lighthouse Is Lit. Join Us at The Watch.</p>
     `,
   },
