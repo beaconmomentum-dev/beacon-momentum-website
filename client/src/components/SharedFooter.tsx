@@ -295,7 +295,7 @@ export default function SharedFooter({ lang }: { lang?: "en" | "es" } = {}) {
             marginTop: "0.75rem",
             lineHeight: 1.6,
           }}>
-            © {year} <a href="https://beaconmomentum.com/" style={{ color: "inherit", textDecoration: "none" }}>{COMPANY_NAME}</a>{es ? " es una empresa de Wyoming dirigida por Bob Burr desde su laboratorio de IA en casa en Cheshire, Massachusetts. Sus sitios son Beacon Momentum, Digital Grandpa y Trusted Internet Marketing" : COMPANY_LINE.slice(COMPANY_NAME.length)}. {es ? "Todos los derechos reservados." : "All rights reserved."}
+            © {year} <a href="https://beaconmomentum.com/" style={{ color: "inherit", textDecoration: "none" }}>{COMPANY_NAME}</a>{es ? " es una empresa de Wyoming dirigida por Bob Burr desde su laboratorio de IA en casa en Cheshire, Massachusetts. Sus sitios son Beacon Momentum, Digital Grandpa y Trusted Internet Marketing" : COMPANY_LINE.slice(COMPANY_NAME.length).replace(/\.$/, "")}. {es ? "Todos los derechos reservados." : "All rights reserved."}
           </p>
         </div>
       </div>

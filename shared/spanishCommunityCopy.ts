@@ -5,7 +5,7 @@
  * Latin American Spanish, plain and warm, "usted" throughout.
  *
  * Accuracy (updated Dec 30, 2026): the Spanish Watch webinar is ready at
- * /es/the-watch/webinar, and three Watch classes are available in Spanish.
+ * /es/the-watch/webinar, and all six Watch classes are available in English and Spanish.
  */
 
 export const SPANISH_COMMUNITY_HOME_ID = "english-and-spanish";
@@ -23,8 +23,8 @@ export const SPANISH_COMMUNITY_COPY = {
     "Beacon is built so more people can learn practical AI skills and keep their own judgment close. That includes Spanish-speaking families. Opening this work in both languages is part of what sets Beacon apart.",
   homepageSpanish:
     "Si habla español, este espacio también es para usted. El idioma no debería impedirle empezar.",
-  homepageStatus: "The Spanish Watch webinar is ready, and three Watch classes are available in Spanish.",
-  homepageStatusSpanish: "El webinar de The Watch en español ya está disponible, y tres clases de The Watch están disponibles en español.",
+  homepageStatus: "The Spanish Watch webinar is ready, and all six Watch classes are available in English and Spanish.",
+  homepageStatusSpanish: "El webinar de The Watch en español ya está disponible, y las seis clases de The Watch están disponibles en inglés y en español.",
   homepageStatusLink: "Watch the Spanish webinar",
   homepageStatusLinkSpanish: "Vea el webinar en español",
   spanishWebinarHref: "/es/the-watch/webinar",

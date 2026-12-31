@@ -14,7 +14,7 @@ import WatchLanguageSwitch, {
   useWatchSpanishEnabled,
   watchPathsFor,
 } from "@/lib/watchLanguage";
-import { ES_CHECKOUT, spanishCheckoutError } from "@shared/watchWebinarSpanishCopy";
+import { ES_CHECKOUT, ES_WEBINAR, spanishCheckoutError } from "@shared/watchWebinarSpanishCopy";
 import { WATCH_WEBINAR_ES_METADATA, type WatchLanguage } from "@shared/watchWebinarSpanish";
 import { SpanishPolicyLinks } from "./TheWatchWebinarPage";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
@@ -516,7 +516,7 @@ function WatchWebinarCheckoutContent({
 }
 
 const ES_WEBINAR_LINES = {
-  payment: "Aceptamos Apple Pay, Google Pay y todas las tarjetas de crédito principales. No ofrecemos financiamiento. No somos un banco.",
+  payment: ES_WEBINAR.paymentLine,
   annual: "Esta es una membresía anual. Cuando se une, todo está abierto, sin esperas y sin contenido por entregas. No ofrecemos planes mensuales ni trimestrales.",
   dfy: "¿Quiere la construcción hecha por nosotros? Empieza en $2,497 con la membresía de The Watch y no se cobra aquí. Únase primero, luego definimos la construcción con usted.",
   follow: "Damos la hoja de ruta y un camino comprobado hacia adelante. Sin su constancia, no hay garantía.",

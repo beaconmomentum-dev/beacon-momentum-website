@@ -13,6 +13,8 @@ import { trpc } from "@/lib/trpc";
 import { capturePartnerRefFromLocation, getPartnerRef } from "@/lib/partnerRef";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { watchRateAt } from "@shared/watchRate";
+import { WATCH_WEBINAR_PAYMENT_LINE } from "@shared/watchWebinarOffer";
+import { ES_WEBINAR } from "@shared/watchWebinarSpanishCopy";
 
 /** Decided by date only: $497 founding rate through Dec 31, 2026; $997 from Jan 1, 2027 (America/New_York). */
 const WATCH_RATE = watchRateAt();
@@ -204,6 +206,8 @@ export default function TheWatchCheckoutPage() {
               <span style={{ color: C.mist }}>{isEsRoute ? "/ año" : "/ year"}</span>
             </div>
             <p style={{ margin: "0.65rem 0 1.5rem", color: C.mist, fontSize: "0.9rem", lineHeight: 1.65 }}>{isEsRoute ? (WATCH_RATE.founding ? "Sin prueba gratuita. Una sola membresía anual. Tarifa de Año Fundador: $497 por el año hasta el 31 de diciembre de 2026; desde el 1 de enero de 2027 es de $997. Las etapas ganadas no son compras aparte." : "Sin prueba gratuita. Una sola membresía anual de $997 por año. Las etapas ganadas no son compras aparte.") : `No free trial. One annual membership. ${WATCH_RATE.rateLine} Earned stages are not separate purchases.`}</p>
+
+            <p style={{ fontWeight: 700, margin: "0 0 1rem", color: C.cream, lineHeight: 1.65 }}>{isEsRoute ? ES_WEBINAR.paymentLine : WATCH_WEBINAR_PAYMENT_LINE}</p>
 
             {!checkout && (
               <form onSubmit={beginPayment} style={{ display: "grid", gap: "1rem" }}>
