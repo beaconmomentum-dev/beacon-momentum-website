@@ -23,6 +23,7 @@ const TermsPage = lazy(() => import("./pages/TermsPage"));
 const RefundPage = lazy(() => import("./pages/RefundPage"));
 const BeaconTradingPage = lazy(() => import("./pages/BeaconTradingPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
+const SpanishPricingPage = lazy(() => import("./pages/SpanishPricingPage"));
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
 const FieldGuidesPage = lazy(() => import("./pages/FieldGuidesPage"));
 const CookiePage = lazy(() => import("./pages/CookiePage"));
