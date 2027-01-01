@@ -3,8 +3,7 @@
  * Route: /signal/when-claims-get-checked
  * Approved by Bob Burr for recording and publishing (December 31, 2026, 10:42 PM ET). English only.
  * Hero image supplied by Beacon Studio (checked: no text, logos, or claims).
- * Narration is pending from Beacon Studio; until it is delivered and checked,
- * this page has no Listen button.
+ * Narration supplied by Beacon Studio uses Bob Burr's cloned voice, with captions and transcript.
  */
 
 const HERO = "/images/editorial/hero-when-claims-get-checked-16x9.webp";
@@ -28,6 +27,10 @@ export const SIGNAL_CLAIMS_CHECKED_2026_12_31_CONTENT = [
   {
     ...BASE,
     heroImage: HERO,
+    audioSrc: "/audio/signal/when-claims-get-checked.mp3",
+    transcriptSrc: "/audio/signal/transcripts/when-claims-get-checked.txt",
+    captionSrc: "/audio/signal/captions/when-claims-get-checked.vtt",
+    audioDisclosure: "AI-generated narration in a clone of Bob Burr's voice.",
     body: `
 <p><strong>AI made it cheap to dress up a chart, and it has also made checking one nearly free. For anyone offering a service, the steady habit is simple: make only claims you can back up.</strong></p>
 <p>Most of us have read a claim that sounded too neat and wondered whether it was true. If you are starting a new chapter, or running a small business, you face the same question from the other side: when you say what you can do, will people believe you? In December 2026, news from science offered a useful answer.</p>
