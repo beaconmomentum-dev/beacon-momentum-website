@@ -249,6 +249,8 @@ function parseArticles() {
       if (article.id === "helping-local-businesses-get-found-online") article.relatedOffer = null;
       // Dec 31, 2026: "When Claims Get Checked" mentions the $49 check once in the text; no separate sales panel.
       if (article.id === "when-claims-get-checked") article.relatedOffer = null;
+      // Jan 1, 2027: the Trading Desk article includes its own closing links; add no sales panel.
+      if (article.id === "finance-video-facts-and-theories") article.relatedOffer = null;
       const previous = byId.get(id);
       if (!previous || (article.body && article.body.length > (previous.body || "").length)) {
         byId.set(id, article);
