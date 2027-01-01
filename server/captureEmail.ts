@@ -155,11 +155,12 @@ export function buildCaptureNotification(
   lines.push(
     "",
     "Reply to this email to answer the requester directly.",
-    "No auto-reply was sent to the submitter.",
+    input.event === "starter_pack_request" ? "The Signal Starter Pack download link was emailed to the submitter." : "No auto-reply was sent to the submitter.",
   );
 
   const text = lines.join("\n");
-  const subjectParts = [`[Beacon Momentum] ${title}: ${input.email}`];
+  const isTest = Boolean(input.firstName && /^TEST\s*[–—-]/i.test(input.firstName.trim()));
+  const subjectParts = [(isTest ? `${input.firstName!.trim()} | ` : "") + `[Beacon Momentum] ${title}: ${input.email}`];
   if (input.subject) subjectParts.push(input.subject);
 
   return {
@@ -172,6 +173,64 @@ export function buildCaptureNotification(
     subject: subjectParts.join(" — "),
     text,
     html: `<pre style="font-family:Menlo,monospace;font-size:13px;white-space:pre-wrap">${escapeHtml(text)}</pre>`,
+  };
+}
+
+export const STARTER_PACK_URL =
+  "https://beaconmomentum.com/downloads/signal-starter-pack-20260822.pdf";
+
+export function buildStarterPackDeliveryMessage(
+  input: Pick<CaptureNotice, "email" | "firstName">,
+) {
+  const firstName = input.firstName?.trim() || "there";
+  const isTest = /^TEST\s*[–—-]/i.test(firstName);
+  const subject =
+    (isTest ? `${firstName} | ` : "") + "Your Signal Starter Pack is ready";
+  const fromEmail = process.env.MOMENTUM_CAPTURE_FROM_EMAIL || CAPTURE_FROM_EMAIL;
+  const text = [
+    `Hi ${firstName},`,
+    "",
+    "Your Signal Starter Pack is ready.",
+    "",
+    "It includes five short essays on why leverage in the economy has shifted and how to build infrastructure you own.",
+    "",
+    "Download the Signal Starter Pack (PDF):",
+    STARTER_PACK_URL,
+    "",
+    "If the link gives you trouble, reply to this email or write to support@beaconmomentum.com.",
+    "",
+    "— Beacon Momentum",
+    "",
+    "You received this message because you requested The Signal Starter Pack at https://beaconmomentum.com/start.",
+    "Privacy Policy: https://beaconmomentum.com/privacy",
+    "Support: support@beaconmomentum.com",
+  ].join("\n");
+
+  return {
+    to: input.email,
+    from: { email: fromEmail, name: CAPTURE_FROM_NAME },
+    replyTo: "support@beaconmomentum.com",
+    subject,
+    text,
+    html: `<!doctype html>
+<html lang="en">
+  <body style="margin:0;background:#f5f1e8;color:#253537;font-family:Georgia,serif;">
+    <main style="max-width:620px;margin:0 auto;padding:32px 24px;">
+      <div style="background:#ffffff;border:1px solid #d8d0bf;padding:32px;">
+        <p style="margin:0 0 22px;color:#17353c;font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">Beacon Momentum</p>
+        <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Hi ${escapeHtml(firstName)},</p>
+        <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Your Signal Starter Pack is ready.</p>
+        <p style="margin:0 0 24px;font-size:17px;line-height:1.6;">It includes five short essays on why leverage in the economy has shifted and how to build infrastructure you own.</p>
+        <p style="margin:0 0 24px;"><a href="${STARTER_PACK_URL}" style="display:inline-block;background:#17353c;color:#ffffff;padding:13px 18px;font-family:Arial,sans-serif;font-size:14px;font-weight:700;text-decoration:none;">Download the Signal Starter Pack (PDF)</a></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;">If the link gives you trouble, reply to this email or contact <a href="mailto:support@beaconmomentum.com" style="color:#17353c;">support@beaconmomentum.com</a>.</p>
+      </div>
+      <footer style="padding:20px 4px 0;color:#5d6664;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;">
+        <p style="margin:0 0 8px;">You received this message because you requested The Signal Starter Pack from Beacon Momentum.</p>
+        <p style="margin:0;"><a href="https://beaconmomentum.com/privacy" style="color:#17353c;">Privacy Policy</a> · <a href="mailto:support@beaconmomentum.com" style="color:#17353c;">Support</a></p>
+      </footer>
+    </main>
+  </body>
+</html>`,
   };
 }
 
@@ -255,6 +314,14 @@ export async function deliverPublicCapture(
     const status = sendGridStatus(result);
     if (status !== undefined && (status < 200 || status >= 300)) {
       throw new CaptureDeliveryError("upstream_rejected");
+    }
+    if (input.event === "starter_pack_request") {
+      const deliveryMessage = buildStarterPackDeliveryMessage(input);
+      const deliveryResult = await client.send(deliveryMessage);
+      const deliveryStatus = sendGridStatus(deliveryResult);
+      if (deliveryStatus !== undefined && (deliveryStatus < 200 || deliveryStatus >= 300)) {
+        throw new CaptureDeliveryError("upstream_rejected");
+      }
     }
     return { delivered: true, honeypot: false, status };
   } catch (error) {
