@@ -412,6 +412,15 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "If a job has ended, a business has closed, or a long season of your life has come to a finish, you may find yourself asking a question that is hard to say out loud: who am I now?",
     type: "article",
   },
+  "/signal/home-lab-power-outage": {
+    title: "When the Power Goes Out: A Practical Plan for Your Home Lab",
+    description:
+      "A battery backup, a few files saved for offline use, and a copy of your work stored somewhere else will carry most home labs through a power outage.",
+    type: "article",
+    image: `${BEACON_SITE_URL}/images/editorial/hero-home-lab-power-outage-1200x630.webp`,
+    imageAlt:
+      "A small navy home server rack and two mini PCs, with a battery backup and glowing amber lights, beside a window showing ice-covered tree branches during a winter storm.",
+  },
   "/signal/finance-video-facts-and-theories": {
     title: "When a Finance Video Gets the Facts Right: Separating Evidence from Theory",
     description:
