@@ -376,6 +376,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://beaconmomentum.com/signal/home-lab-power-outage</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://beaconmomentum.com/signal/identity-after-job-loss</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

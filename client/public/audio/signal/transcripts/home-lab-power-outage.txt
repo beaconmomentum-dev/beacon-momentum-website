@@ -1,0 +1,15 @@
+When the Power Goes Out. A Practical Plan for Your Home Lab.
+
+A battery backup, a few files saved for offline use, and a copy of your work stored somewhere else will carry most home labs through a power outage.
+
+The sun occasionally disrupts power. The Carrington Event of 1859 affected telegraph lines. In March 1989, a solar storm shut down Hydro-Québec's grid in about 90 seconds, and more than six million people lost power for nine hours. A powerful solar eruption missed Earth in July 2012. In May 2024, the Gannon storm brought auroras to places where they're rarely seen.
+
+Most outages have more familiar causes: storms, ice, hurricanes, heat, and failed equipment. In New England, plan for ice storms and nor'easters.
+
+For a short outage, use an uninterruptible power supply, or UPS, sized above the power your equipment draws. Connect its USB cable to your computer or network storage, and turn on automatic shutdown. Use surge protection as well.
+
+For a day or more, keep your phone, a small laptop, and power banks charged. Local AI models and files saved on your device work without internet. Cloud tools and syncing don't. A portable power station or a generator is optional. If you use a generator, keep it outdoors, at least 20 feet from your house, with the exhaust facing away. Never run it inside a home or garage. It produces carbon monoxide, which you can't see or smell.
+
+For a week or longer, your backups matter most. Follow the 3-2-1 rule: 3 copies, on 2 kinds of storage, with 1 copy offsite. If everything at home is damaged, that offsite copy keeps your work recoverable. Print your account recovery information, key contacts, and restart steps, and store that sheet securely. Test a restore every few months.
+
+This week, test your UPS shutdown, check what works offline, restore a backup file, and sign up for alerts from NOAA's Space Weather Prediction Center and your local electric utility.
