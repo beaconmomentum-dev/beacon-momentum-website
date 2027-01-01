@@ -20,6 +20,7 @@ import {
   serializeWatchAffiliateSessionCookie,
 } from "./cookies";
 import { getWatchAffiliateLedger } from "./ledger";
+import { filterAffiliateCommissions, isExcludedReportRow, loadReportingExclusions } from "../reporting-exclusions";
 import { attachDoneForYouSale, refreshPayableStatus } from "./applySale";
 import { buildWatchAffiliateLoginMail, deliverWatchAffiliateMail } from "./mail";
 
@@ -173,15 +174,17 @@ export const watchAffiliateRouter = router({
     }
     const now = new Date();
     const ledger = getWatchAffiliateLedger();
-    const commissions = (await ledger.listCommissionsByPartner(session.partnerCode))
+    const exclusions = await loadReportingExclusions();
+    const allPurchases = await ledger.listPurchases();
+    const commissions = filterAffiliateCommissions(await ledger.listCommissionsByPartner(session.partnerCode), allPurchases, exclusions)
       .filter((row) => row.billingMode === "live")
       .map((row) => refreshPayableStatus(row, now));
     for (const row of commissions) {
       if (row.status === "approved") await ledger.saveCommission(row);
     }
-    const referrals = (await ledger.listReferrals()).filter((row) => row.partnerCode === session.partnerCode);
-    const purchases = (await ledger.listPurchases()).filter(
-      (row) => row.partnerCode === session.partnerCode && row.billingMode === "live",
+    const referrals = (await ledger.listReferrals()).filter((row) => row.partnerCode === session.partnerCode && !isExcludedReportRow(row, exclusions));
+    const purchases = allPurchases.filter(
+      (row) => row.partnerCode === session.partnerCode && row.billingMode === "live" && !isExcludedReportRow(row, exclusions),
     );
     const payableCents = commissions
       .filter((row) => publicCommissionStatus(row, now) === "payable")
@@ -225,11 +228,13 @@ export const watchAffiliateRouter = router({
     await requireSession(ctx.req);
     const now = new Date();
     const partners = await getHomeLabLedger().listPartners();
-    const commissions = (await getWatchAffiliateLedger().listCommissions())
+    const exclusions = await loadReportingExclusions();
+    const allPurchases = await getWatchAffiliateLedger().listPurchases();
+    const commissions = filterAffiliateCommissions(await getWatchAffiliateLedger().listCommissions(), allPurchases, exclusions)
       .filter((row) => row.billingMode === "live")
       .map((row) => refreshPayableStatus(row, now));
-    const purchases = (await getWatchAffiliateLedger().listPurchases()).filter(
-      (row) => row.billingMode === "live" && row.status === "active" && row.partnerCode,
+    const purchases = allPurchases.filter(
+      (row) => row.billingMode === "live" && row.status === "active" && row.partnerCode && !isExcludedReportRow(row, exclusions),
     );
     const rows = partners
       .filter((partner) => isActivePartner(partner))
@@ -254,7 +259,12 @@ export const watchAffiliateRouter = router({
       throw new TRPCError({ code: "FORBIDDEN", message: "Admin access is required." });
     }
     const now = new Date();
-    const commissions = (await getWatchAffiliateLedger().listCommissions()).map((row) => refreshPayableStatus(row, now));
+    const exclusions = await loadReportingExclusions();
+    const commissions = filterAffiliateCommissions(
+      await getWatchAffiliateLedger().listCommissions(),
+      await getWatchAffiliateLedger().listPurchases(),
+      exclusions,
+    ).map((row) => refreshPayableStatus(row, now));
     return {
       commissions: commissions.map((row) => ({
         id: row.id,

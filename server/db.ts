@@ -2,6 +2,7 @@ import { and, desc, eq, gt, isNotNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users, watchMembers, InsertWatchMember, WatchMember, cohortLeadSessions } from "../drizzle/schema";
 import { ENV } from './_core/env';
+import { filterReportingRows } from "./reporting-exclusions";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -183,17 +184,18 @@ export async function upsertWatchMemberIntake(member: InsertWatchMember): Promis
 export async function getAllWatchMembers(): Promise<WatchMember[]> {
   const db = await getDb();
   if (!db) return [];
-  return db
+  const rows = await db
     .select()
     .from(watchMembers)
     .where(and(eq(watchMembers.billingMode, "live"), isNotNull(watchMembers.intakeAnswers)))
     .orderBy(desc(watchMembers.createdAt));
+  return filterReportingRows(rows);
 }
 
 export async function getWatchMembersByLead(leadEmail: string): Promise<WatchMember[]> {
   const db = await getDb();
   if (!db) return [];
-  return db
+  const rows = await db
     .select()
     .from(watchMembers)
     .where(
@@ -204,6 +206,7 @@ export async function getWatchMembersByLead(leadEmail: string): Promise<WatchMem
       )
     )
     .orderBy(desc(watchMembers.createdAt));
+  return filterReportingRows(rows);
 }
 
 export async function updateWatchMemberNotes(id: number, notes: string): Promise<void> {
