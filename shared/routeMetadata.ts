@@ -412,6 +412,15 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "If a job has ended, a business has closed, or a long season of your life has come to a finish, you may find yourself asking a question that is hard to say out loud: who am I now?",
     type: "article",
   },
+  "/signal/when-claims-get-checked": {
+    title: "When Claims Get Checked",
+    description:
+      "AI made faking a chart cheap, and checking one nearly free. A calm brief on making only claims you can back up, with a simple three-claim exercise.",
+    type: "article",
+    image: `${BEACON_SITE_URL}/images/editorial/hero-when-claims-get-checked-1200x630.webp`,
+    imageAlt:
+      "A small-business owner sits at a wooden desk in warm light, comparing a printed page with a notebook and a folder of records.",
+  },
   "/signal/helping-local-businesses-get-found-online": {
     title: "Helping Local Businesses Get Found Online",
     description:

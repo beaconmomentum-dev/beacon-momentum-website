@@ -35,6 +35,7 @@ import { SIGNAL_STARTING_OVER_2026_12_22_CONTENT } from "@/data/signalStartingOv
 import { SIGNAL_SMALL_START_2026_12_22_CONTENT } from "@/data/signalSmallStart20261222";
 import { SIGNAL_STAYING_IN_CHARGE_2026_12_22_CONTENT } from "@/data/signalStayingInCharge20261222";
 import { SIGNAL_GET_FOUND_2026_12_31_CONTENT } from "@/data/signalGetFound20261231";
+import { SIGNAL_CLAIMS_CHECKED_2026_12_31_CONTENT } from "@/data/signalClaimsChecked20261231";
 import { applySignalArchiveDates } from "@/data/signalArchiveSchedule";
 
 // ─── Article Content Type ─────────────────────────────────────────────────────
@@ -65,6 +66,7 @@ function publicationDateTime(date: string): string | undefined {
 
 // ─── Full Article Content ─────────────────────────────────────────────────────
 const ARTICLE_CONTENT: ArticleContent[] = applySignalArchiveDates([
+  ...SIGNAL_CLAIMS_CHECKED_2026_12_31_CONTENT,
   ...SIGNAL_GET_FOUND_2026_12_31_CONTENT,
   ...SIGNAL_YEAR_END_2026_12_22_CONTENT,
   ...SIGNAL_STARTING_OVER_2026_12_22_CONTENT,

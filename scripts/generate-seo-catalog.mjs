@@ -247,6 +247,8 @@ function parseArticles() {
       article.relatedOffer = relatedOfferFor(article);
       // Dec 31, 2026 reissue: current four-part Signal pages carry no promotional panel.
       if (article.id === "helping-local-businesses-get-found-online") article.relatedOffer = null;
+      // Dec 31, 2026: "When Claims Get Checked" mentions the $49 check once in the text; no separate sales panel.
+      if (article.id === "when-claims-get-checked") article.relatedOffer = null;
       const previous = byId.get(id);
       if (!previous || (article.body && article.body.length > (previous.body || "").length)) {
         byId.set(id, article);
