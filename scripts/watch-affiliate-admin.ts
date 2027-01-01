@@ -13,6 +13,7 @@
  * (2000 bps), and applies only to Watch sales paid on or after --effective-at.
  */
 import { getHomeLabLedger } from "../server/homeLab/ledger";
+import { filterAffiliateCommissions, loadReportingExclusions } from "../server/reporting-exclusions";
 import { getWatchAffiliateLedger, watchAffiliateLedgerPath } from "../server/watchAffiliate/ledger";
 import { attachDoneForYouSale, refreshPayableStatus } from "../server/watchAffiliate/applySale";
 import { issueWatchAffiliateLogin } from "../server/watchAffiliate/auth";
@@ -137,7 +138,7 @@ async function main() {
     }
     case "commissions": {
       const now = new Date();
-      const rows = (await affiliate.listCommissions()).map((row) => refreshPayableStatus(row, now));
+      const rows = filterAffiliateCommissions(await affiliate.listCommissions(), await affiliate.listPurchases(), await loadReportingExclusions()).map((row) => refreshPayableStatus(row, now));
       if (!rows.length) console.log("No Watch webinar commission rows.");
       for (const row of rows) {
         console.log(
