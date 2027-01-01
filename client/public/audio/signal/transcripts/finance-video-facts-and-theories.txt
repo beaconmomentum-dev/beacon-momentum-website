@@ -1,0 +1,57 @@
+When a Finance Video Gets the Facts Right: Separating Evidence from Theory
+
+From the Trading Desk
+
+A finance video can be mostly true and still lead you somewhere the facts don't go. Each event it describes may have happened exactly as told. The explanation connecting those events is a separate claim, and it needs its own evidence.
+
+A late-November 2026 YouTube video by Andrei Jikh, "The Crash Is The Plan," is a useful case. Jikh argues that a bank failure, a strong dollar, and falling gold are "phase one" of a planned crisis that will be used to reprice gold. Much of the background he presents can be checked. To judge the rest, sort what you hear into three buckets.
+
+1. Sort the Video into Three Buckets
+
+Bucket one: checked facts you can verify at the source. On November 27, 2026, the Office of the Comptroller of the Currency closed United Fidelity Bank, fsb, in Evansville, Indiana, and named the FDIC receiver. The bank had about $5.9 billion in assets and $5.4 billion in deposits. CNN reported it was the biggest US bank failure since April 2024, when Republic First closed. First Citizens took over substantially all of its deposits and assets, and the FDIC said customers would retain all of their funds. The FDIC estimated the cost to its Deposit Insurance Fund at $1.83 billion.
+
+The history also checks out. In 1933, President Roosevelt ordered people to turn in most of their monetary gold. Under the Gold Reserve Act of 1934, the official price rose from $20.67 to $35 an ounce. From 1961 to 1968, central banks in the London Gold Pool intervened to hold gold at that price. In August 1971, President Nixon ended the dollar's convertibility into gold. Market manipulation has happened too. In 2020, JPMorgan agreed to pay $920 million over cases including spoofing, which means placing orders with no intention of carrying them out. In 2014, the UK's Financial Conduct Authority fined Barclays about £26 million for failures that allowed one of its traders to influence the London Gold Fix.
+
+Bucket two: expert opinions. Jikh cites Treasury Secretary Scott Bessent, analyst Luke Gromen of FFTT, Federal Reserve Chair Kevin Warsh, and Judy Shelton. Experienced people can help you ask better questions. Write down who made each point, whether that person was stating a fact or offering a judgment, and what evidence they gave. Two experts can agree on the facts and disagree on what those facts mean.
+
+Bucket three: theory or speculation. Governments have changed the price of gold before, and some traders have manipulated markets. Neither fact shows that the 2026 events were part of a plan. Jikh also notes that Bessent has said there is no plan to revalue US gold. Bessent publicly ruled out revaluation in 2025.
+
+Ask a simple question: what would show this explanation to be wrong? Some theories survive every outcome. If a crisis comes, it was the plan. If officials deny it, that is what they would say. An explanation that cannot be proven wrong gives you little to test. That doesn't make it impossible. It means you should label it as a guess.
+
+2. A Plainer Explanation of the Same Market Moves
+
+The mainstream explanation reported at year end starts with the Iran war. The war pushed up oil prices and inflation. Central banks raised interest rates to bring inflation down, and the Fed raised its rate in September and again in December 2026, to a range of 4.00–4.25%. The dollar index reached its highest level in 22 months.
+
+Gold pays no interest, so higher rates make it less attractive compared with assets that do. A stronger dollar also makes dollar-priced gold more expensive for buyers using other currencies. These forces help explain the decline without requiring a coordinated plan. Gold fell about 36% from its January 2026 record of $5,594.82 to roughly $3,570 on December 31, putting it on track for its worst year since 2013. Separately, the OCC said it closed United Fidelity because that bank was in an unsafe or unsound condition.
+
+3. Notice Who Is Paying
+
+Jikh's video was sponsored by Seeking Alpha, and he also promoted his paid membership. There is nothing wrong with a creator earning money from careful work. Just know who is paying. Check the description for sponsors, affiliate links, and subscriptions, and notice whether the commercial offer depends on the story being urgent. The same question applies to Beacon and to every other publisher.
+
+4. What a Beacon Trading Student Does Next
+
+1. Write your rules before you trade. Decide in advance what would count as an entry, an exit, and a reason to stay out. Practice with those rules on historical market data.
+
+2. Size small. Keep each position small enough that being wrong doesn't do serious harm.
+
+3. Don't trade on a narrative. A convincing story still needs rules you can test against data.
+
+4. Check the date. Jikh's video came out on November 30, 2026, a month before this article was written. Prices, Fed decisions, and forecasts can change quickly. Update what you know before relying on any video.
+
+5. Go to primary sources. For a bank failure, read the FDIC. For interest rates, read the Federal Reserve. For government gold and debt, read the Treasury. The lesson on how to check a claim gives you more questions to ask.
+
+Jikh brings together useful history for viewers to examine. His conclusion still needs its own evidence. Keep the facts, consider the opinions, and ask what evidence would change your mind about the theory.
+
+This article is for education only and is not financial advice. It is not a prediction about gold, the dollar, or interest rates, and it is not a recommendation to buy or sell anything.
+
+About Beacon Momentum
+
+We write and teach in plain language, with no hype, no pressure, and no fear-selling. You can learn more at beaconmomentum.com.
+
+Beacon Trading
+
+Practice checking your assumptions before you act on them.
+
+Explore Beacon Trading
+
+Back to The Signal

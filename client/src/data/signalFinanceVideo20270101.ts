@@ -2,7 +2,8 @@
  * Beacon Signal, January 1, 2027.
  * Route: /signal/finance-video-facts-and-theories
  * Approved by Bob Burr for publishing exactly as written (January 1, 2027, 12:22 PM ET).
- * English only. Text article; no audio.
+ * English only.
+ * Narration supplied by Beacon Studio uses Bob Burr's cloned voice, with captions and transcript.
  */
 
 const BASE = {
@@ -22,6 +23,10 @@ const BASE = {
 export const SIGNAL_FINANCE_VIDEO_2027_01_01_CONTENT = [
   {
     ...BASE,
+    audioSrc: "/audio/signal/finance-video-facts-and-theories.mp3",
+    transcriptSrc: "/audio/signal/transcripts/finance-video-facts-and-theories.txt",
+    captionSrc: "/audio/signal/captions/finance-video-facts-and-theories.vtt",
+    audioDisclosure: "AI-generated narration in a clone of Bob Burr's voice.",
     body: `
 <p data-article-label="trading-desk" style="font-family:'Outfit',system-ui,sans-serif;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:#E0B64F;margin-bottom:1.5rem;"><strong>From the Trading Desk</strong></p>
 <p><strong>A finance video can be mostly true and still lead you somewhere the facts don't go.</strong> Each event it describes may have happened exactly as told. The explanation connecting those events is a separate claim, and it needs its own evidence.</p>
