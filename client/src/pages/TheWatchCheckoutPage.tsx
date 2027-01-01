@@ -13,6 +13,7 @@ import { trpc } from "@/lib/trpc";
 import { capturePartnerRefFromLocation, getPartnerRef } from "@/lib/partnerRef";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { watchRateAt } from "@shared/watchRate";
+import { spanishRenderedRobots } from "@shared/watchWebinarSpanish";
 import { WATCH_WEBINAR_PAYMENT_LINE } from "@shared/watchWebinarOffer";
 import { ES_WEBINAR } from "@shared/watchWebinarSpanishCopy";
 
@@ -131,6 +132,7 @@ export default function TheWatchCheckoutPage() {
     title: isEsRoute ? "Inscripción segura en The Watch" : "The Watch secure enrollment",
     description: isEsRoute ? `Complete su inscripción anual segura en The Watch, la membresía anual de ${WATCH_RATE.price} de Beacon Momentum.` : `Complete secure annual enrollment for The Watch, Beacon Momentum's ${WATCH_RATE.price} annual membership.`,
     url: isEsRoute ? "/es/the-watch/checkout" : "/the-watch/checkout",
+    robots: isEsRoute ? spanishRenderedRobots(location) : undefined,
   });
   const config = trpc.watchCheckout.publicConfig.useQuery(undefined, { retry: false, refetchOnWindowFocus: false });
   const createSubscription = trpc.watchCheckout.createSubscription.useMutation();
