@@ -33,6 +33,7 @@ import { SIGNAL_STARTING_OVER_2026_12_22_SUMMARIES } from "@/data/signalStarting
 import { SIGNAL_SMALL_START_2026_12_22_SUMMARIES } from "@/data/signalSmallStart20261222";
 import { SIGNAL_GET_FOUND_2026_12_31_SUMMARIES } from "@/data/signalGetFound20261231";
 import { SIGNAL_CLAIMS_CHECKED_2026_12_31_SUMMARIES } from "@/data/signalClaimsChecked20261231";
+import { SIGNAL_FINANCE_VIDEO_2027_01_01_SUMMARIES } from "@/data/signalFinanceVideo20270101";
 import { SIGNAL_STAYING_IN_CHARGE_2026_12_22_SUMMARIES } from "@/data/signalStayingInCharge20261222";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { applySignalArchiveDates } from "@/data/signalArchiveSchedule";
@@ -64,6 +65,7 @@ interface Article {
 }
 
 const ARTICLES = applySignalArchiveDates([
+  ...SIGNAL_FINANCE_VIDEO_2027_01_01_SUMMARIES,
   ...SIGNAL_CLAIMS_CHECKED_2026_12_31_SUMMARIES,
   ...SIGNAL_GET_FOUND_2026_12_31_SUMMARIES,
   ...SIGNAL_YEAR_END_2026_12_22_SUMMARIES,
@@ -1643,7 +1645,11 @@ export default function BlogPage() {
   const filtered =
     activeFilter === "All"
       ? ARTICLES.filter((a) => !a.featured)
-      : ARTICLES.filter((a) => a.pillar === activeFilter && !a.featured);
+      : ARTICLES.filter(
+          (a) =>
+            a.pillar === activeFilter &&
+            (!a.featured || a.id === "finance-video-facts-and-theories"),
+        );
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--beacon-parchment)" }}>

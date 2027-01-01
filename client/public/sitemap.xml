@@ -334,6 +334,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://beaconmomentum.com/signal/finance-video-facts-and-theories</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://beaconmomentum.com/signal/five-questions-before-starting-over</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

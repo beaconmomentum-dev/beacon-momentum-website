@@ -412,6 +412,13 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "If a job has ended, a business has closed, or a long season of your life has come to a finish, you may find yourself asking a question that is hard to say out loud: who am I now?",
     type: "article",
   },
+  "/signal/finance-video-facts-and-theories": {
+    title: "When a Finance Video Gets the Facts Right: Separating Evidence from Theory",
+    description:
+      "A finance video can be mostly true and still lead you somewhere the facts don't go. Sort what you hear into checked facts, expert opinions, and theory.",
+    type: "article",
+    image: DEFAULT_SOCIAL_IMAGE,
+  },
   "/signal/when-claims-get-checked": {
     title: "When Claims Get Checked",
     description:
