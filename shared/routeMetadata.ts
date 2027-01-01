@@ -426,7 +426,9 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     description:
       "A finance video can be mostly true and still lead you somewhere the facts don't go. Sort what you hear into checked facts, expert opinions, and theory.",
     type: "article",
-    image: DEFAULT_SOCIAL_IMAGE,
+    image: `${BEACON_SITE_URL}/images/editorial/hero-finance-video-facts-and-theories-1200x630.webp`,
+    imageAlt:
+      "A wooden desk in warm brass lamplight, with a tablet showing a blurred amber and navy image, an open blank notebook, an amber highlighter, and a magnifying glass resting on documents marked with plain colored blocks.",
   },
   "/signal/when-claims-get-checked": {
     title: "When Claims Get Checked",

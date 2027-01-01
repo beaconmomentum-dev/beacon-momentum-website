@@ -6,6 +6,8 @@
  * Narration supplied by Beacon Studio uses Bob Burr's cloned voice, with captions and transcript.
  */
 
+const HERO = "/images/editorial/hero-finance-video-facts-and-theories-16x9.webp";
+
 const BASE = {
   id: "finance-video-facts-and-theories",
   title:
@@ -18,11 +20,14 @@ const BASE = {
   pillar: "Trading",
   pillarColor: "#B8860B",
   featured: true,
+  heroImageAlt:
+    "A wooden desk in warm brass lamplight, with a tablet showing a blurred amber and navy image, an open blank notebook, an amber highlighter, and a magnifying glass resting on documents marked with plain colored blocks.",
 } as const;
 
 export const SIGNAL_FINANCE_VIDEO_2027_01_01_CONTENT = [
   {
     ...BASE,
+    heroImage: HERO,
     audioSrc: "/audio/signal/finance-video-facts-and-theories.mp3",
     transcriptSrc: "/audio/signal/transcripts/finance-video-facts-and-theories.txt",
     captionSrc: "/audio/signal/captions/finance-video-facts-and-theories.vtt",
@@ -77,5 +82,5 @@ export const SIGNAL_FINANCE_VIDEO_2027_01_01_CONTENT = [
 
 export const SIGNAL_FINANCE_VIDEO_2027_01_01_SUMMARIES =
   SIGNAL_FINANCE_VIDEO_2027_01_01_CONTENT.map(
-    ({ body: _body, ...summary }) => ({ ...summary }),
+    ({ body: _body, ...summary }) => ({ ...summary, thumbnail: HERO }),
   );
