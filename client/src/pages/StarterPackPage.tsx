@@ -213,7 +213,7 @@ export default function StarterPackPage() {
               Your download is starting.
             </p>
             <p style={{ fontFamily: body, fontSize: "0.95rem", color: C.muted, lineHeight: 1.7 }}>
-              Check your email — the first message from Bob is on its way. If the download didn't
+              Check your email — we also sent your Signal Starter Pack download link to your inbox. If the download didn't
               start automatically,{" "}
               <a
                 href={PDF_URL}
