@@ -241,6 +241,7 @@ function Router() {
       <Route path="/es/contact" component={ContactPage} />
       <Route path="/es/assessment" component={Assessment} />
       <Route path="/es/field-guides" component={FieldGuidesPage} />
+      <Route path="/es/pricing" component={SpanishPricingPage} />
       <Route path="/es/home-lab-pack" component={HomeLabPackPage} />
       <Route path="/es/home-lab-pack/confirmation" component={HomeLabPackConfirmationPage} />
       <Route path="/es/home-lab-webinar/worksheet" component={HomeLabWorksheetPage} />

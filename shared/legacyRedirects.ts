@@ -34,6 +34,7 @@ const PRECISE: Record<string, LegacyRule> = {
   "/partner": { status: 301, location: "/about" },
   "/blog/blog.html": { status: 301, location: "/signal" },
   "/beacon-trading": { status: 301, location: "https://beacontrading.ai/" },
+  "/labs": { status: 301, location: "https://beaconlabs.ai/" },
   "/readiness-map": { status: 301, location: "/ReadinessMap" },
   "/practical-ai-skills": { status: 301, location: "/the-watch" },
   "/practical-ai-skills.html": { status: 301, location: "/the-watch" },

@@ -37,6 +37,7 @@ describe("SEO and AI-discovery fixes", () => {
 
   it("301s retired routes named in the approved brief", () => {
     expect(getLegacyRule("/beacon-trading")).toEqual({ status: 301, location: "https://beacontrading.ai/" });
+    expect(getLegacyRule("/labs")).toEqual({ status: 301, location: "https://beaconlabs.ai/" });
     expect(getLegacyRule("/guides")).toEqual({ status: 301, location: "/field-guides" });
     expect(getLegacyRule("/guides/signal-check-guide")).toEqual({ status: 301, location: "/field-guides" });
     expect(getLegacyRule("/readiness-map")).toEqual({ status: 301, location: "/ReadinessMap" });

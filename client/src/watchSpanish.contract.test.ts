@@ -219,7 +219,7 @@ describe("Staged bilingual public path and partner email", () => {
     ];
     for (const route of routes) {
       expect(isWatchSpanishRoute(route)).toBe(true);
-      const indexable = ["/es/about", "/es/contact", "/es/assessment", "/es/field-guides"].includes(route);
+      const indexable = ["/es", "/es/the-watch", "/es/the-watch/checkout", "/es/pricing", "/es/home-lab-pack", "/es/privacy", "/es/terms", "/es/refund", "/es/about", "/es/contact", "/es/assessment", "/es/field-guides"].includes(route);
       expect(watchSpanishMetadataFor(route)?.robots).toBe(
         indexable ? "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" : "noindex, follow",
       );

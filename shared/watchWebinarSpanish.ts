@@ -29,6 +29,8 @@ export const WATCH_SPANISH_ROUTES = [
   "/es/contact",
   "/es/assessment",
   "/es/field-guides",
+  "/es/pricing",
+  "/es/pricing",
   "/es/home-lab-pack",
   "/es/home-lab-pack/confirmation",
   "/es/home-lab-webinar/worksheet",
@@ -50,6 +52,7 @@ export const WATCH_SPANISH_ROUTE_PAIRS: ReadonlyArray<{ en: string; es: string }
   { en: "/contact", es: "/es/contact" },
   { en: "/assessment", es: "/es/assessment" },
   { en: "/field-guides", es: "/es/field-guides" },
+  { en: "/pricing", es: "/es/pricing" },
   { en: "/home-lab-pack", es: "/es/home-lab-pack" },
   { en: "/home-lab-pack/confirmation", es: "/es/home-lab-pack/confirmation" },
   { en: "/home-lab-webinar/worksheet", es: "/es/home-lab-webinar/worksheet" },
@@ -111,13 +114,19 @@ export const WATCH_WEBINAR_ES_METADATA = {
     title: "Beacon Momentum en español",
     description:
       "Empiece con The Watch, la práctica anual de habilidades de IA de Beacon Momentum para conservar su criterio propio.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   theWatch: {
     title: "The Watch — Membresía anual",
     description:
       "Conozca The Watch: clases en video con kits iniciales, guías de campo, Pathfinder Assessment, The Dock, Harbor Hour y The Keeper's Log.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  },
+  pricing: {
+    title: "Precios — Beacon Momentum",
+    description:
+      "Precios vigentes de Beacon Momentum y Beacon Labs: comience gratis, consulte The Watch, el Home-Lab Pack, Full Signal Check y Working Session.",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   about: {
     title: "Acerca de Beacon Momentum",
@@ -147,7 +156,7 @@ export const WATCH_WEBINAR_ES_METADATA = {
     title: "DIY Home Lab y construir agentes de forma segura",
     description:
       "Conozca las mejoras opcionales del webinar de The Watch: DIY Home Lab y construir agentes de forma segura.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   homeLabWorksheet: {
     title: "Hoja de trabajo del DIY Home Lab",
@@ -182,18 +191,18 @@ export const WATCH_WEBINAR_ES_METADATA = {
   privacy: {
     title: "Aviso de privacidad",
     description: "Cómo Beacon Momentum recopila, usa y protege su información personal.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   terms: {
     title: "Términos de uso",
     description: "Términos de uso del sitio web y los servicios de Beacon Momentum.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   refund: {
     title: "Política de reembolsos y cancelación",
     description:
       "Política de reembolsos, cancelación, renovación y ayuda con pagos de la membresía anual de The Watch.",
-    robots: "noindex, follow",
+    robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
 } as const;
 
@@ -207,7 +216,7 @@ export function watchSpanishMetadataFor(pathname: string) {
       return {
         title: "Inscripción segura en The Watch",
         description: "Complete su inscripción anual segura en The Watch.",
-        robots: "noindex, follow",
+        robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
       };
     case "/es/the-watch/confirmation":
       return {
@@ -223,6 +232,8 @@ export function watchSpanishMetadataFor(pathname: string) {
       return WATCH_WEBINAR_ES_METADATA.assessment;
     case "/es/field-guides":
       return WATCH_WEBINAR_ES_METADATA.fieldGuides;
+    case "/es/pricing":
+      return WATCH_WEBINAR_ES_METADATA.pricing;
     case "/es/home-lab-pack":
       return WATCH_WEBINAR_ES_METADATA.homeLabPack;
     case "/es/home-lab-pack/confirmation":
@@ -253,6 +264,7 @@ export function watchSpanishMetadataFor(pathname: string) {
 }
 
 const SPANISH_ROBOTS_ALIGNED_ROUTES = [
+  "/es/pricing",
   "/es/about",
   "/es/contact",
   "/es/assessment",
@@ -296,9 +308,30 @@ export function withSpanishSitemapEntry(xml: string): string {
   if (!xml.includes("<loc>https://beaconmomentum.com/es/the-watch/webinar</loc>")) {
     entries += WATCH_SITEMAP_ES_ENTRY;
   }
-  for (const en of ["/about", "/contact", "/assessment", "/field-guides"]) {
-    const english = `<loc>https://beaconmomentum.com${en}</loc>`;
-    const spanish = `<loc>https://beaconmomentum.com/es${en}</loc>`;
+  if (!xml.includes("<loc>https://beaconmomentum.com/es/the-watch/checkout</loc>")) {
+    entries +=
+      "  <url>\n" +
+      "    <loc>https://beaconmomentum.com/es/the-watch/checkout</loc>\n" +
+      "    <changefreq>weekly</changefreq>\n" +
+      "    <priority>0.7</priority>\n" +
+      "  </url>\n";
+  }
+  const pairs: ReadonlyArray<[string, string]> = [
+    ["/", "/es"],
+    ["/the-watch", "/es/the-watch"],
+    ["/pricing", "/es/pricing"],
+    ["/home-lab-pack", "/es/home-lab-pack"],
+    ["/about", "/es/about"],
+    ["/contact", "/es/contact"],
+    ["/assessment", "/es/assessment"],
+    ["/field-guides", "/es/field-guides"],
+    ["/privacy", "/es/privacy"],
+    ["/terms", "/es/terms"],
+    ["/refund", "/es/refund"],
+  ];
+  for (const [en, es] of pairs) {
+    const english = en === "/" ? "<loc>https://beaconmomentum.com/</loc>" : "<loc>https://beaconmomentum.com" + en + "</loc>";
+    const spanish = "<loc>https://beaconmomentum.com" + es + "</loc>";
     if (!xml.includes(english) || xml.includes(spanish)) continue;
     const block = Array.from(xml.matchAll(/<url>([\s\S]*?)<\/url>/g)).find((match) => match[1].includes(english));
     const changefreq = block?.[1].match(/<changefreq>(.*?)<\/changefreq>/)?.[1] ?? "monthly";
