@@ -272,7 +272,7 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
               }}
             >
               <source src={videoUrl} type={videoUrl.toLowerCase().includes(".mp4") ? "video/mp4" : undefined} />
-              {!es && captionsUrl && <track kind="captions" srcLang={es ? "es" : "en"} label={es ? ES_WEBINAR.captionsLabel : "English"} src={captionsUrl} default />}
+              {captionsUrl && <track kind="captions" srcLang={es ? "es" : "en"} label={es ? ES_WEBINAR.captionsLabel : "English"} src={captionsUrl} default />}
               {es ? ES_WEBINAR.videoUnsupported : "Your browser does not support embedded video."}{" "}
               <a href={videoUrl} style={{ color: C.amber }}>
                 {es ? ES_WEBINAR.openRecording : "Open the webinar recording"}
@@ -300,6 +300,27 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
                 Descargar transcripción del webinar (VTT)
               </a>
             </p>
+          )}
+          {!es && videoUrl && captionsUrl && (
+            <div style={{ margin: "0.75rem 0 0", fontSize: "0.9rem", lineHeight: 1.6, display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center" }}>
+              <a
+                href="/media/webinar/the-watch-webinar-en.txt"
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: C.amber, display: "inline-flex", alignItems: "center", minHeight: "44px", textDecoration: "underline" }}
+              >
+                Read or download full English transcript (TXT)
+              </a>
+              <a
+                href={captionsUrl}
+                download="the-watch-webinar-en.vtt"
+                type="text/vtt"
+                hrefLang="en"
+                style={{ color: C.mist, display: "inline-flex", alignItems: "center", minHeight: "44px", textDecoration: "underline" }}
+              >
+                Download English captions (VTT)
+              </a>
+            </div>
           )}
         </div>
 
