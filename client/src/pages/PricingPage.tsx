@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
+import { useWatchWebinarLinkClick } from "@/lib/useWatchWebinarLinkClick";
 import BeaconRouteLockup from "@/components/BeaconRouteLockup";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
@@ -47,6 +48,7 @@ function FieldLabel({ children, color = C.brass }: { children: string; color?: s
 }
 
 export default function PricingPage() {
+  const onWebinarClick = useWatchWebinarLinkClick();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
@@ -121,7 +123,7 @@ export default function PricingPage() {
               Not ready for a purchase? Start free.
             </h2>
             <p style={{ color: "rgba(245,243,236,0.76)", fontSize: "1.05rem", lineHeight: 1.75, margin: "1.35rem 0 0", maxWidth: "650px" }}>Save your seat for the free January 14 home-lab webinar, or get the free weekly Beacon Brief. Both are free, and the Readiness Map is there too if you want one visible job on paper.</p>
-            <Link href="/home-lab-webinar" className="pricing-primary-action" style={{ marginTop: "2rem" }}>Save your seat for the free Jan 14 webinar <ArrowRight size={16} /></Link>
+            <Link href="/the-watch/webinar" onClick={onWebinarClick} className="pricing-primary-action" style={{ marginTop: "2rem" }}>Save your seat for the free Jan 14 webinar <ArrowRight size={16} /></Link>
           </div>
         </section>
       </main>

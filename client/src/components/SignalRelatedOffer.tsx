@@ -17,7 +17,7 @@ const OFFERS: Record<
     eyebrow: "A practical business step",
     heading: "The January 14 webinar and The Watch",
     body: "If this article is about building a small business, start with the free January 14 home-lab webinar. After it, you can join The Watch, Beacon's annual membership.",
-    href: "/home-lab-webinar",
+    href: "/the-watch/webinar",
     cta: "See the free Jan 14 webinar",
   },
   "working-session": {
