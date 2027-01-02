@@ -492,6 +492,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://beaconmomentum.com/signal/savers-match-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://beaconmomentum.com/signal/solopreneur-vs-freelancer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

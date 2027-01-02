@@ -412,6 +412,13 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
       "If a job has ended, a business has closed, or a long season of your life has come to a finish, you may find yourself asking a question that is hard to say out loud: who am I now?",
     type: "article",
   },
+  "/signal/savers-match-2027": {
+    title: "The Saver's Match: What to Know Before You Save for Retirement in 2027",
+    description: "Starting with 2027 contributions, the federal government will match up to 50% of the first $2,000 an eligible person saves for retirement, up to $1,000 per person per year.",
+    type: "article",
+    image: `${BEACON_SITE_URL}/images/editorial/hero-savers-match-2027-1200x630.webp`,
+    imageAlt: "A wooden kitchen table lit by a brass lamp, with a glass jar of coins, a navy blue piggy bank, two blank sheets of paper, a pen, and a mug of coffee.",
+  },
   "/signal/home-lab-power-outage": {
     title: "When the Power Goes Out: A Practical Plan for Your Home Lab",
     description:
