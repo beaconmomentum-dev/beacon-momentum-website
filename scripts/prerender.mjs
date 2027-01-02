@@ -67,6 +67,9 @@ function getRoutesFromSitemap() {
       } catch {}
     }
   }
+  for (const spanish of SPANISH_PRERENDER_ROUTES) {
+    routes.add(spanish);
+  }
   for (const extra of [
     "/digital-grandpa",
     "/contact",
@@ -95,10 +98,76 @@ function getRoutesFromSitemap() {
   return [...routes];
 }
 
+function prerenderMediaUrl(value) {
+  const trimmed = (value || "").trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
+  if (trimmed.startsWith("https://")) return trimmed;
+  return null;
+}
+
+export function prerenderWebinarPublicConfig(env = process.env) {
+  return {
+    ready: false,
+    publishableKey: null,
+    mode: null,
+    tiers: {},
+    videoUrl: prerenderMediaUrl(env.WATCH_WEBINAR_VIDEO_URL),
+    thumbnailUrl: prerenderMediaUrl(env.WATCH_WEBINAR_THUMBNAIL_URL),
+    captionsUrl: prerenderMediaUrl(env.WATCH_WEBINAR_CAPTIONS_URL),
+    spanishVideoUrl: prerenderMediaUrl(env.WATCH_WEBINAR_SPANISH_VIDEO_URL),
+    spanishCaptionsUrl: prerenderMediaUrl(env.WATCH_WEBINAR_SPANISH_CAPTIONS_URL),
+    spanishEnabled: ["1", "true", "yes", "on"].includes((env.WATCH_WEBINAR_SPANISH_ENABLED || "").trim().toLowerCase()),
+  };
+}
+
+// Spanish pages only render when the server-written flag marker says "on".
+// The production server adds it while WATCH_WEBINAR_SPANISH_ENABLED is on; the
+// prerender server adds it too so Spanish routes render their Spanish content.
+export const SPANISH_FLAG_MARKER = '<meta name="beacon-watch-spanish" content="on" />';
+
+export function withSpanishFlagMarker(html) {
+  const text = Buffer.isBuffer(html) ? html.toString("utf-8") : String(html);
+  if (text.includes('name="beacon-watch-spanish"')) return text;
+  return text.replace("</head>", "  " + SPANISH_FLAG_MARKER + "\n  </head>");
+}
+
+// Public Spanish pages added to /sitemap.xml at runtime while the Spanish flag is
+// on. They are not in the static sitemap, so they are listed here to be prerendered.
+// Checkout and confirmation pages are left out on purpose.
+export const SPANISH_PRERENDER_ROUTES = [
+  "/es",
+  "/es/the-watch",
+  "/es/the-watch/webinar",
+  "/es/pricing",
+  "/es/home-lab-pack",
+  "/es/about",
+  "/es/contact",
+  "/es/assessment",
+  "/es/field-guides",
+  "/es/privacy",
+  "/es/terms",
+  "/es/refund",
+];
+
 function startStaticServer() {
-  const indexHtml = fs.readFileSync(path.join(DIST_PUBLIC, "index.html"));
+  const indexHtml = withSpanishFlagMarker(fs.readFileSync(path.join(DIST_PUBLIC, "index.html")));
   const server = http.createServer((req, res) => {
     const urlPath = (req.url || "/").split("?")[0];
+    // The Watch webinar pages read their video URLs from publicConfig. Answer that
+    // one read-only query from the build environment, the same way the server does,
+    // so the Spanish page is saved with its video instead of "coming soon".
+    // Only for Spanish pages, so English prerendered pages stay exactly as before.
+    const prerenderRefererPath = (() => {
+      try { return new URL(req.headers.referer || "").pathname; } catch { return ""; }
+    })();
+    if (urlPath === "/api/trpc/watchWebinarCheckout.publicConfig" && (prerenderRefererPath === "/es" || prerenderRefererPath.startsWith("/es/"))) {
+      const payload = { result: { data: { json: prerenderWebinarPublicConfig() } } };
+      const batched = /[?&]batch=1/.test(req.url || "");
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(batched ? [payload] : payload));
+      return;
+    }
     if (urlPath.startsWith("/api/")) {
       res.writeHead(404, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ error: "Not available during prerender" }));
@@ -258,6 +327,7 @@ async function main() {
     throw new Error("[prerender] Chromium not found. Set CHROME_PATH or install /usr/bin/chromium.");
   }
   const routes = getRoutesFromSitemap();
+  console.log("[prerender] Routes to render: " + routes.length + " (" + routes.filter((r) => r === "/es" || r.startsWith("/es/")).length + " Spanish)");
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const { server, port } = await startStaticServer();
