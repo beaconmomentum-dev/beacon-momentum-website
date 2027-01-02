@@ -253,6 +253,7 @@ function parseArticles() {
       if (article.id === "finance-video-facts-and-theories") article.relatedOffer = null;
       // Jan 1, 2027: "When the Power Goes Out" ends with the standard Watch panel, like "When Claims Get Checked"; no separate sales panel.
       if (article.id === "home-lab-power-outage") article.relatedOffer = null;
+      if (article.id === "savers-match-2027") article.relatedOffer = null;
       const previous = byId.get(id);
       if (!previous || (article.body && article.body.length > (previous.body || "").length)) {
         byId.set(id, article);
