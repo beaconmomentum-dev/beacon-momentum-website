@@ -369,7 +369,6 @@ function sitemapXml(articles, notes) {
     ["https://beaconmomentum.com/home-lab-webinar", "weekly", "0.8"],
     ["https://beaconmomentum.com/home-lab-webinar/replay", "weekly", "0.6"],
     ["https://beaconmomentum.com/home-lab-webinar/worksheet", "monthly", "0.5"],
-    ["https://beaconmomentum.com/home-lab-pack", "weekly", "0.6"],
     ["https://beaconmomentum.com/contact", "monthly", "0.5"],
     ["https://beaconmomentum.com/company", "monthly", "0.4"],
     ["https://beaconmomentum.com/start", "monthly", "0.5"],

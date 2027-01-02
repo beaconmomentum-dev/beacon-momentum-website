@@ -20,9 +20,11 @@ describe("Watch webinar routes and copy", () => {
     expect(source("client/src/App.tsx")).toContain('path="/partners/watch"');
     expect(source("client/src/App.tsx")).toContain('path="/the-watch/checkout"');
     expect(source("client/src/pages/TheWatchCheckoutPage.tsx")).toContain("watchRateAt()");
-    expect(source("client/src/components/SharedNav.tsx")).not.toContain("/the-watch/webinar");
-    expect(source("client/src/components/SharedNav.tsx")).toContain("/home-lab-webinar");
-    expect(source("client/src/components/SharedFooter.tsx")).toContain("/home-lab-webinar");
+    // Jan 2, 2027: the top-nav and footer "Free Webinar" links point to the Watch webinar.
+    expect(source("client/src/components/SharedNav.tsx")).toContain('{ label: "Free Webinar", href: "/the-watch/webinar" }');
+    expect(source("client/src/components/SharedNav.tsx")).not.toContain("/home-lab-webinar");
+    expect(source("client/src/components/SharedFooter.tsx")).toContain('{ label: "Free Webinar", href: "/the-watch/webinar" }');
+    expect(source("client/src/components/SharedFooter.tsx")).not.toContain("/home-lab-webinar");
     expect(source("client/src/pages/TheWatchPage.tsx")).toContain('href="/the-watch/webinar"');
     expect(source("client/public/sitemap.xml")).toContain("https://beaconmomentum.com/the-watch/webinar");
     expect(source("client/public/sitemap.xml")).not.toContain("https://beaconmomentum.com/the-watch/webinar-checkout");

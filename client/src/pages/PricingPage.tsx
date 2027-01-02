@@ -65,7 +65,7 @@ export default function PricingPage() {
                   <em style={{ color: "rgba(245,243,236,0.76)", fontWeight: 500 }}>Three simple steps.</em>
                 </h1>
                 <p style={{ color: "rgba(245,243,236,0.78)", fontSize: "clamp(1.02rem, 1.7vw, 1.2rem)", lineHeight: 1.75, margin: "1.7rem 0 0", maxWidth: "650px" }}>
-                  Start free with the January 14 home-lab webinar or the weekly Beacon Brief. If you want a written look at your business, the $49 Full Signal Check is the next step. When you are ready to go deeper, The Watch, the Home-Lab Pack, and the $297 Working Session are here.
+                  Start free with the January 14 home-lab webinar or the weekly Beacon Brief. If you want a written look at your business, the $49 Full Signal Check is the next step. When you are ready to go deeper, The Watch and the $297 Working Session are here.
                 </p>
               </div>
               <aside className="pricing-hero-note">
@@ -79,10 +79,10 @@ export default function PricingPage() {
         <div className="container" style={{ padding: "2.5rem 1.25rem 0" }}>
           <PlainAnswerFaq
             tone="light"
-            answer={`Start here is Beacon Momentum's pricing page. Begin with the free January 14, 2027 home-lab webinar or the weekly Beacon Brief. The Full Signal Check is $49. The Watch is ${WATCH_RATE.price} for the year at the current rate. The Home-Lab Pack is $1,197 or $1,597. The Working Session is $297. Bob Burr runs Beacon Momentum LLC from his home AI lab in Cheshire, Massachusetts.`}
+            answer={`Start here is Beacon Momentum's pricing page. Begin with the free January 14, 2027 home-lab webinar or the weekly Beacon Brief. The Full Signal Check is $49. The Watch is ${WATCH_RATE.price} for the year at the current rate. The Working Session is $297. Bob Burr runs Beacon Momentum LLC from his home AI lab in Cheshire, Massachusetts.`}
             faqs={[
-              { question: "What is this page?", answer: "A plain map of the free start, the $49 Full Signal Check, The Watch, the Home-Lab Pack, and the Working Session." },
-              { question: "What does it cost?", answer: `The webinar and Beacon Brief are free. Full Signal Check is $49. The Watch is ${WATCH_RATE.priceLabel}. Home-Lab Pack is $1,197 or $1,597. Working Session is $297.` },
+              { question: "What is this page?", answer: "A plain map of the free start, the $49 Full Signal Check, The Watch, and the Working Session." },
+              { question: "What does it cost?", answer: `The webinar and Beacon Brief are free. Full Signal Check is $49. The Watch is ${WATCH_RATE.priceLabel}. Working Session is $297.` },
               { question: "Who is it for?", answer: "People choosing the smallest useful next step with Beacon Momentum or Beacon Labs." },
               { question: "Who runs it?", answer: "Bob Burr of Beacon Momentum LLC." },
             ]}

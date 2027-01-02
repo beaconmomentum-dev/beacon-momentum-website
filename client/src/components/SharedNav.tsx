@@ -24,7 +24,7 @@ type NavigationLink = { label: string; href: string; external?: boolean; };
 
 const PRIMARY_LINKS_EN: NavigationLink[] = [
   { label: "The Watch", href: "/the-watch" },
-  { label: "Free Webinar", href: "/home-lab-webinar" },
+  { label: "Free Webinar", href: "/the-watch/webinar" },
   { label: "Start here", href: "/pricing" },
   { label: "Signal", href: "/signal" },
   { label: "About Bob", href: "/about" },

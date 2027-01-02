@@ -5,7 +5,7 @@ import { Link } from "wouter";
  * FrontDoorLadder — the approved 3-step front door (Dec 20, 2026).
  * Step 1 free entry (Jan 14 webinar + weekly Beacon Brief),
  * Step 2 low-friction paid ($49 Full Signal Check),
- * Step 3 core offers (The Watch, Home-Lab Pack, $297 Working Session).
+ * Step 3 core offers (The Watch, $297 Working Session).
  * Used on the homepage and on /pricing ("Start here").
  */
 type LadderLink = { label: string; href: string; external?: boolean; note?: string };
@@ -35,7 +35,6 @@ const STEPS: { step: string; label: string; title: string; body: string; links: 
     body: "Pick the one that fits the work in front of you. Every term is on the page before you pay.",
     links: [
       { label: "The Watch — annual membership", href: "/the-watch" },
-      { label: "Home-Lab Pack", href: "/home-lab-pack", note: "Offered after the webinar." },
       { label: "$297 Working Session", href: "https://beaconlabs.ai/working-session/", external: true },
     ],
   },

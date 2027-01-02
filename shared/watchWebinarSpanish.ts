@@ -125,7 +125,7 @@ export const WATCH_WEBINAR_ES_METADATA = {
   pricing: {
     title: "Precios — Beacon Momentum",
     description:
-      "Precios vigentes de Beacon Momentum y Beacon Labs: comience gratis, consulte The Watch, el Home-Lab Pack, Full Signal Check y Working Session.",
+      "Precios vigentes de Beacon Momentum y Beacon Labs: comience gratis, consulte The Watch, Full Signal Check y Working Session.",
     robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   about: {
@@ -314,7 +314,7 @@ export function withSpanishSitemapEntry(xml: string): string {
     ["/", "/es"],
     ["/the-watch", "/es/the-watch"],
     ["/pricing", "/es/pricing"],
-    ["/home-lab-pack", "/es/home-lab-pack"],
+    // /home-lab-pack and /es/home-lab-pack are retired (301 to The Watch), so neither is listed.
     ["/about", "/es/about"],
     ["/contact", "/es/contact"],
     ["/assessment", "/es/assessment"],

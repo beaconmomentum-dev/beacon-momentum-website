@@ -140,7 +140,6 @@ export const SPANISH_PRERENDER_ROUTES = [
   "/es/the-watch",
   "/es/the-watch/webinar",
   "/es/pricing",
-  "/es/home-lab-pack",
   "/es/about",
   "/es/contact",
   "/es/assessment",
