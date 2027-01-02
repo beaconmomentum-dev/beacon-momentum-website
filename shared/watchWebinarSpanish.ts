@@ -216,7 +216,8 @@ export function watchSpanishMetadataFor(pathname: string) {
       return {
         title: "Inscripción segura en The Watch",
         description: "Complete su inscripción anual segura en The Watch.",
-        robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+        // Checkout stays noindex, matching the English /the-watch/checkout.
+        robots: "noindex, follow",
       };
     case "/es/the-watch/confirmation":
       return {
@@ -308,14 +309,7 @@ export function withSpanishSitemapEntry(xml: string): string {
   if (!xml.includes("<loc>https://beaconmomentum.com/es/the-watch/webinar</loc>")) {
     entries += WATCH_SITEMAP_ES_ENTRY;
   }
-  if (!xml.includes("<loc>https://beaconmomentum.com/es/the-watch/checkout</loc>")) {
-    entries +=
-      "  <url>\n" +
-      "    <loc>https://beaconmomentum.com/es/the-watch/checkout</loc>\n" +
-      "    <changefreq>weekly</changefreq>\n" +
-      "    <priority>0.7</priority>\n" +
-      "  </url>\n";
-  }
+  // The Spanish checkout is noindex, like the English checkout, so it stays out of the sitemap.
   const pairs: ReadonlyArray<[string, string]> = [
     ["/", "/es"],
     ["/the-watch", "/es/the-watch"],
