@@ -11,6 +11,8 @@ import { registerHomeLabConfirmationGate } from "../homeLab/confirmationRoute";
 import { startHomeLabReminderScheduler } from "../homeLab/reminders";
 import { getHomeLabLedger } from "../homeLab/ledger";
 import { registerHomeLabUnsubscribeRoutes } from "../homeLab/unsubscribe";
+import { registerWatchReplayRoutes } from "../watchReplay/routes";
+import { startWatchReplayScheduler } from "../watchReplay/service";
 import {
   registerWatchStripeTestWebhook,
   registerWatchStripeWebhook,
@@ -164,6 +166,9 @@ async function startServer() {
   // Dec 17, 2026: one-click unsubscribe from the webinar emails.
   registerHomeLabUnsubscribeRoutes(app);
 
+  // Optional "email me the replay" confirm and unsubscribe links (off unless WATCH_REPLAY_CAPTURE_ENABLED=1).
+  registerWatchReplayRoutes(app);
+
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);
   } else {
@@ -185,6 +190,7 @@ async function startServer() {
   if (port !== preferredPort)
     console.log(`Port ${preferredPort} is busy, using port ${port} instead`);
   if (process.env.NODE_ENV === "production") startHomeLabReminderScheduler(getHomeLabLedger);
+  startWatchReplayScheduler();
   server.listen(port, host, () =>
     console.log(`Server running on http://${host || "localhost"}:${port}/`),
   );

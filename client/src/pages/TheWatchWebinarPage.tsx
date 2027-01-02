@@ -41,6 +41,7 @@ import {
 } from "@shared/watchWebinarOffer";
 import SpanishCommunityCommitment from "@/components/SpanishCommunityCommitment";
 import WebinarPlayerWithOverlays from "@/components/WebinarPlayerWithOverlays";
+import WatchReplayCaptureForm from "@/components/WatchReplayCaptureForm";
 
 const C = {
   deep: "#071523",
@@ -323,6 +324,8 @@ function WatchWebinarPageContent({ lang, spanishEnabled }: { lang: WatchLanguage
             </div>
           )}
         </div>
+
+        <WatchReplayCaptureForm lang={es ? "es" : "en"} />
 
         <section ref={offerRef} style={{ marginTop: "2rem", padding: "1.25rem", background: C.water, border: `1px solid ${C.line}` }}>
           <h2 style={{ margin: 0, fontSize: "1.25rem" }}>{es ? ES_WEBINAR.offerTitle : "Join The Watch"}</h2>
