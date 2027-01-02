@@ -10,7 +10,7 @@ export const ES_WEBINAR = {
   lockupDescriptor: "The Watch · Webinar",
   eyebrow: "Webinar de Beacon Momentum",
   title: "Webinar de The Watch",
-  lead: "Hágase miembro de The Watch: $997 por el año.",
+  lead: "Hágase miembro de The Watch: $997 al año.",
   partnerIntro: (partnerName: string) =>
     `${partnerName} le envió esta invitación. Nuestro programa de socios funciona a través de Trusted Internet Marketing, una marca de Beacon. ${partnerName} puede recibir una comisión si compra.`,
   videoUnsupported: "Su navegador no puede reproducir videos integrados.",
@@ -23,7 +23,7 @@ export const ES_WEBINAR = {
   captionsLabel: "Español",
   offerTitle: "Únase a The Watch",
   offerBody:
-    "La membresía de The Watch cuesta $997 por el año. El DIY Home Lab opcional da un total de $1,497. El DIY Home Lab opcional junto con construir agentes de forma segura da un total de $1,997. Elija una sola mejora, o ninguna. Las dos mejoras no se suman.",
+    "La membresía de The Watch cuesta $997 al año. El DIY Home Lab opcional da un total de $1,497. El DIY Home Lab opcional junto con construir agentes de forma segura da un total de $1,997. Elija una sola mejora, o ninguna. Las dos mejoras no se suman.",
   dfy: "¿Quiere la construcción hecha por nosotros? Empieza en $2,497 con la membresía de The Watch y no se cobra aquí. Únase primero, luego definimos la construcción con usted.",
   continueToEnrollment: "Continuar a la inscripción del webinar",
   paymentLine:
@@ -44,7 +44,7 @@ export const ES_WEBINAR_FAQ = [
   {
     question: "¿Cuánto cuesta?",
     answer:
-      "La membresía de The Watch cuesta $997 por el año. Si agrega el DIY Home Lab, el total es $1,497. Si agrega el DIY Home Lab y construir agentes de forma segura, el total es $1,997. Puede elegir una sola mejora, o ninguna.",
+      "La membresía de The Watch cuesta $997 al año. Si agrega el DIY Home Lab, el total es $1,497. Si agrega el DIY Home Lab y construir agentes de forma segura, el total es $1,997. Puede elegir una sola mejora, o ninguna.",
   },
   {
     question: "¿Qué es la construcción hecha por nosotros?",
@@ -54,7 +54,7 @@ export const ES_WEBINAR_FAQ = [
   {
     question: "¿La membresía se renueva?",
     answer:
-      "Sí. The Watch es una membresía anual que se renueva automáticamente a $997 por el año, a menos que cancele antes de la fecha de renovación. Las mejoras opcionales hágalo usted mismo son un cargo único y no se renuevan.",
+      "Sí. The Watch es una membresía anual que se renueva automáticamente a $997 al año, a menos que cancele antes de la fecha de renovación. Las mejoras opcionales hágalo usted mismo son un cargo único y no se renuevan.",
   },
   {
     question: "¿Puedo cancelar o pedir un reembolso?",
@@ -64,7 +64,7 @@ export const ES_WEBINAR_FAQ = [
   {
     question: "¿Para quién es?",
     answer:
-      "Para personas adultas que quieren una membresía práctica de habilidades de IA, no una prueba gratis ni una suscripción con varios niveles.",
+      "Para personas adultas que quieren una membresía práctica de habilidades de IA, no una prueba gratuita ni una suscripción con varios niveles.",
   },
 ] as const;
 
@@ -118,7 +118,7 @@ export const ES_CHECKOUT = {
   termsTitle: "Términos de renovación, cancelación y reembolso",
   renewalLabel: "Membresía anual y renovación:",
   renewalBody:
-    "The Watch es una membresía anual ($997 por el año) sin prueba gratis. Su membresía de The Watch se renueva automáticamente a $997 por el año, a menos que cancele antes de la fecha de renovación. Cualquier mejora opcional hágalo usted mismo que elija arriba es un cargo único que se hace hoy y no se renueva.",
+    "The Watch es una membresía anual ($997 al año) sin prueba gratuita. Su membresía de The Watch se renueva automáticamente a $997 al año, a menos que cancele antes de la fecha de renovación. Cualquier mejora opcional hágalo usted mismo que elija arriba es un cargo único que se hace hoy y no se renueva.",
   refundLabel: "Política de reembolsos:",
   refundBody:
     "Un pago exitoso compra el acceso por el año en curso. Salvo que la ley aplicable lo exija o que Beacon Momentum indique otra cosa por escrito para una oferta específica, los pagos de la membresía anual no son reembolsables después de completarse el pago.",
