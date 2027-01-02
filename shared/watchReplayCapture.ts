@@ -240,7 +240,7 @@ export function buildWatchReplayFollowupEmail(input: {
         "Y si todavía no ha visto la repetición, aquí está:",
         replay,
         "",
-        "Damos la hoja de ruta y un camino comprobado hacia adelante. Sin su constancia, no hay garantía.",
+        "Damos la hoja de ruta y un camino claro hacia adelante. Sin su constancia, no hay garantía.",
         "",
         "Esta es la última nota de esta serie.",
       ];
@@ -289,7 +289,7 @@ export function buildWatchReplayFollowupEmail(input: {
       "And if you haven't watched the replay yet, here it is:",
       replay,
       "",
-      "We provide the roadmap and a proven path forward. Without your follow-through, there is no guarantee.",
+      "We provide the roadmap and a clear path forward. Without your follow-through, there is no guarantee.",
       "",
       "This is the last note in this series.",
     ];
