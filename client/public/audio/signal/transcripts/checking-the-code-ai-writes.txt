@@ -1,0 +1,21 @@
+Checking the Code AI Writes. Why the Final Judgment Still Belongs to Us.
+
+In our last brief, we looked at AI tools that find suspicious data in science papers. A person still had to examine each case. The same goes for code written by AI.
+
+On December 31, 2026, SpaceX Super Intelligence, formerly xAI, launched Grok 5 in beta.
+
+SpaceX says Grok 5 built a playable Manhattan using 29,000 AI agents and 4.5 million lines of code. That's a lot of code, but the amount doesn't tell us how well it works. One outside reviewer ran the public demo on an older graphics chip and saw about 8 frames per second. SpaceX's launch page doesn't say how much people directed the work.
+
+SpaceX reports that Grok 5 leads its own rocket and vehicle engineering tests. The independent firm Artificial Analysis gives it 60 on its overall index, up from 34 for Grok 4.7. That puts it behind leading models from Anthropic and OpenAI, but Grok 5 ranked first on the firm's test of office projects.
+
+On a knowledge test from the same firm, Grok 5 got about 49% of the questions right, compared with 76% for Claude Opus 5.6. On the rest, it usually held back or gave a partial answer instead of making one up. Both parts of that result are worth knowing.
+
+So what should you do if you use AI to build something, even a simple booking form or price calculator?
+
+Treat what the AI gives you as a first draft. Decide beforehand what the tool should do, then test it with sample data, including mistakes like a blank form. Name one person who is responsible for approving it and fixing it.
+
+Don't build on any one AI company. Keep your code, data, and instructions in formats you control, so you can switch tools. And compare company charts with independent tests before you choose.
+
+Writing code is becoming the easy part. Knowing whether it's right is the hard part, and that still belongs to us.
+
+If an AI tool gave you 4.5 million lines of code tomorrow, what evidence would you ask for before you trusted it with your business?

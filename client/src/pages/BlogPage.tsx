@@ -33,6 +33,7 @@ import { SIGNAL_STARTING_OVER_2026_12_22_SUMMARIES } from "@/data/signalStarting
 import { SIGNAL_SMALL_START_2026_12_22_SUMMARIES } from "@/data/signalSmallStart20261222";
 import { SIGNAL_GET_FOUND_2026_12_31_SUMMARIES } from "@/data/signalGetFound20261231";
 import { SIGNAL_CLAIMS_CHECKED_2026_12_31_SUMMARIES } from "@/data/signalClaimsChecked20261231";
+import { SIGNAL_CHECKING_CODE_AI_WRITES_2027_01_02_SUMMARIES } from "@/data/signalCheckingCodeAiWrites20270102";
 import { SIGNAL_SAVERS_MATCH_2027_01_02_SUMMARIES } from "@/data/signalSaversMatch20270102";
 import { SIGNAL_HOME_LAB_POWER_2027_01_01_SUMMARIES } from "@/data/signalHomeLabPower20270101";
 import { SIGNAL_FINANCE_VIDEO_2027_01_01_SUMMARIES } from "@/data/signalFinanceVideo20270101";
@@ -67,6 +68,7 @@ interface Article {
 }
 
 const ARTICLES = applySignalArchiveDates([
+  ...SIGNAL_CHECKING_CODE_AI_WRITES_2027_01_02_SUMMARIES,
   ...SIGNAL_SAVERS_MATCH_2027_01_02_SUMMARIES,
   ...SIGNAL_HOME_LAB_POWER_2027_01_01_SUMMARIES,
   ...SIGNAL_FINANCE_VIDEO_2027_01_01_SUMMARIES,

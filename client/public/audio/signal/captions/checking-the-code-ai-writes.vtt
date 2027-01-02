@@ -1,0 +1,175 @@
+WEBVTT
+
+1
+00:00:00.380 --> 00:00:02.160
+Checking the Code AI Writes.
+
+2
+00:00:02.590 --> 00:00:05.140
+Why the Final Judgment
+Still Belongs to Us.
+
+3
+00:00:05.930 --> 00:00:07.055
+In our last brief,
+
+4
+00:00:07.225 --> 00:00:10.915
+we looked at AI tools that find
+suspicious data in science papers.
+
+5
+00:00:11.245 --> 00:00:13.595
+A person still had to examine each case.
+
+6
+00:00:13.925 --> 00:00:16.095
+The same goes for code written by AI.
+
+7
+00:00:16.630 --> 00:00:20.242
+On December 31, 2026,
+SpaceX Super Intelligence,
+
+8
+00:00:20.512 --> 00:00:24.382
+formerly xAI, launched Grok 5 in beta.
+
+9
+00:00:24.865 --> 00:00:27.975
+SpaceX says Grok 5 built a playable Manhattan
+using
+
+10
+00:00:27.975 --> 00:00:32.185
+29,000 AI agents and
+4.5 million lines of code.
+
+11
+00:00:32.555 --> 00:00:35.965
+That's a lot of code, but the amount
+doesn't tell us how well it works.
+
+12
+00:00:36.165 --> 00:00:38.912
+One outside reviewer ran the public demo
+on an older
+
+13
+00:00:38.912 --> 00:00:41.943
+graphics chip and saw about
+8 frames per second.
+
+14
+00:00:42.653 --> 00:00:46.230
+SpaceX's launch page doesn't say
+how much people directed the work.
+
+15
+00:00:46.650 --> 00:00:51.383
+SpaceX reports that Grok 5 leads its own
+rocket and vehicle engineering tests.
+
+16
+00:00:51.612 --> 00:00:56.042
+The independent firm Artificial Analysis
+gives it 60 on its overall index,
+
+17
+00:00:56.052 --> 00:00:59.250
+up from 34 for Grok 4.7.
+
+18
+00:00:59.420 --> 00:01:03.160
+That puts it behind leading
+models from Anthropic and OpenAI,
+
+19
+00:01:03.690 --> 00:01:07.140
+but Grok 5 ranked first on
+the firm's test of office projects.
+
+20
+00:01:07.625 --> 00:01:09.590
+On a knowledge test from the same firm,
+
+21
+00:01:09.590 --> 00:01:16.140
+Grok 5 got about 49% of the questions right,
+compared with 76% for Claude Opus 5.6.
+
+22
+00:01:16.310 --> 00:01:21.458
+On the rest, it usually held back
+or gave a partial answer instead of making one up.
+
+23
+00:01:21.928 --> 00:01:24.137
+Both parts of that result
+are worth knowing.
+
+24
+00:01:24.605 --> 00:01:27.500
+So what should you do if you
+use AI to build something,
+
+25
+00:01:27.670 --> 00:01:30.540
+even a simple booking
+form or price calculator?
+
+26
+00:01:31.000 --> 00:01:33.507
+Treat what the AI gives
+you as a first draft.
+
+27
+00:01:33.818 --> 00:01:36.128
+Decide beforehand what the tool should do,
+
+28
+00:01:36.357 --> 00:01:39.870
+then test it with sample data,
+including mistakes like a blank form.
+
+29
+00:01:40.035 --> 00:01:43.900
+Name one person who is responsible
+for approving it and fixing it.
+
+30
+00:01:44.320 --> 00:01:46.360
+Don't build on any one AI company.
+
+31
+00:01:46.650 --> 00:01:50.050
+Keep your code, data,
+and instructions in formats you control,
+
+32
+00:01:50.050 --> 00:01:51.880
+so you can switch tools.
+
+33
+00:01:52.110 --> 00:01:55.400
+And compare company charts
+with independent tests before you choose.
+
+34
+00:01:55.865 --> 00:01:58.005
+Writing code is becoming the easy part.
+
+35
+00:01:58.075 --> 00:02:02.085
+Knowing whether it's right is the hard
+part, and that still belongs to us.
+
+36
+00:02:02.550 --> 00:02:06.702
+If an AI tool gave you
+4.5 million lines of code tomorrow,
+
+37
+00:02:06.992 --> 00:02:10.322
+what evidence would you ask for
+before you trusted it with your business?

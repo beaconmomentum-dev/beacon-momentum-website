@@ -419,6 +419,13 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
     image: `${BEACON_SITE_URL}/images/editorial/hero-savers-match-2027-1200x630.webp`,
     imageAlt: "A wooden kitchen table lit by a brass lamp, with a glass jar of coins, a navy blue piggy bank, two blank sheets of paper, a pen, and a mug of coffee.",
   },
+  "/signal/checking-the-code-ai-writes": {
+    title: "Checking the Code AI Writes: Why the Final Judgment Still Belongs to Us",
+    description: "AI is making it easier to write code, which puts more weight on the job that remains ours: deciding whether that code is right.",
+    type: "article",
+    image: `${BEACON_SITE_URL}/images/editorial/hero-checking-the-code-ai-writes-1200x630.webp`,
+    imageAlt: "A wooden desk in warm brass lamplight, with a tablet showing soft blurred navy and amber shapes, a printed sheet of plain colored blocks, a checklist card with empty boxes and check marks, a brass pen, and a navy mug.",
+  },
   "/signal/home-lab-power-outage": {
     title: "When the Power Goes Out: A Practical Plan for Your Home Lab",
     description:
