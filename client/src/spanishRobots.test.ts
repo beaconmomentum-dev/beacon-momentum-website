@@ -5,8 +5,9 @@ import { getRouteMetadata, renderRouteMetadata } from "../../shared/routeMetadat
 import { spanishRenderedRobots, withSpanishSitemapEntry } from "../../shared/watchWebinarSpanish";
 
 const index = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
-const publicPages = ["/es/about", "/es/contact", "/es/assessment", "/es/field-guides", "/es/pricing", "/es/the-watch/checkout", "/es/home-lab-pack"];
+const publicPages = ["/es/about", "/es/contact", "/es/assessment", "/es/field-guides", "/es/pricing", "/es/home-lab-pack"];
 const privatePages = [
+  "/es/the-watch/checkout",
   "/es/the-watch/confirmation",
   "/es/home-lab-pack/confirmation",
   "/es/home-lab-webinar/worksheet",
@@ -36,7 +37,7 @@ describe("Spanish page robots", () => {
       expect(spanishRenderedRobots(route)).toBe(expected);
       expect(spanishRenderedRobots(route + "/")).toBe(expected);
     }
-    for (const route of publicPages.filter((r) => r !== "/es/the-watch/checkout")) {
+    for (const route of publicPages) {
       expect(getRouteMetadata(route.slice(3)).robots ?? index).toBe(index);
     }
   });
