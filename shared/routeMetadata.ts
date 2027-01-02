@@ -165,7 +165,7 @@ const ROUTE_METADATA: Record<string, RouteMetadata> = {
   "/pricing": {
     title: "Start Here: Free Webinar, Beacon Brief, and Next Steps",
     description:
-      "Start here with Beacon Momentum: the free January 14 home-lab webinar and weekly Beacon Brief, the $49 Full Signal Check, then The Watch, the Home-Lab Pack, or a Working Session.",
+      "Start here with Beacon Momentum: the free January 14 home-lab webinar and weekly Beacon Brief, the $49 Full Signal Check, then The Watch or a Working Session.",
   },
   "/ReadinessMap": {
     title: "The Readiness Map",

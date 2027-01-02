@@ -67,6 +67,13 @@ const PRECISE: Record<string, LegacyRule> = {
     status: 301,
     location: "/signal/helping-local-businesses-get-found-online",
   },
+  // Jan 2, 2027: the Home-Lab Pack ($1,197 / $1,597) is retired. Its pages now point
+  // to the current Watch offer. The pack checkout code, Stripe products, and webhook
+  // handling stay in place; only the public pages redirect. Query strings (?ref=) are kept.
+  "/home-lab-pack": { status: 301, location: "/the-watch" },
+  "/home-lab-pack/confirmation": { status: 301, location: "/the-watch" },
+  "/es/home-lab-pack": { status: 301, location: "/es/the-watch" },
+  "/es/home-lab-pack/confirmation": { status: 301, location: "/es/the-watch" },
   "/login": { status: 404 },
   "/studio": { status: 404 },
   "/mentor-matching": { status: 404 },

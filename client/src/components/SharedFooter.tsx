@@ -25,7 +25,7 @@ export default function SharedFooter({ lang }: { lang?: "en" | "es" } = {}) {
       ]
     : [
         { label: "The Watch", href: "/the-watch" },
-        { label: "Free Webinar", href: "/home-lab-webinar" },
+        { label: "Free Webinar", href: "/the-watch/webinar" },
         { label: "The Readiness Map", href: "/ReadinessMap" },
         { label: "The Signal", href: "/signal" },
         { label: "Resources", href: "/resources" },
@@ -75,7 +75,7 @@ export default function SharedFooter({ lang }: { lang?: "en" | "es" } = {}) {
         },
         {
           label: "Trusted Internet Marketing — Programa de socios",
-          sublabel: "Programa de referidos de Home-Lab Pack para creadores que enseñan primero.",
+          sublabel: "Programa de socios del webinar de The Watch: $150, $225 o $300 en la primera compra, con retención de 30 días, más un bono opcional de hasta 20%.",
           href: "https://trustedinternetmarketing.com/es/partners",
           external: true,
         },
@@ -107,7 +107,7 @@ export default function SharedFooter({ lang }: { lang?: "en" | "es" } = {}) {
         },
         {
           label: "Trusted Internet Marketing — partner program",
-          sublabel: "Home-Lab Pack referral program for creators who teach first.",
+          sublabel: "Watch webinar partner program: $150, $225, or $300 on the first purchase, with a 30-day hold, plus an optional bonus of up to 20%.",
           href: "https://trustedinternetmarketing.com/partners",
           external: true,
         },

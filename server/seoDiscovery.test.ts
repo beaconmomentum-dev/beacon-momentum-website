@@ -75,7 +75,9 @@ describe("SEO and AI-discovery fixes", () => {
     expect(watchWebinar).not.toContain("noindex");
     expect(watchWebinarCheckout).toContain('content="noindex, follow"');
     expect(webinar).toContain('"@type":"Event"');
-    expect(pack).toContain('"price":"1197"');
+    // The Home-Lab Pack is retired; its Product structured data is no longer emitted.
+    expect(pack).not.toContain('"price":"1197"');
+    expect(pack).not.toContain('"@type": "Product"');
     expect(article).toContain('"@type":"Article"');
     expect(article).toContain('"@type":"BreadcrumbList"');
   });

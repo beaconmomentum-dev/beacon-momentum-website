@@ -4,6 +4,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { trpc } from "@/lib/trpc";
 import { getPartnerRef } from "@/lib/partnerRef";
 import HomeLabLayout, { LAB } from "@/components/HomeLabLayout";
+import WatchOfferForHomeLab from "@/components/WatchOfferForHomeLab";
 import PlainAnswerFaq from "@/components/PlainAnswerFaq";
 import {
   FIELD_NOTES_CHECKBOX,
@@ -103,7 +104,7 @@ export default function HomeLabWebinarPage() {
             {HOME_LAB_HOUR.map((item) => <li key={item} style={{ marginBottom: "0.7rem" }}>{item}</li>)}
           </ul>
           <p style={{ color: LAB.mist, lineHeight: 1.65 }}>
-            After the webinar, the optional <a href="/home-lab-pack" style={{ color: LAB.amber }}>Home-Lab Pack</a> is Lab Starter at $1,197 or Lab and Plan at $1,597. Orders open January 14 at 7:00 PM ET.
+            After the webinar, you can join <a href="/the-watch" style={{ color: LAB.amber }}>The Watch</a>. Watch membership is $997 for the year. Optional DIY Home Lab is a total of $1,497. Optional DIY Home Lab and building agents securely is a total of $1,997. Choose one upgrade, or none.
           </p>
           <p style={{ color: LAB.mist, lineHeight: 1.65 }}>
             Creators can review the <a href="https://trustedinternetmarketing.com/partners" target="_blank" rel="noopener noreferrer" style={{ color: LAB.amber }}>Trusted Internet Marketing partner program</a>.
@@ -141,15 +142,19 @@ export default function HomeLabWebinarPage() {
         </form>
       </section>
 
+      <div className="container" style={{ padding: "0 1.25rem 1rem", maxWidth: "860px" }}>
+        <WatchOfferForHomeLab heading="After the webinar: join The Watch" />
+      </div>
+
       <section className="container" style={{ padding: "0 1.25rem 3rem", maxWidth: "860px" }}>
         <PlainAnswerFaq
-          answer="This is a free Beacon Momentum webinar, Build a one-person business from a home lab, on Thursday, January 14, 2027, at 7:00 PM ET. Replay stays open through January 28. Bob Burr runs it from his home AI lab in Cheshire, Massachusetts. There is no charge to attend, and the optional Home-Lab Pack is a separate later choice."
+          answer="This is a free Beacon Momentum webinar, Build a one-person business from a home lab, on Thursday, January 14, 2027, at 7:00 PM ET. Replay stays open through January 28. Bob Burr runs it from his home AI lab in Cheshire, Massachusetts. There is no charge to attend, and joining The Watch afterward is a separate, optional choice."
           faqs={[
             { question: "What is it?", answer: "A free one-hour webinar on running a one-person business from a private home AI lab." },
             { question: "What does it cost?", answer: "It is free. Replay is included through January 28, 2027." },
             { question: "Who is it for?", answer: "Anyone who wants to build something of their own with a small private setup and their own judgment still in charge." },
             { question: "When is it?", answer: "Thursday, January 14, 2027, at 7:00 PM ET." },
-            { question: "Is there a refund?", answer: "The webinar is free. The optional Home-Lab Pack has a 14-day full refund." },
+            { question: "Is there a refund?", answer: "The webinar is free. See the refund and cancellation policy for The Watch." },
             { question: "Who runs it?", answer: "Bob Burr of Beacon Momentum LLC." },
             ...HOME_LAB_FAQ,
           ]}

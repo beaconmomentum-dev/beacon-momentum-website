@@ -5,7 +5,8 @@ import { getRouteMetadata, renderRouteMetadata } from "../../shared/routeMetadat
 import { spanishRenderedRobots, withSpanishSitemapEntry } from "../../shared/watchWebinarSpanish";
 
 const index = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
-const publicPages = ["/es/about", "/es/contact", "/es/assessment", "/es/field-guides", "/es/pricing", "/es/home-lab-pack"];
+// /es/home-lab-pack is retired (301 to /es/the-watch) and is no longer in the sitemap.
+const publicPages = ["/es/about", "/es/contact", "/es/assessment", "/es/field-guides", "/es/pricing"];
 const privatePages = [
   "/es/the-watch/checkout",
   "/es/the-watch/confirmation",

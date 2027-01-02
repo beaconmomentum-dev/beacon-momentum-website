@@ -15,8 +15,8 @@ const OFFERS: Record<
   },
   "home-lab": {
     eyebrow: "A practical business step",
-    heading: "Home-Lab Pack or the January 14 webinar",
-    body: "If this article is about building a small business, start with the free January 14 home-lab webinar. The Home-Lab Pack is the optional starter that follows it.",
+    heading: "The January 14 webinar and The Watch",
+    body: "If this article is about building a small business, start with the free January 14 home-lab webinar. After it, you can join The Watch, Beacon's annual membership.",
     href: "/home-lab-webinar",
     cta: "See the free Jan 14 webinar",
   },
@@ -38,8 +38,8 @@ export default function SignalRelatedOffer({ articleId }: { articleId: string })
   const extra =
     offerKey === "home-lab" ? (
       <p style={{ margin: "0.85rem 0 0" }}>
-        <a href="/home-lab-pack" style={{ color: "#E9BC52" }}>
-          Home-Lab Pack: Lab Starter $1,197 or Lab and Plan $1,597
+        <a href="/the-watch" style={{ color: "#E9BC52" }}>
+          The Watch: $997 for the year, $1,497 with DIY Home Lab, or $1,997 with DIY Home Lab and Building Agents Securely
         </a>
       </p>
     ) : null;

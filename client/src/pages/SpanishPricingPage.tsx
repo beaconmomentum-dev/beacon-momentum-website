@@ -110,17 +110,17 @@ export default function SpanishPricingPage() {
             <article style={{ background: "#FFFFFF", border: "1px solid " + C.line, padding: "1.75rem", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div>
                 <p style={{ color: C.teal, fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", margin: "0 0 0.5rem" }}>Mejora opcional</p>
-                <h2 style={{ fontFamily: "Georgia, serif", fontSize: "1.45rem", color: C.deep, margin: "0 0 0.4rem" }}>Home-Lab Pack</h2>
+                <h2 style={{ fontFamily: "Georgia, serif", fontSize: "1.45rem", color: C.deep, margin: "0 0 0.4rem" }}>DIY Home Lab</h2>
                 <p style={{ fontSize: "1.65rem", fontWeight: 800, color: C.deep, margin: "0 0 0.25rem" }}>
-                  $1,197 <span style={{ fontSize: "0.9rem", fontWeight: 600, color: C.muted }}>o $1,597</span>
+                  total $1,497 <span style={{ fontSize: "0.9rem", fontWeight: 600, color: C.muted }}>o total $1,997 con Building Agents Securely</span>
                 </p>
-                <p style={{ color: C.muted, fontSize: "0.84rem", margin: "0 0 1rem" }}>Pago único con The Watch incluido según la opción elegida.</p>
+                <p style={{ color: C.muted, fontSize: "0.84rem", margin: "0 0 1rem" }}>Su año de The Watch está incluido en el total. Elija una sola mejora, o ninguna.</p>
                 <p style={{ color: C.muted, fontSize: "0.95rem", lineHeight: 1.65, margin: "0 0 1rem" }}>
                   Guía paso a paso para armar su propio DIY Home Lab y construir agentes de forma segura en equipo que usted controla.
                 </p>
               </div>
               <div style={{ marginTop: "1rem" }}>
-                <Link href="/es/home-lab-pack" style={{ border: "1px solid " + C.deep, color: C.deep, padding: "0.7rem 1rem", textDecoration: "none", fontSize: "0.82rem", fontWeight: 700, display: "inline-block" }}>Ver Home-Lab Pack</Link>
+                <Link href="/es/the-watch/webinar-checkout" style={{ border: "1px solid " + C.deep, color: C.deep, padding: "0.7rem 1rem", textDecoration: "none", fontSize: "0.82rem", fontWeight: 700, display: "inline-block" }}>Ver las opciones de The Watch</Link>
               </div>
             </article>
           </div>

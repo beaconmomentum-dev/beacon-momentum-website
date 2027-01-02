@@ -186,83 +186,8 @@ export function pageStructuredDataScripts(pathname: string, now?: number): strin
     );
   }
 
-  if (path === "/home-lab-pack") {
-    scripts.push(
-      scriptTag({
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Product",
-            "@id": `${BEACON_SITE_URL}/home-lab-pack#lab-starter`,
-            name: "Home-Lab Pack: Lab Starter",
-            url: `${BEACON_SITE_URL}/home-lab-pack`,
-            description:
-              "A year of The Watch, the Home-Lab Starter Guide, the Lab Readiness Worksheet, and the webinar replay. Charged once. 14-day full refund on the pack.",
-            image: `${BEACON_SITE_URL}/images/home/beacon-routeboard-hero.webp`,
-            brand: { "@type": "Brand", name: "Beacon Momentum" },
-            offers: {
-              "@type": "Offer",
-              price: "1197",
-              priceCurrency: "USD",
-              availability: "https://schema.org/PreOrder",
-              url: `${BEACON_SITE_URL}/home-lab-pack`,
-              hasMerchantReturnPolicy: {
-                "@type": "MerchantReturnPolicy",
-                applicableCountry: "US",
-                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-                merchantReturnDays: 14,
-                returnFees: "https://schema.org/FreeReturn",
-              },
-            },
-          },
-          {
-            "@type": "Product",
-            "@id": `${BEACON_SITE_URL}/home-lab-pack#lab-and-plan`,
-            name: "Home-Lab Pack: Lab and Plan",
-            url: `${BEACON_SITE_URL}/home-lab-pack`,
-            description:
-              "Everything in Lab Starter, plus a written 30/60/90 plan for your one-person business, reviewed by Bob. Charged once. 14-day full refund on the pack.",
-            image: `${BEACON_SITE_URL}/images/home/beacon-routeboard-hero.webp`,
-            brand: { "@type": "Brand", name: "Beacon Momentum" },
-            offers: {
-              "@type": "Offer",
-              price: "1597",
-              priceCurrency: "USD",
-              availability: "https://schema.org/PreOrder",
-              url: `${BEACON_SITE_URL}/home-lab-pack`,
-              hasMerchantReturnPolicy: {
-                "@type": "MerchantReturnPolicy",
-                applicableCountry: "US",
-                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-                merchantReturnDays: 14,
-                returnFees: "https://schema.org/FreeReturn",
-              },
-            },
-          },
-        ],
-      }),
-    );
-    scripts.push(
-      scriptTag(
-        faqGraph([
-          {
-            question: "What is the Home-Lab Pack?",
-            answer:
-              "A one-person business starter from Beacon Momentum: Lab Starter at $1,197 or Lab and Plan at $1,597.",
-          },
-          {
-            question: "When can I order?",
-            answer:
-              "Orders open Thursday, January 14, 2027 at 7:00 PM ET and close Thursday, January 28, 2027 at 11:59 PM ET.",
-          },
-          {
-            question: "What is the refund?",
-            answer: "14-day full refund on the pack.",
-          },
-        ]),
-      ),
-    );
-  }
+  // Jan 2, 2027: the Home-Lab Pack is retired and /home-lab-pack redirects (301) to /the-watch,
+  // so its Product and FAQ structured data is no longer emitted.
 
   return scripts.join("\n    ");
 }
