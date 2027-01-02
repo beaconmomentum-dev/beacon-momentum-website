@@ -198,12 +198,21 @@ export function pageStructuredDataScripts(pathname: string, now?: number): strin
             url: `${BEACON_SITE_URL}/home-lab-pack`,
             description:
               "A year of The Watch, the Home-Lab Starter Guide, the Lab Readiness Worksheet, and the webinar replay. Charged once. 14-day full refund on the pack.",
+            image: `${BEACON_SITE_URL}/images/home/beacon-routeboard-hero.webp`,
+            brand: { "@type": "Brand", name: "Beacon Momentum" },
             offers: {
               "@type": "Offer",
               price: "1197",
               priceCurrency: "USD",
               availability: "https://schema.org/PreOrder",
               url: `${BEACON_SITE_URL}/home-lab-pack`,
+              hasMerchantReturnPolicy: {
+                "@type": "MerchantReturnPolicy",
+                applicableCountry: "US",
+                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                merchantReturnDays: 14,
+                returnFees: "https://schema.org/FreeReturn",
+              },
             },
           },
           {
@@ -213,12 +222,21 @@ export function pageStructuredDataScripts(pathname: string, now?: number): strin
             url: `${BEACON_SITE_URL}/home-lab-pack`,
             description:
               "Everything in Lab Starter, plus a written 30/60/90 plan for your one-person business, reviewed by Bob. Charged once. 14-day full refund on the pack.",
+            image: `${BEACON_SITE_URL}/images/home/beacon-routeboard-hero.webp`,
+            brand: { "@type": "Brand", name: "Beacon Momentum" },
             offers: {
               "@type": "Offer",
               price: "1597",
               priceCurrency: "USD",
               availability: "https://schema.org/PreOrder",
               url: `${BEACON_SITE_URL}/home-lab-pack`,
+              hasMerchantReturnPolicy: {
+                "@type": "MerchantReturnPolicy",
+                applicableCountry: "US",
+                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                merchantReturnDays: 14,
+                returnFees: "https://schema.org/FreeReturn",
+              },
             },
           },
         ],
