@@ -127,6 +127,18 @@ async function startServer() {
     res.redirect(308, `/signal${legacySearch(req)}`);
   });
 
+  // Jan 2, 2027: the retired Rise & Reclaim article. /blog/... is forwarded to
+  // /signal/... before the legacy redirects run, so send the old addresses to /signal.
+  app.get(
+    [
+      "/blog/rise-reclaim-new-path-for-survivors",
+      "/blog/rise-reclaim-new-path-for-survivors.html",
+    ],
+    (req, res) => {
+      res.redirect(301, `/signal${legacySearch(req)}`);
+    },
+  );
+
   app.get("/blog/:slug", (req, res) => {
     if (req.params.slug === "blog.html") {
       res.redirect(301, `/signal${legacySearch(req)}`);
