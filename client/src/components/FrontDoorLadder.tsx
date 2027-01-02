@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
+import { useWatchWebinarLinkClick } from "@/lib/useWatchWebinarLinkClick";
 
 /**
  * FrontDoorLadder — the approved 3-step front door (Dec 20, 2026).
@@ -17,7 +18,7 @@ const STEPS: { step: string; label: string; title: string; body: string; links: 
     title: "Start free",
     body: "Get a feel for how Beacon works before you spend anything.",
     links: [
-      { label: "Save your seat for the free Jan 14 webinar", href: "/home-lab-webinar", note: "Thursday, January 14, 2027 · 7:00 PM ET · Free" },
+      { label: "Save your seat for the free Jan 14 webinar", href: "/the-watch/webinar", note: "Thursday, January 14, 2027 · 7:00 PM ET · Free" },
       { label: "Get the free weekly Beacon Brief", href: "#free-brief", note: "One useful note a week, in plain language. Unsubscribe anytime." },
     ],
   },
@@ -71,13 +72,14 @@ const STEPS_ES: { step: string; label: string; title: string; body: string; link
 ];
 
 function LadderAction({ link }: { link: LadderLink }) {
+  const onWebinarClick = useWatchWebinarLinkClick();
   if (link.external) {
     return <a className="fdl-link" href={link.href} rel="noopener noreferrer" target="_blank">{link.label} <ArrowUpRight aria-hidden="true" size={15} /></a>;
   }
   if (link.href.startsWith("#")) {
     return <a className="fdl-link" href={link.href}>{link.label} <ArrowRight aria-hidden="true" size={15} /></a>;
   }
-  return <Link className="fdl-link" href={link.href}>{link.label} <ArrowRight aria-hidden="true" size={15} /></Link>;
+  return <Link className="fdl-link" href={link.href} onClick={link.href === "/the-watch/webinar" ? onWebinarClick : undefined}>{link.label} <ArrowRight aria-hidden="true" size={15} /></Link>;
 }
 
 export default function FrontDoorLadder({ briefHref = "#free-brief", headingLevel = "h2", lang = "en" }: { briefHref?: string; headingLevel?: "h2" | "h3"; lang?: "en" | "es" }) {

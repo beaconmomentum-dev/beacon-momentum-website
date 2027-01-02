@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, BookOpen, FileText } from "lucide-react";
 import { Link } from "wouter";
+import { useWatchWebinarLinkClick } from "@/lib/useWatchWebinarLinkClick";
 import SharedFooter from "@/components/SharedFooter";
 import SharedNav from "@/components/SharedNav";
 import LightSongs from "@/components/LightSongs";
@@ -69,14 +70,16 @@ function SignalLine({ label, coordinates = false }: { label: string; coordinates
 }
 
 function PrimaryLink({ href, children, external = false, inverted = false }: { href: string; children: string; external?: boolean; inverted?: boolean }) {
+  const onWebinarClick = useWatchWebinarLinkClick();
   const className = inverted ? "home-primary-link home-primary-link-inverted" : "home-primary-link";
   if (external) {
     return <a className={className} href={href} rel="noopener noreferrer" target="_blank">{children}<ArrowUpRight size={16} /></a>;
   }
-  return <Link className={className} href={href}>{children}<ArrowRight size={16} /></Link>;
+  return <Link className={className} href={href} onClick={href === "/the-watch/webinar" ? onWebinarClick : undefined}>{children}<ArrowRight size={16} /></Link>;
 }
 
 export default function Home() {
+  const onWebinarClick = useWatchWebinarLinkClick();
   return (
     <div className="home-v3" id="top">
       <SharedNav />
@@ -102,7 +105,7 @@ export default function Home() {
                 </p>
                 <BilingualHeroLine tone="dark">{SPANISH_COMMUNITY_COPY.homepageHero}</BilingualHeroLine>
                 <div className="home-hero-actions">
-                  <PrimaryLink href="/home-lab-webinar">Save your seat for the free Jan 14 webinar</PrimaryLink>
+                  <PrimaryLink href="/the-watch/webinar">Save your seat for the free Jan 14 webinar</PrimaryLink>
                   <a className="home-text-link" href="#free-brief">Get the free weekly Beacon Brief <ArrowRight size={15} /></a>
                 </div>
               </div>
@@ -111,7 +114,7 @@ export default function Home() {
                 <h2>Build a one-person business from a home lab.</h2>
                 <div><span>Free</span><small>live webinar</small></div>
                 <p>One hour with Bob Burr from Cheshire, MA — what runs locally, what we rent on purpose, and a first week you can start at any budget.</p>
-                <Link href="/home-lab-webinar">Save your seat for the free Jan 14 webinar <ArrowRight size={15} /></Link>
+                <Link href="/the-watch/webinar" onClick={onWebinarClick}>Save your seat for the free Jan 14 webinar <ArrowRight size={15} /></Link>
               </aside>
             </div>
           </div>
@@ -204,7 +207,7 @@ export default function Home() {
             <p className="home-eyebrow">No pressure, no funnel</p>
             <h2>Start where you are. Build from there.</h2>
             <p>Every path here tells you what it is for, what it costs, and what happens next. Start free with the January 14 home-lab webinar or the weekly Beacon Brief. If you have a question first, write to me at support@beaconmomentum.com.</p>
-            <div className="home-closing-actions"><PrimaryLink href="/home-lab-webinar">Save your seat for the free Jan 14 webinar</PrimaryLink><Link className="home-text-link" href="/resources">Explore public resources <ArrowRight size={15} /></Link></div>
+            <div className="home-closing-actions"><PrimaryLink href="/the-watch/webinar">Save your seat for the free Jan 14 webinar</PrimaryLink><Link className="home-text-link" href="/resources">Explore public resources <ArrowRight size={15} /></Link></div>
           </div>
         </section>
       </main>
