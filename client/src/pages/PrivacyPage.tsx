@@ -57,7 +57,7 @@ export default function PrivacyPage() {
 
             <h3 style={h3Style}>Information You Provide Directly</h3>
             <p style={pStyle}>
-              We collect information you voluntarily provide when you interact with Beacon, including: your name and email address when you subscribe to the Beacon Brief newsletter; your email address and assessment responses when you complete the Pathfinder Assessment; your name, email address, and payment information when you purchase a Beacon program or membership; and any information you include when you contact us directly.
+              We collect information you voluntarily provide when you interact with Beacon, including: your name and email address when you subscribe to the Beacon Brief newsletter; your email address and assessment responses when you complete the Pathfinder Assessment; your name, email address, and payment information when you purchase a Beacon program or membership; and any information you include when you contact us directly. If you choose the optional "email me the replay" form on The Watch webinar page, we also collect your email address, your language, and any partner referral code from the link you arrived through, so that a later purchase can still credit that partner. We send a confirmation email first, and we send the replay and follow-up emails only after you confirm.
             </p>
 
             <h3 style={h3Style}>Information Collected Automatically</h3>
@@ -163,6 +163,7 @@ export default function PrivacyPage() {
                 <tbody>
                   {[
                     ["Newsletter subscriber data", "Until you unsubscribe, then deleted within 30 days"],
+                    ["Watch webinar replay email requests", "Until you unsubscribe, then deleted within 30 days; unconfirmed requests are deleted after 30 days"],
                     ["Pathfinder Assessment responses", "24 months from submission, or until deletion is requested"],
                     ["Program enrollment and purchase records", "7 years (US tax and financial record requirements)"],
                     ["Customer support communications", "3 years from last interaction"],

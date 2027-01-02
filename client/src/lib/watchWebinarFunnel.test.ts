@@ -111,6 +111,7 @@ describe("Watch webinar first-party funnel", () => {
       videoComplete: "watch_webinar_video_complete",
       offerReach: "watch_webinar_offer_reach",
       enrollmentStart: "watch_webinar_enrollment_start",
+      emailCapture: "watch_webinar_email_capture",
     });
 
     const funnel = source("client/src/lib/watchWebinarFunnel.ts");

@@ -44,7 +44,7 @@ export const ES_PRIVACY: LegalDocument = {
     { kind: "h3", text: "Información que nos da directamente" },
     {
       kind: "p",
-      text: "Recopilamos la información que nos da voluntariamente cuando interactúa con Beacon, por ejemplo: su nombre y correo electrónico cuando se suscribe al boletín Beacon Brief; su correo electrónico y sus respuestas cuando completa la Pathfinder Assessment; su nombre, correo electrónico e información de pago cuando compra un programa o una membresía de Beacon; y cualquier información que incluya cuando se comunica con nosotros directamente.",
+      text: "Recopilamos la información que nos da voluntariamente cuando interactúa con Beacon, por ejemplo: su nombre y correo electrónico cuando se suscribe al boletín Beacon Brief; su correo electrónico y sus respuestas cuando completa la Pathfinder Assessment; su nombre, correo electrónico e información de pago cuando compra un programa o una membresía de Beacon; y cualquier información que incluya cuando se comunica con nosotros directamente. Si usted elige el formulario opcional para recibir la repetición por correo en la página del webinar de The Watch, también recopilamos su correo electrónico, su idioma y cualquier código de referido de socio del enlace por el que llegó, para que una compra posterior todavía pueda acreditar a ese socio. Primero le enviamos un correo de confirmación, y solo enviamos la repetición y los correos de seguimiento después de que usted confirme.",
     },
     { kind: "h3", text: "Información que se recopila automáticamente" },
     {
@@ -117,6 +117,7 @@ export const ES_PRIVACY: LegalDocument = {
       headers: ["Tipo de datos", "Periodo de conservación"],
       rows: [
         ["Datos de suscriptores del boletín", "Hasta que cancele la suscripción; después se eliminan en un plazo de 30 días"],
+        ["Solicitudes de la repetición del webinar de The Watch por correo", "Hasta que cancele la suscripción; después se eliminan en un plazo de 30 días. Las solicitudes sin confirmar se eliminan después de 30 días"],
         ["Respuestas de la Pathfinder Assessment", "24 meses desde el envío, o hasta que se pida su eliminación"],
         ["Registros de inscripción a programas y compras", "7 años (requisitos fiscales y financieros de EE. UU.)"],
         ["Comunicaciones de soporte al cliente", "3 años desde la última interacción"],

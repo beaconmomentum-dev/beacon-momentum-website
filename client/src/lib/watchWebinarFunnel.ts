@@ -20,6 +20,7 @@ export const WATCH_WEBINAR_FUNNEL_EVENTS = {
   videoComplete: "watch_webinar_video_complete",
   offerReach: "watch_webinar_offer_reach",
   enrollmentStart: "watch_webinar_enrollment_start",
+  emailCapture: "watch_webinar_email_capture",
 } as const;
 
 export type WatchWebinarFunnelEvent =
@@ -31,6 +32,7 @@ const EVENT_PATHS: Record<WatchWebinarFunnelEvent, string> = {
   watch_webinar_video_complete: "/the-watch/webinar",
   watch_webinar_offer_reach: "/the-watch/webinar",
   watch_webinar_enrollment_start: "/the-watch/webinar-checkout",
+  watch_webinar_email_capture: "/the-watch/webinar",
 };
 
 type PendingWatchWebinarFunnelEvent = {
